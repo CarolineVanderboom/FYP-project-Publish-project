@@ -1,0 +1,95 @@
+{
+ "n_clips": 300,
+ "x_shape": [
+  300,
+  24,
+  36
+ ],
+ "classes": [
+  "standing",
+  "arms_raised",
+  "squat",
+  "biceps_curl",
+  "shoulder_press",
+  "jumping_jack"
+ ],
+ "per_class_total": {
+  "standing": 30,
+  "arms_raised": 47,
+  "squat": 54,
+  "biceps_curl": 64,
+  "shoulder_press": 72,
+  "jumping_jack": 33
+ },
+ "split": {
+  "method": "stratified random by clip (one clip = one sample), seed=42, test_size=0.25",
+  "n_train": 225,
+  "n_test": 75,
+  "per_class_train": {
+   "standing": 22,
+   "arms_raised": 35,
+   "squat": 41,
+   "biceps_curl": 48,
+   "shoulder_press": 54,
+   "jumping_jack": 25
+  },
+  "per_class_test": {
+   "standing": 8,
+   "arms_raised": 12,
+   "squat": 13,
+   "biceps_curl": 16,
+   "shoulder_press": 18,
+   "jumping_jack": 8
+  }
+ },
+ "feature": {
+  "dim": 36,
+  "seq_len": 24,
+  "composition": "17 COCO joints x (x,y) relative to shoulder midpoint, divided by scale=max(shoulder width, 0.3*torso length) + 2 wrist-to-shoulder relative heights",
+  "low_conf_rule": "joint conf < 0.25 -> its (x,y) set to 0; frame dropped if either shoulder conf < 0.3"
+ },
+ "preprocess": {
+  "capture_fps_median": 29.9,
+  "target_fps": 15,
+  "clip_seconds_median": 2.99,
+  "sample": "one repetition per clip, no sliding windows; static head/tail trimmed by motion energy then uniformly resampled to 24 frames",
+  "clip_frames_median": 89
+ },
+ "augmentation_train_only": {
+  "shared_blocks_11x225": [
+   "hold_legs",
+   "mask_legs",
+   "hold_legs+crop_stretch",
+   "mask_legs+crop_stretch",
+   "mask_ankles",
+   "swap_legs",
+   "mask_head",
+   "mask_head+mask_lower",
+   "mirror_lr",
+   "proportion_jitter(0.94-1.06)",
+   "y_scale_jitter(0.78-1.08)"
+  ],
+  "hip_leg_masked_upper_only": 159,
+  "overhead_wrist_clip_x2": 228,
+  "arms_raised_arc": 35,
+  "estimated_training_rows": 3122,
+  "lstm_extra": "per-epoch temporal jitter (0-2 frame head/tail trim, re-resample, Gaussian noise 0.012)"
+ },
+ "upper_head": {
+  "purpose": "when legs not fresh, 4 upper-body classes + standing (RF only, 300 trees)",
+  "n_train_base": 159,
+  "n_train_after_aug": 1342,
+  "holdout_mask_lower": "54/54 = 1.000"
+ },
+ "eval_only_recording_1941": {
+  "date": "2026-12-10 19:41",
+  "duration_s": 146.4,
+  "frames": 1810,
+  "both_detected": "1608/1639 = 98.1% in scored span 0-132.6 s",
+  "ids": 2,
+  "id_switches": 0,
+  "final_segments": 54,
+  "abstentions": 4,
+  "used_for_training": false
+ }
+}

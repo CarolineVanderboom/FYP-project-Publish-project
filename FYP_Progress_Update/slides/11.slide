@@ -1,0 +1,54 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#FFFFFF', padding: '0', display: 'flex', flexDirection: 'column' }}>
+  <Box style={{ width: '1280px', height: 60, background: '#1E4FA8', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: '0 60px' }}>
+    <Text style={{ fontSize: 22, color: '#FFFFFF', fontWeight: 'bold' }}>Discussion</Text>
+    <Text style={{ fontSize: 14, color: '#E8EFF8' }}>10 · Open Questions</Text>
+  </Box>
+  <Box style={{ padding: '28px 60px 0 60px', flexDirection: 'column', gap: 18, flex: 1 }}>
+    <Box style={{ background: '#E8EFF8', padding: '12px 22px', flexDirection: 'column', gap: 4 }}>
+      <Text style={{ fontSize: 13, color: '#1E4FA8', fontWeight: 600, letterSpacing: 1 }}>FOR TODAY'S MEETING</Text>
+      <Text style={{ fontSize: 19, color: '#1A2230', lineHeight: 1.5 }}>Five open questions — any direction you'd like to adjust, I'll re-plan the Weeks 5–8 roadmap accordingly.</Text>
+    </Box>
+    <Box style={{ flexDirection: 'column', gap: 16, flex: 1 }}>
+      <Box style={{ flexDirection: 'row', gap: 16, alignItems: 'flex-start' }}>
+        <Text style={{ fontSize: 28, color: '#1E4FA8', fontWeight: 'bold' }}>1</Text>
+        <Box style={{ flex: 1, flexDirection: 'column', gap: 4 }}>
+          <Text style={{ fontSize: 18, color: '#1A2230', fontWeight: 'bold' }}>Dataset</Text>
+          <Text style={{ fontSize: 16, color: '#4A5568', lineHeight: 1.5 }}>UCF-Crime is pose-selection material, not the main dataset. What should the main dataset be? Selection criterion: avoid extreme top-down angles (all three backends failed at 0–1.1%).</Text>
+        </Box>
+      </Box>
+      <Box style={{ flexDirection: 'row', gap: 16, alignItems: 'flex-start' }}>
+        <Text style={{ fontSize: 28, color: '#1E4FA8', fontWeight: 'bold' }}>2</Text>
+        <Box style={{ flex: 1, flexDirection: 'column', gap: 4 }}>
+          <Text style={{ fontSize: 18, color: '#1A2230', fontWeight: 'bold' }}>Backend default</Text>
+          <Text style={{ fontSize: 16, color: '#4A5568', lineHeight: 1.5 }}>YOLO11s-pose as a conditional 2D default — re-confirm after the Weeks 5–6 hands-on comparison, or narrow the scope now?</Text>
+        </Box>
+      </Box>
+      <Box style={{ flexDirection: 'row', gap: 16, alignItems: 'flex-start' }}>
+        <Text style={{ fontSize: 28, color: '#1E4FA8', fontWeight: 'bold' }}>3</Text>
+        <Box style={{ flex: 1, flexDirection: 'column', gap: 4 }}>
+          <Text style={{ fontSize: 18, color: '#1A2230', fontWeight: 'bold' }}>2D scope</Text>
+          <Text style={{ fontSize: 16, color: '#4A5568', lineHeight: 1.5 }}>Is the end-to-end sanity check (RF, acc 0.677, macro-F1 0.596) sufficient for "first complete with 2D landmarks", or do you expect a tuned baseline before moving on?</Text>
+        </Box>
+      </Box>
+      <Box style={{ flexDirection: 'row', gap: 16, alignItems: 'flex-start' }}>
+        <Text style={{ fontSize: 28, color: '#1E4FA8', fontWeight: 'bold' }}>4</Text>
+        <Box style={{ flex: 1, flexDirection: 'column', gap: 4 }}>
+          <Text style={{ fontSize: 18, color: '#1A2230', fontWeight: 'bold' }}>Confidence-aware direction</Text>
+          <Text style={{ fontSize: 16, color: '#4A5568', lineHeight: 1.5 }}>Stage 1 velocity gate (bone-normalised, 2D scope) — is this the right direction for proposal §8.5, or should I reconsider?</Text>
+        </Box>
+      </Box>
+      <Box style={{ flexDirection: 'row', gap: 16, alignItems: 'flex-start' }}>
+        <Text style={{ fontSize: 28, color: '#1E4FA8', fontWeight: 'bold' }}>5</Text>
+        <Box style={{ flex: 1, flexDirection: 'column', gap: 4 }}>
+          <Text style={{ fontSize: 18, color: '#1A2230', fontWeight: 'bold' }}>PCK priority</Text>
+          <Text style={{ fontSize: 16, color: '#4A5568', lineHeight: 1.5 }}>I'm preparing GT landmark checks (20–30 frames) to upgrade from proxy metrics to real accuracy. Is this the right priority, or defer to after the main dataset?</Text>
+        </Box>
+      </Box>
+    </Box>
+    <Box style={{ height: 2, background: '#1E4FA8' }} />
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingBottom: 14 }}>
+      <Text style={{ fontSize: 15, color: '#4A5568' }}>Thank you — happy to walk through any section in detail.</Text>
+      <Text style={{ fontSize: 13, color: '#8B97A8' }}>11 / 11</Text>
+    </Box>
+  </Box>
+</Slide>

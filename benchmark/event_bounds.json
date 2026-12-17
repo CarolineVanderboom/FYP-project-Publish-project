@@ -1,0 +1,6 @@
+{
+  "_README": "Fill abnormal_start/abnormal_end in SECONDS for each video. Frames before abnormal_start are 'normal'; from abnormal_start to abnormal_end are 'abnormal'; after abnormal_end are 'normal' again. If the whole video is abnormal, set abnormal_start=0. Delete the _README key before saving if you like. sanity_check.py reads this file.",
+  "Shoplifting001_x264": { "abnormal_start": 28, "abnormal_end": 74, "note": "145s video. Watch and mark when shoplifting action begins/ends." },
+  "Stealing002_x264":    { "abnormal_start": 29, "abnormal_end": 72, "note": "117s video. Outdoor, vehicle occlusion." },
+  "Fighting002_x264":    { "abnormal_start": 4, "abnormal_end": 54, "note": "90s video. Dim, multi-person." }
+}

@@ -1,0 +1,65 @@
+<Slide style={{ padding: 0, background: '#FFFFFF' }}>
+    <Box style={{ height: 80, background: '#1E4FA8', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: '0 60px', flexShrink: 0 }}>
+        <Text style={{ fontSize: 32, color: '#FFFFFF', fontWeight: 'bold' }}>Results &amp; Known Limitations</Text>
+        <Text style={{ fontSize: 16, color: '#FFFFFF', opacity: 0.85, letterSpacing: 2 }}>06 · RESULTS</Text>
+    </Box>
+
+    <Box style={{ flex: 1, padding: '24px 60px 16px 60px', flexDirection: 'row', gap: 36 }}>
+        {/* 左：离线测试准确率柱图 */}
+        <Box style={{ flex: 10, flexDirection: 'column', gap: 10 }}>
+            <Text style={{ fontSize: 20, color: '#1A2230', fontWeight: 'bold' }}>Offline test accuracy (N=58, same split &amp; seed)</Text>
+            <Chart
+                style={{ width: '100%', flex: 1 }}
+                chartType='barChart'
+                title=''
+                showLegend={false}
+                showDataLabels={true}
+                dataLabelColor='#1A2230'
+                axisColor='#8B97A8'
+                colors={['#1E4FA8', '#3D7BD9']}
+                background='#FFFFFF'
+                data={[
+                    ['Model', 'Accuracy (%)'],
+                    ['Random Forest', 96.6],
+                    ['2-layer LSTM', 93.1],
+                ]}
+            />
+            <Text style={{ fontSize: 15, color: '#8B97A8', lineHeight: 1.35 }}>Both trained on the same 174-sample split; the LSTM is weaker on squat (recall 0.62), which motivates the probability-fusion default in the live demo.</Text>
+        </Box>
+
+        <Box style={{ width: 1, background: '#D6DCE5' }} />
+
+        {/* 右：live 回归 + 局限 */}
+        <Box style={{ flex: 11, flexDirection: 'column', gap: 20 }}>
+            <Box style={{ flexDirection: 'column', gap: 8 }}>
+                <Text style={{ fontSize: 20, color: '#1A2230', fontWeight: 'bold' }}>Live-path regression — all 232 videos replayed</Text>
+                <Text style={{ fontSize: 18, color: '#4A5568', lineHeight: 1.5 }}>
+                    <span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>RF 236/242 (97.5%)</span> · fusion <span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>234/242 (96.7%)</span> — residual errors are mostly low-confidence "uncertain": the system refuses rather than guesses.
+                </Text>
+            </Box>
+
+            <Box style={{ flexDirection: 'column', gap: 10, background: '#E8EFF8', padding: 20 }}>
+                <Text style={{ fontSize: 20, color: '#1A2230', fontWeight: 'bold' }}>Known limitations — stated up front</Text>
+                <Box style={{ flexDirection: 'column', gap: 8 }}>
+                    <Box style={{ flexDirection: 'row', gap: 10, alignItems: 'flex-start' }}>
+                        <Box style={{ width: 7, height: 7, background: '#D9534F', marginTop: 9, flexShrink: 0 }} />
+                        <Text style={{ fontSize: 17, color: '#4A5568', lineHeight: 1.45 }}>All data from one subject (myself), one room — the numbers are optimistic for a new subject; cross-subject generalization is untested.</Text>
+                    </Box>
+                    <Box style={{ flexDirection: 'row', gap: 10, alignItems: 'flex-start' }}>
+                        <Box style={{ width: 7, height: 7, background: '#D9534F', marginTop: 9, flexShrink: 0 }} />
+                        <Text style={{ fontSize: 17, color: '#4A5568', lineHeight: 1.45 }}>Single-person tracking only (first detection); multi-person scenes are not handled.</Text>
+                    </Box>
+                    <Box style={{ flexDirection: 'row', gap: 10, alignItems: 'flex-start' }}>
+                        <Box style={{ width: 7, height: 7, background: '#D9534F', marginTop: 9, flexShrink: 0 }} />
+                        <Text style={{ fontSize: 17, color: '#4A5568', lineHeight: 1.45 }}>Motion / confidence thresholds are calibrated to my own data — they would need re-calibration for another user.</Text>
+                    </Box>
+                </Box>
+            </Box>
+        </Box>
+    </Box>
+
+    <Box style={{ height: 30, flexShrink: 0, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: '0 60px' }}>
+        <Text style={{ fontSize: 14, color: '#8B97A8' }}>FYP Weekly Update — Pose-Based Activity Recognition</Text>
+        <Text style={{ fontSize: 14, color: '#8B97A8' }}>07 / 09</Text>
+    </Box>
+</Slide>

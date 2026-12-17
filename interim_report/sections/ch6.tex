@@ -1,0 +1,100 @@
+\chapter{Project Management and Reflection}
+\label{ch:management}
+
+\section{Original Workplan and Actual Progress}
+\label{sec:plan-vs-actual}
+
+The original plan followed literature and scoping, data collection, baseline
+training, a confidence-aware prototype, multi-person and occlusion testing,
+and the interim report. Figure~\ref{fig:gantt} compares plan with reality as
+of 22 December 2026. Core outcomes were delivered on time: a 300-clip corpus,
+a reproducible baseline (1.000 RF, 0.973 LSTM), a live multi-person prototype
+and a replay evaluation. Two deviations stand out. First, the prototype
+needed many more iterations than expected, because each live test exposed
+another failure and fixing one rule often revealed another. These iterations
+produced valuable assets---the replay protocol, the evaluation-only data
+boundary and a catalogue of failure modes---but consumed time intended for
+public-data experiments. Second, the scope changed: the supervisor's
+December guide made clear that integrating existing models with hand-tuned
+gates is engineering rather than a defensible methodological contribution.
+The 10 December recordings, initially planned as the core test, became
+evidence for the problem statement; the plan for the remaining weeks now
+centres on reliability estimation and recovery. Public-benchmark work, which
+was expected to start before the interim, was deliberately postponed so that
+Gate A tests the premise first instead of collecting numbers that would not
+test the claim.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1.5cm, y=0.56cm, font=\scriptsize,
+  done/.style={draw=blue!55!black, fill=blue!25, rounded corners=1.5pt},
+  now/.style={draw=red!60!black, fill=red!25, rounded corners=1.5pt},
+  plan/.style={draw=orange!70!black, pattern=north east lines, pattern color=orange!75!black, rounded corners=1.5pt}
+]
+\foreach \x in {0,1,...,7} {\draw[gray!35] (\x,0.35) -- (\x,-8.95);}
+\foreach \x/\lab in {0.5/{Oct 2026},1.5/{Nov},2.5/{Dec},3.5/{Jan 2027},4.5/{Feb},5.5/{Mar},6.5/{Apr}}
+  {\node[below] at (\x,-8.95) {\lab};}
+\draw[red!65!black, densely dashed] (2.71,0.35) -- (2.71,-8.95);
+\node[above, red!65!black, font=\tiny] at (2.71,0.37) {22 Dec};
+
+\node[anchor=east] at (-0.08,-0.33) {Literature review \& scoping};
+\draw[done] (0.00,-0.60) rectangle (0.95,-0.06);
+\node[anchor=east] at (-0.08,-1.33) {Data collection \& features};
+\draw[done] (0.55,-1.60) rectangle (1.25,-1.06);
+\node[anchor=east] at (-0.08,-2.33) {Baseline RF/LSTM};
+\draw[done] (1.00,-2.60) rectangle (1.95,-2.06);
+\node[anchor=east] at (-0.08,-3.33) {Live prototype (v1--v8.11)};
+\draw[done] (1.25,-3.60) rectangle (2.78,-3.06);
+\node[anchor=east] at (-0.08,-4.33) {Replay \& two-person evaluation};
+\draw[done] (2.05,-4.60) rectangle (2.88,-4.06);
+\node[anchor=east] at (-0.08,-5.33) {Interim report};
+\draw[now] (2.38,-5.60) rectangle (2.73,-5.06);
+\node[anchor=east] at (-0.08,-6.33) {Penn Action \& Gate A};
+\draw[plan] (3.00,-6.60) rectangle (3.95,-6.06);
+\node[anchor=east] at (-0.08,-7.33) {Reliability model + recovery};
+\draw[plan] (3.80,-7.60) rectangle (4.95,-7.06);
+\node[anchor=east] at (-0.08,-8.33) {Gate C, paper, final report};
+\draw[plan] (4.90,-8.60) rectangle (6.20,-8.06);
+
+\draw[done]  (0.0,1.25) rectangle (0.30,1.55);  \node[right] at (0.33,1.40) {completed};
+\draw[now]   (2.05,1.25) rectangle (2.35,1.55); \node[right] at (2.38,1.40) {current deliverable};
+\draw[plan]  (4.75,1.25) rectangle (5.05,1.55); \node[right] at (5.08,1.40) {planned};
+\end{tikzpicture}
+\caption{Work plan and progress as of 22 December 2026; orange hatched bars
+show the 10--12 active-week plan after the interim.}
+\label{fig:gantt}
+\end{figure}
+
+\section{Reflection and Lessons}
+Four lessons follow. First, measure before theorising: building the replay
+protocol early is what converted failures into evidence, and it should have
+existed before the rule set grew. Second, fix the evaluation before the
+method: thresholds tuned on the recordings later used for evaluation are
+fragile, whereas a held-out dataset with annotated joints and controlled
+corruption is more valuable than another threshold. Third, document
+boundaries: keeping the 10 December recordings evaluation-only prevented
+leakage and makes the numbers defensible. Fourth, fail fast at a gate: Gate A
+is designed to stop the project spending 4--6 weeks on Idea~1 if its premise
+is false. Table~\ref{tab:risks} records the project-level risks and
+mitigations, reviewed at each weekly supervision meeting.
+
+\begin{table}[htbp]
+\centering
+\caption{Project risk register as of 22 December 2026 (H/M/L: high, medium,
+low).}
+\label{tab:risks}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}L{2.95cm} L{2.45cm} Y@{}}
+\toprule
+\textbf{Risk} & \textbf{Likelihood / Impact} & \textbf{Mitigation and status}\\
+\midrule
+Penn Action access or low detector coverage & M / H & Verify in week 1; report coverage; use classes above a threshold; keep self-recorded data complementary. Open; Gate A\\
+13 vs 17 joint mismatch & H / M & Explicit mapping table; score matched joints only; state unmapped joints as a limitation. Open\\
+Reliability model overfits one subject & M / H & Video-level splits; separate calibration fold; optional second-subject recording. Partly controlled\\
+Scope creep in the live prototype & H / M & Freeze the baseline; add features only after Gate A/B; log every change. Controlled by gates\\
+Schedule slippage & M / H & Weekly milestones; Gate B/C decision points; buffer before final report. Open\\
+Prior-art overlap (CCNet, CRR) & L / M & Use as baselines; frame contribution on multi-cue joint calibration plus recovery at real-time cost. Open\\
+Data leakage & L / H & Evaluation-only recordings kept out of training; seeds and splits documented. Controlled\\
+\bottomrule
+\end{tabularx}
+\end{table}

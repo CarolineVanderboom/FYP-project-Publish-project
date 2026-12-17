@@ -1,0 +1,114 @@
+\chapter{Background and Related Work}
+\label{ch:related}
+
+\section{2D Pose Estimation and Confidence}
+\label{sec:bg-hpe}
+
+Modern pose estimators output the 17 COCO keypoints~\citep{lin2014coco}.
+Bottom-up methods such as OpenPose associate body parts across
+people~\citep{cao2017openpose}, while top-down and regression-based methods
+localise a person and then regress joints~\citep{sun2019hrnet,maji2022yolopose}.
+Lightweight multi-person systems decode positions and confidences in one
+network pass and attach tracking identities; YOLO11s-pose is used
+here~\citep{ultralytics2024yolo11}.
+
+Confidence, however, is not an error bar. \citet{gu2024calibration} show that
+pose confidence is usually a heatmap maximum, is systematically
+miscalibrated and should be adjusted for instance size and visibility; their
+Calibrated ConfidenceNet (CCNet) improves average precision (AP) by up to
+1.4 points. Calibration has also been studied for classifiers and dense
+prediction~\citep{guo2017calibration,kendall2017uncertainties}. For this
+project the point is narrower: a score calibrated for average localisation
+accuracy is not necessarily calibrated for a downstream exercise decision,
+nor aware of motion history or limb geometry. Confidence is therefore one
+noisy signal among several, not a threshold-ready probability.
+
+\section{Skeleton-Based Exercise Recognition}
+\label{sec:bg-recognition}
+
+Skeleton action recognition is dominated by graph networks such as
+ST-GCN~\citep{yan2018stgcn} and pose heatmap volumes such as
+PoseC3D~\citep{duan2022posec3d}, benchmarked on large 3D datasets such as
+NTU RGB+D 120~\citep{liu2020ntu120} or Kinetics~\citep{carreira2017kinetics}.
+Benchmark protocols normally assume reasonably accurate skeletons.
+For exercise, \citet{alotaibi2026batl} propose BATL, which encodes
+joint-angle consistency, velocity smoothness and bone-length stability and
+discovers exercise phases without labels. On 146 clips of four exercises it
+reports 93.33\% accuracy (five-fold cross-validation) with 3.57M parameters
+and 5.2\,ms per 30 frames for the BATL network alone---in their end-to-end
+pipeline OpenPose accounts for 99.7\% of the 1.574\,s runtime, which is the
+relevant figure for real-time use. The method is not evaluated on incomplete
+skeletons.
+
+Our baseline combines a Random Forest~\citep{breiman2001rf} over flattened
+body-normalised features, which is stable on small data and under
+distribution shift, with a two-layer LSTM~\citep{hochreiter1997lstm} over
+24-frame sequences, which models temporal order. Probability averaging gives
+a stronger decision than either model alone, but neither estimates joint
+reliability. The present work adds such a layer without retraining the
+classifiers.
+
+\section{Learning from Missing and Corrupted Keypoints}
+\label{sec:bg-missing}
+
+Three strategies exist. First, realistic data augmentation: Cormier et
+al.~\citep{cormier2024} augment skeletons with part and frame occlusion,
+jitter, swaps and mirroring, improving accuracy under deployment noise.
+Second, modelling missing values inside the network: GRU-D imputes time
+series with learned decaying masks~\citep{che2018grud}; STGAIN+FJMAE
+interpolates missing 3D joints and learns with a frame--joint masked
+autoencoder~\citep{wu2025stgain}; Skeleton-Prompt adapts pretrained motion
+models to incomplete skeletons~\citep{lu2026skeletonprompt}. These use 3D
+topologies and offline training, not a frozen 2D detector.
+
+Third, inference-time recovery. \citet{yun2026crr} evaluate incomplete
+skeletons and, only when recognition is uncertain, invoke a pretrained
+generative prior (OmniControl) to propose candidates, retain reliable joints
+and re-evaluate. Accuracy rises from 61.01\% to 65.00\% on their data and
+42.63\% to 50.31\% on NW-UCLA. Gating intervention on reliability is close
+to ours, but the method relies on heavy 64-frame 3D-style generation,
+reports no real-time cost, and leaves high-confidence errors untouched.
+Finally, reject-option and selective
+prediction~\citep{geifman2019selectivenet,hendrycks2017baseline} supply the
+vocabulary for abstention; what is missing is a joint-level reliability
+score and a risk--coverage evaluation for exercise recognition.
+
+\section{Comparison Matrix and Gap}
+\label{sec:gap}
+
+\noindent\fbox{\parbox{0.965\linewidth}{\small\RaggedRight\textbf{Gap statement.}
+Existing work either recognises clean skeletons with compact
+models~\citep{alotaibi2026batl,duan2022posec3d}, compensates for severe
+missingness with training-heavy or generative
+machinery~\citep{wu2025stgain,lu2026skeletonprompt,yun2026crr}, or calibrates
+static pose confidence for localisation~\citep{gu2024calibration}. None
+turns the cues available in a live 2D pipeline---confidence, body-normalised
+motion residuals and projected-limb consistency---into a calibrated
+joint-level reliability estimate that triggers lightweight recovery and
+abstention at real-time cost. This project occupies that gap, starting from
+a prototype where these cues exist as fixed rules.}}
+
+\begin{table}[htbp]
+\centering
+\caption{Comparison matrix for representative work (figures as reported by the
+authors).}
+\label{tab:comparison}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.0}
+\begin{tabularx}{\linewidth}{@{}L{3.8cm} L{2.42cm} L{2.24cm} L{2.66cm} Y@{}}
+\toprule
+\textbf{Work (method)} & \textbf{Data} & \textbf{Degradation handled} & \textbf{Reported}\newline\textbf{result} & \textbf{Limitation here}\\
+\midrule
+BATL~\citep{alotaibi2026batl}\newline Biomechanical network & 146 2D clips & None & 93.33\% (5-fold CV); 3.57M params & Clean skeletons only\\
+STGAIN+FJMAE~\citep{wu2025stgain}\newline Interpolation $+$ MAE & 3D NTU 60/120 & Missing joints & Beats most SOTA & 3D, two-stage, offline\\
+Skeleton-Prompt~\citep{lu2026skeletonprompt}\newline Prompt tuning $+$ fusion & 2D/3D data & Incomplete skeletons & Robust transfer & Needs pretrained model\\
+CRR~\citep{yun2026crr}\newline Uncertainty gate $+$ prior & 3D-style clips & Occlusion & $+3.99$ and $+7.68$ pts & Heavy prior; no latency\\
+CCNet~\citep{gu2024calibration}\newline Learned calibration & 2D pose (COCO) & Calibration error & AP up to $+1.4$\% & Localisation only\\
+Skelbumentations~\citep{cormier2024}\newline Skeleton augmentation & UAV-Human, JHMDB & Training noise & Up to $+4.63$ acc. & Augmentation only\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+
+

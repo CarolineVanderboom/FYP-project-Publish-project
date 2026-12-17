@@ -1,0 +1,35 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#FFFFFF', padding: '0', display: 'flex', flexDirection: 'column' }}>
+  <Box style={{ width: '1280px', height: 60, background: '#1E4FA8', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: '0 60px' }}>
+    <Text style={{ fontSize: 22, color: '#FFFFFF', fontWeight: 'bold' }}>Backend Selection — Conclusion</Text>
+    <Text style={{ fontSize: 14, color: '#E8EFF8' }}>04 · Decision</Text>
+  </Box>
+  <Box style={{ padding: '24px 60px 0 60px', flexDirection: 'column', gap: 18, flex: 1 }}>
+    <Box style={{ background: '#E8EFF8', padding: '12px 22px', flexDirection: 'column', gap: 4 }}>
+      <Text style={{ fontSize: 13, color: '#1E4FA8', fontWeight: 600, letterSpacing: 1 }}>STAGED RECOMMENDATION</Text>
+      <Text style={{ fontSize: 19, color: '#1A2230', lineHeight: 1.5 }}>A conditional 2D default is proposed; the 3D stage is deferred — no final accuracy-based selection is made yet.</Text>
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 24, flex: 1 }}>
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 14, padding: '18px 22px', background: '#F7F9FC', borderLeft: '4px solid #1E4FA8' }}>
+        <Text style={{ fontSize: 20, color: '#1E4FA8', fontWeight: 'bold' }}>2D — actionable now</Text>
+        <Text style={{ fontSize: 18, color: '#1A2230', lineHeight: 1.5 }}><span style={{ fontWeight: 'bold' }}>YOLO11s-pose</span> is the recommended default for the 2D prototype.</Text>
+        <Text style={{ fontSize: 16, color: '#4A5568', lineHeight: 1.5 }}>Evidence (target-domain clip):</Text>
+        <Text style={{ fontSize: 16, color: '#1A2230', lineHeight: 1.6 }}>• Detection <span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>55.8%</span> (vs 48.5 / 28.9)<br/>• Wrist conf <span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>0.665</span> (vs 0.387 / 0.346)<br/>• Jitter <span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>0.0271</span> (vs 0.0364 / 0.0463)<br/>• Best in 3 of 5 scenes; built-in tracking IDs</Text>
+        <Text style={{ fontSize: 16, color: '#D9534F', fontWeight: 'bold', lineHeight: 1.5 }}>Working default, NOT a final selection.</Text>
+        <Text style={{ fontSize: 15, color: '#4A5568', lineHeight: 1.5 }}>Confidence: low-to-moderate. Re-confirm after Weeks 5–6 + GT checks.</Text>
+      </Box>
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 14, padding: '18px 22px', background: '#FAFAFA', borderLeft: '4px solid #8B97A8' }}>
+        <Text style={{ fontSize: 20, color: '#4A5568', fontWeight: 'bold' }}>3D — deferred</Text>
+        <Text style={{ fontSize: 18, color: '#1A2230', lineHeight: 1.5 }}><span style={{ fontWeight: 'bold' }}>No 3D backend selected.</span> Supervisor has postponed it.</Text>
+        <Text style={{ fontSize: 16, color: '#4A5568', lineHeight: 1.5 }}>Leading candidate (not decided):</Text>
+        <Text style={{ fontSize: 15, color: '#1A2230', lineHeight: 1.55 }}>YOLO detect + BoT-SORT → per-person crop → MediaPipe 33 pts (z + visibility) → map back</Text>
+        <Text style={{ fontSize: 16, color: '#4A5568', lineHeight: 1.5 }}>Three risks before any decision:</Text>
+        <Text style={{ fontSize: 15, color: '#1A2230', lineHeight: 1.6 }}>• MediaPipe <span style={{ fontWeight: 'bold' }}>z is pseudo-3D</span>, not metric 3D<br/>• Cropping <span style={{ fontWeight: 'bold' }}>doesn't fix</span> small-person detection<br/>• Efficiency cost: <span style={{ fontWeight: 'bold' }}>~37 + N×9 ms</span></Text>
+      </Box>
+    </Box>
+    <Box style={{ height: 2, background: '#1E4FA8' }} />
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingBottom: 14 }}>
+      <Text style={{ fontSize: 15, color: '#4A5568' }}>Adapter interface is kept so the default can be swapped without changing the main loop.</Text>
+      <Text style={{ fontSize: 13, color: '#8B97A8' }}>05 / 11</Text>
+    </Box>
+  </Box>
+</Slide>

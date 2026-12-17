@@ -1,0 +1,242 @@
+{
+  "rows": [
+    {
+      "pair": [
+        "squat_001",
+        "biceps_curl_001"
+      ],
+      "truth": {
+        "L": "squat",
+        "R": "biceps_curl"
+      },
+      "n_frames": 232,
+      "det_hist": {
+        "0": 0,
+        "1": 0,
+        "2": 232
+      },
+      "n_pids_seen": 2,
+      "pids": [
+        {
+          "pid": 1,
+          "side": "R",
+          "frames": 232,
+          "first": 1,
+          "last": 232,
+          "missing_in_span": 0,
+          "gaps": []
+        },
+        {
+          "pid": 2,
+          "side": "L",
+          "frames": 232,
+          "first": 1,
+          "last": 232,
+          "missing_in_span": 0,
+          "gaps": []
+        }
+      ],
+      "id_switches": [],
+      "verdicts": [
+        {
+          "pid": 1,
+          "side": "R",
+          "truth": "biceps_curl",
+          "final": "biceps_curl",
+          "raw": "biceps_curl",
+          "p": 0.797,
+          "seg_len": 37,
+          "ankle_bad": false,
+          "ok": true
+        },
+        {
+          "pid": 1,
+          "side": "R",
+          "truth": "biceps_curl",
+          "final": "biceps_curl",
+          "raw": "biceps_curl",
+          "p": 0.679,
+          "seg_len": 50,
+          "ankle_bad": false,
+          "ok": true
+        },
+        {
+          "pid": 2,
+          "side": "L",
+          "truth": "squat",
+          "final": "squat",
+          "raw": "squat",
+          "p": 0.832,
+          "seg_len": 53,
+          "ankle_bad": false,
+          "ok": true
+        }
+      ],
+      "n_ok": 3,
+      "n_tot": 3
+    },
+    {
+      "pair": [
+        "shoulder_press_001",
+        "jumping_jack_001"
+      ],
+      "truth": {
+        "L": "shoulder_press",
+        "R": "jumping_jack"
+      },
+      "n_frames": 140,
+      "det_hist": {
+        "0": 2,
+        "1": 0,
+        "2": 138
+      },
+      "n_pids_seen": 2,
+      "pids": [
+        {
+          "pid": 3,
+          "side": "L",
+          "frames": 138,
+          "first": 3,
+          "last": 140,
+          "missing_in_span": 0,
+          "gaps": []
+        },
+        {
+          "pid": 4,
+          "side": "R",
+          "frames": 138,
+          "first": 3,
+          "last": 140,
+          "missing_in_span": 0,
+          "gaps": []
+        }
+      ],
+      "id_switches": [],
+      "verdicts": [
+        {
+          "pid": 3,
+          "side": "L",
+          "truth": "shoulder_press",
+          "final": "shoulder_press",
+          "raw": "shoulder_press",
+          "p": 0.714,
+          "seg_len": 47,
+          "ankle_bad": false,
+          "ok": true
+        },
+        {
+          "pid": 4,
+          "side": "R",
+          "truth": "jumping_jack",
+          "final": "jumping_jack",
+          "raw": "jumping_jack",
+          "p": 0.762,
+          "seg_len": 35,
+          "ankle_bad": false,
+          "ok": true
+        },
+        {
+          "pid": 4,
+          "side": "R",
+          "truth": "jumping_jack",
+          "final": "jumping_jack",
+          "raw": "jumping_jack",
+          "p": 0.8,
+          "seg_len": 33,
+          "ankle_bad": false,
+          "ok": true
+        }
+      ],
+      "n_ok": 3,
+      "n_tot": 3
+    },
+    {
+      "pair": [
+        "arms_raised_001",
+        "standing_005"
+      ],
+      "truth": {
+        "L": "arms_raised",
+        "R": "standing"
+      },
+      "n_frames": 232,
+      "det_hist": {
+        "0": 0,
+        "1": 4,
+        "2": 228
+      },
+      "n_pids_seen": 3,
+      "pids": [
+        {
+          "pid": 4,
+          "side": "R",
+          "frames": 232,
+          "first": 1,
+          "last": 232,
+          "missing_in_span": 0,
+          "gaps": []
+        },
+        {
+          "pid": 5,
+          "side": "L",
+          "frames": 35,
+          "first": 3,
+          "last": 37,
+          "missing_in_span": 0,
+          "gaps": []
+        },
+        {
+          "pid": 6,
+          "side": "L",
+          "frames": 193,
+          "first": 40,
+          "last": 232,
+          "missing_in_span": 0,
+          "gaps": []
+        }
+      ],
+      "id_switches": [
+        {
+          "side": "L",
+          "pids": [
+            5,
+            6
+          ],
+          "note": "同一侧被切成多个 ID"
+        }
+      ],
+      "verdicts": [
+        {
+          "pid": 4,
+          "side": "R",
+          "truth": "standing",
+          "final": "standing",
+          "raw": "standing",
+          "p": 0.952,
+          "seg_len": 11,
+          "ankle_bad": false,
+          "ok": true
+        },
+        {
+          "pid": 6,
+          "side": "L",
+          "truth": "arms_raised",
+          "final": "uncertain",
+          "raw": "standing",
+          "p": 0.443,
+          "seg_len": 28,
+          "ankle_bad": false,
+          "ok": false
+        }
+      ],
+      "n_ok": 1,
+      "n_tot": 2
+    }
+  ],
+  "summary": {
+    "n_ok": 7,
+    "n_tot": 8,
+    "id_switch_pairs": 1,
+    "n_pids": 7
+  }
+}

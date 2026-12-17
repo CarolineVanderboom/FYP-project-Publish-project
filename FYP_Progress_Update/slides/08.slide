@@ -1,0 +1,72 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#FFFFFF', padding: '0', display: 'flex', flexDirection: 'column' }}>
+  <Box style={{ width: '1280px', height: 60, background: '#1E4FA8', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: '0 60px' }}>
+    <Text style={{ fontSize: 22, color: '#FFFFFF', fontWeight: 'bold' }}>Sanity Check — Results</Text>
+    <Text style={{ fontSize: 14, color: '#E8EFF8' }}>07 · Evidence</Text>
+  </Box>
+  <Box style={{ padding: '22px 60px 0 60px', flexDirection: 'column', gap: 16, flex: 1 }}>
+    <Box style={{ flexDirection: 'row', gap: 24, justifyContent: 'space-around', padding: '8px 0' }}>
+      <Box style={{ flexDirection: 'column', gap: 4, alignItems: 'center', flex: 1 }}>
+        <Text style={{ fontSize: 44, color: '#1E4FA8', fontWeight: 'bold' }}>0.677</Text>
+        <Text style={{ fontSize: 16, color: '#4A5568' }}>Accuracy</Text>
+      </Box>
+      <Box style={{ flexDirection: 'column', gap: 4, alignItems: 'center', flex: 1 }}>
+        <Text style={{ fontSize: 44, color: '#1E4FA8', fontWeight: 'bold' }}>0.596</Text>
+        <Text style={{ fontSize: 16, color: '#4A5568' }}>Macro-F1</Text>
+      </Box>
+      <Box style={{ flexDirection: 'column', gap: 4, alignItems: 'center', flex: 1 }}>
+        <Text style={{ fontSize: 44, color: '#1E4FA8', fontWeight: 'bold' }}>0.852</Text>
+        <Text style={{ fontSize: 16, color: '#4A5568' }}>Recall (abnormal)</Text>
+      </Box>
+      <Box style={{ flexDirection: 'column', gap: 4, alignItems: 'center', flex: 1 }}>
+        <Text style={{ fontSize: 44, color: '#D9534F', fontWeight: 'bold' }}>0.336</Text>
+        <Text style={{ fontSize: 16, color: '#4A5568' }}>Recall (normal)</Text>
+      </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 24, flex: 1 }}>
+      <Box style={{ flex: 1.4, flexDirection: 'column', gap: 8 }}>
+        <Text style={{ fontSize: 18, color: '#1E4FA8', fontWeight: 'bold' }}>Per-fold (leave-one-video-out)</Text>
+        <Table
+          style={{ width: '100%', height: 150 }}
+          defaultTextStyle={{ fontSize: 15, textAlign: 'center', color: '#1A2230' }}
+          defaultCellStyle={{ border: { left: { width: 1, color: '#D6DCE5' }, right: { width: 1, color: '#D6DCE5' }, top: { width: 1, color: '#D6DCE5' }, bottom: { width: 1, color: '#D6DCE5' } } }}
+          cells={[
+            [
+              { text: 'Test video', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#1E4FA8' } } },
+              { text: 'n', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#1E4FA8' } } },
+              { text: 'Acc', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#1E4FA8' } } },
+              { text: 'Macro-F1', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#1E4FA8' } } },
+              { text: 'Rec(n)', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#1E4FA8' } } },
+              { text: 'Rec(a)', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#1E4FA8' } } }
+            ],
+            [ 'Shoplifting001', '263', '0.681', '0.595', '0.266', { text: '0.974', textStyle: { bold: true, color: '#1E4FA8' } } ],
+            [ 'Stealing002', '54', '0.722', '0.521', { text: '1.000', textStyle: { bold: true, color: '#1E4FA8' } }, '0.712' ],
+            [ 'Fighting002', '42', '0.595', '0.589', '0.909', { text: '0.484', textStyle: { bold: true, color: '#D9534F' } } ]
+          ]}
+        />
+      </Box>
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 8 }}>
+        <Text style={{ fontSize: 18, color: '#1E4FA8', fontWeight: 'bold' }}>Confusion (pooled)</Text>
+        <Table
+          style={{ width: '100%', height: 110 }}
+          defaultTextStyle={{ fontSize: 15, textAlign: 'center', color: '#1A2230' }}
+          defaultCellStyle={{ border: { left: { width: 1, color: '#D6DCE5' }, right: { width: 1, color: '#D6DCE5' }, top: { width: 1, color: '#D6DCE5' }, bottom: { width: 1, color: '#D6DCE5' } } }}
+          cells={[
+            [
+              { text: '', cellStyle: { background: { color: '#1E4FA8' } } },
+              { text: 'pred normal', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#1E4FA8' } } },
+              { text: 'pred abnormal', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#1E4FA8' } } }
+            ],
+            [ { text: 'true normal', textStyle: { bold: true } }, '41', { text: '81', textStyle: { bold: true, color: '#D9534F' } } ],
+            [ { text: 'true abnormal', textStyle: { bold: true } }, '35', { text: '202', textStyle: { bold: true, color: '#1E4FA8' } } ]
+          ]}
+        />
+        <Text style={{ fontSize: 14, color: '#8B97A8', lineHeight: 1.5 }}>n = 122 normal, 237 abnormal. 66% of normal misclassified as abnormal.</Text>
+      </Box>
+    </Box>
+    <Box style={{ height: 2, background: '#1E4FA8' }} />
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingBottom: 14 }}>
+      <Text style={{ fontSize: 15, color: '#4A5568' }}>Acc 0.677 is well above 0.50 random — signal exists, but the classifier is biased toward abnormal.</Text>
+      <Text style={{ fontSize: 13, color: '#8B97A8' }}>08 / 11</Text>
+    </Box>
+  </Box>
+</Slide>

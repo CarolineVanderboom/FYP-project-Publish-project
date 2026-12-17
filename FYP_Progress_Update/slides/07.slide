@@ -1,0 +1,41 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#FFFFFF', padding: '0', display: 'flex', flexDirection: 'column' }}>
+  <Box style={{ width: '1280px', height: 60, background: '#1E4FA8', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: '0 60px' }}>
+    <Text style={{ fontSize: 22, color: '#FFFFFF', fontWeight: 'bold' }}>Sanity Check — Motivation &amp; Method</Text>
+    <Text style={{ fontSize: 14, color: '#E8EFF8' }}>06 · 2D Prototype</Text>
+  </Box>
+  <Box style={{ padding: '24px 60px 0 60px', flexDirection: 'column', gap: 18, flex: 1 }}>
+    <Box style={{ background: '#E8EFF8', padding: '12px 22px', flexDirection: 'column', gap: 4 }}>
+      <Text style={{ fontSize: 13, color: '#1E4FA8', fontWeight: 600, letterSpacing: 1 }}>FIRST COMPLETE WITH ONLY 2D LANDMARKS</Text>
+      <Text style={{ fontSize: 19, color: '#1A2230', lineHeight: 1.5 }}>A sanity check — NOT a final baseline. Proves the pipeline runs and 2D keypoints carry signal; does not claim generalisation.</Text>
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 32, flex: 1 }}>
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 16 }}>
+        <Text style={{ fontSize: 20, color: '#1E4FA8', fontWeight: 'bold' }}>Motivation</Text>
+        <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.55 }}><span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>Q1.</span> Does the 2D pipeline run end-to-end? (video → pose → window → classifier → metrics)</Text>
+        <Text style={{ fontSize: 17, color: '#1A2230', lineHeight: 1.55 }}><span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>Q2.</span> Is there measurable signal separating abnormal from normal using only 2D keypoints?</Text>
+        <Text style={{ fontSize: 17, color: '#D9534F', fontWeight: 'bold', lineHeight: 1.55 }}>Explicitly NOT a baseline.</Text>
+        <Text style={{ fontSize: 16, color: '#4A5568', lineHeight: 1.55 }}>A baseline requires a proper dataset split, tuning, ID-drift handling, and the main dataset (Weeks 5–8).</Text>
+        <Box style={{ background: '#F7F9FC', padding: '12px 16px', flexDirection: 'column', gap: 6, borderLeft: '3px solid #1E4FA8' }}>
+          <Text style={{ fontSize: 16, color: '#1A2230', fontWeight: 'bold' }}>Why RandomForest, not the BiLSTM?</Text>
+          <Text style={{ fontSize: 15, color: '#4A5568', lineHeight: 1.5 }}>A non-temporal classifier isolates whether the 2D keypoints themselves carry signal — without conflating it with sequence-model tuning. If RF can't beat random, the BiLSTM won't either.</Text>
+        </Box>
+      </Box>
+      <Box style={{ width: 1, background: '#D6DCE5' }} />
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 14 }}>
+        <Text style={{ fontSize: 20, color: '#1E4FA8', fontWeight: 'bold' }}>Method</Text>
+        <Text style={{ fontSize: 16, color: '#1A2230', lineHeight: 1.5 }}><span style={{ fontWeight: 'bold' }}>Data</span> 3 UCF-Crime clips: Shoplifting001 (145s), Stealing002 (117s), Fighting002 (90s)</Text>
+        <Text style={{ fontSize: 16, color: '#1A2230', lineHeight: 1.5 }}><span style={{ fontWeight: 'bold' }}>Labels</span> Hand-marked event bounds; normal = before/after event, abnormal = during</Text>
+        <Text style={{ fontSize: 16, color: '#1A2230', lineHeight: 1.5 }}><span style={{ fontWeight: 'bold' }}>Window</span> seq_len = 15 sampled frames (~1s), step = 5, per person_id</Text>
+        <Text style={{ fontSize: 16, color: '#1A2230', lineHeight: 1.5 }}><span style={{ fontWeight: 'bold' }}>Features</span> 390-d = 15 × 13 joints × 2 coords; missing joints = −1</Text>
+        <Text style={{ fontSize: 16, color: '#1A2230', lineHeight: 1.5 }}><span style={{ fontWeight: 'bold' }}>Classifier</span> RandomForest, 100 trees, class_weight = balanced</Text>
+        <Text style={{ fontSize: 16, color: '#1A2230', lineHeight: 1.5 }}><span style={{ fontWeight: 'bold' }}>Split</span> Leave-one-video-out, 3 folds</Text>
+        <Text style={{ fontSize: 16, color: '#1A2230', lineHeight: 1.5 }}><span style={{ fontWeight: 'bold' }}>Keypoints</span> YOLO11s-pose, frame_skip = 2 → 15 fps effective</Text>
+      </Box>
+    </Box>
+    <Box style={{ height: 2, background: '#1E4FA8' }} />
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingBottom: 14 }}>
+      <Text style={{ fontSize: 15, color: '#4A5568' }}>359 windows total (normal = 122, abnormal = 237).</Text>
+      <Text style={{ fontSize: 13, color: '#8B97A8' }}>07 / 11</Text>
+    </Box>
+  </Box>
+</Slide>

@@ -1,0 +1,873 @@
+{
+ "meta": {
+  "script": "activity_demo/eval_image_degradation.py",
+  "data": "activity_demo/data/sequences/activity_data.npz (300 self-recorded clips)",
+  "n_clips": 300,
+  "n_test": 75,
+  "is_full_test_fold": true,
+  "split": "stratified random, seed=42, test_size=0.25 (same as train.py/train_lstm.py)",
+  "classes": [
+   "standing",
+   "arms_raised",
+   "squat",
+   "biceps_curl",
+   "shoulder_press",
+   "jumping_jack"
+  ],
+  "test_per_class": {
+   "standing": 8,
+   "arms_raised": 12,
+   "squat": 13,
+   "biceps_curl": 16,
+   "shoulder_press": 18,
+   "jumping_jack": 8
+  },
+  "models": [
+   "RF",
+   "LSTM",
+   "RF+LSTM (probability average), frozen"
+  ],
+  "detector": "yolo11s-pose.pt, make_backend('yolo') defaults, one fresh backend per condition, 75 test clips in filename order",
+  "feature_pipeline": "extract_keypoints.crop_and_resample (24 frames) + features.compute_features (36-d), unchanged",
+  "conditions": {
+   "clean": "identity (paired baseline, re-run with same 75-clip traversal)",
+   "brightness": {
+    "gain": [
+     0.7,
+     0.4,
+     0.25
+    ],
+    "op": "clip(pixel * gain, 0, 255)"
+   },
+   "blur": {
+    "sigma_px": [
+     1.5,
+     3.0,
+     5.0
+    ],
+    "op": "cv2.GaussianBlur(frame, (0,0), sigma)"
+   },
+   "patch": {
+    "patch_torso": "square side 0.28*H at (0.53W, 0.48H), fill gray 128 (~15% of person bbox area)",
+    "patch_lower": "square side 0.30*H at (0.55W, 0.82H), fill gray 128 (knees/ankles region)"
+   },
+   "jpeg": {
+    "quality": 15
+   }
+  },
+  "determinism": "all degradations deterministic; no random seeds; YOLO inference deterministic",
+  "clean_paired_vs_original_csv": {
+   "n_clips_differ_gt_1e-3": 14,
+   "n_clips_compared": 75,
+   "max_abs_diff": 0.43397998809814453,
+   "explanation": "clean_paired re-runs YOLO on the 75 test clips only (one shared tracker backend, filename order). The original pose_keypoints.csv was extracted over all 300 clips with a persistent BoT-SORT tracker, so tracker state carried across clip boundaries makes a subset of clips differ slightly (resampling window shifts by 1-2 frames). Official clean macro-F1 on the stored split (eval_corruption.py): RF 1.000 / LSTM 0.973 / ENS 0.989; clean_paired here: RF 0.988 / LSTM 0.977 / ENS 0.989. All clean-vs-degraded contrasts below are paired against clean_paired (same traversal), not against the stored CSV."
+  },
+  "caveats": [
+   "no ground-truth joint coordinates: shift is vs clean YOLO output on the same frame, not true error",
+   "same subject, same room, same clothing; synthetic pixel degradation is not real environmental shift",
+   "unanswered clips (fewer than MIN_FRAMES=6 valid frames) are reported separately and also counted as errors in *_unanswered_as_error"
+  ]
+ },
+ "conditions": {
+  "clean": {
+   "n_clips": 75,
+   "n_verdict": 75,
+   "answer_rate": 1.0,
+   "frame_coverage": 0.9605103280680437,
+   "n_feat_total": 3162,
+   "n_proc_total": 3292,
+   "models": {
+    "RF": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9884508164078056,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      0.9375,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.9866666666666667,
+     "macro_f1_unanswered_as_error": 0.9884508164078056
+    },
+    "LSTM": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9765561015561016,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.8461538461538461,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.9733333333333334,
+     "macro_f1_unanswered_as_error": 0.9765561015561016
+    },
+    "RF+LSTM": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9888288288288288,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.9866666666666667,
+     "macro_f1_unanswered_as_error": 0.9888288288288288
+    }
+   },
+   "kp_conf_mean": 0.9251192808151245,
+   "shift_vs_clean": {
+    "n_paired_clips": 75,
+    "joint_frame_median_sw": 0.0,
+    "joint_frame_p90_sw": 0.0,
+    "frac_joint_frames_gt_0.5sw": 0.0,
+    "per_joint_median_sw": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "high_conf_frac_gt_0.5sw": 0.0,
+    "high_conf_share_of_gt_0.5sw": 0.0
+   }
+  },
+  "bright_0.70": {
+   "n_clips": 75,
+   "n_verdict": 75,
+   "answer_rate": 1.0,
+   "frame_coverage": 0.9611178614823815,
+   "n_feat_total": 3164,
+   "n_proc_total": 3292,
+   "models": {
+    "RF": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0
+    },
+    "LSTM": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9765561015561016,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.8461538461538461,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.9733333333333334,
+     "macro_f1_unanswered_as_error": 0.9765561015561016
+    },
+    "RF+LSTM": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9888288288288288,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.9866666666666667,
+     "macro_f1_unanswered_as_error": 0.9888288288288288
+    }
+   },
+   "kp_conf_mean": 0.9232395887374878,
+   "shift_vs_clean": {
+    "n_paired_clips": 75,
+    "joint_frame_median_sw": 0.008954545482993126,
+    "joint_frame_p90_sw": 0.06078227981925011,
+    "frac_joint_frames_gt_0.5sw": 0.009542483660130718,
+    "per_joint_median_sw": [
+     0.0037743146531283855,
+     0.003694508457556367,
+     0.0035743622574955225,
+     0.00492466613650322,
+     0.004711083602160215,
+     0.006840862333774567,
+     0.006799530237913132,
+     0.012451604008674622,
+     0.01143807265907526,
+     0.015657998621463776,
+     0.013847336173057556,
+     0.009284161031246185,
+     0.009549356997013092,
+     0.012872898951172829,
+     0.012356618419289589,
+     0.016213703900575638,
+     0.01578412391245365
+    ],
+    "high_conf_frac_gt_0.5sw": 0.008674951581665591,
+    "high_conf_share_of_gt_0.5sw": 0.7363013698630136
+   }
+  },
+  "bright_0.40": {
+   "n_clips": 75,
+   "n_verdict": 75,
+   "answer_rate": 1.0,
+   "frame_coverage": 0.9605103280680437,
+   "n_feat_total": 3162,
+   "n_proc_total": 3292,
+   "models": {
+    "RF": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0
+    },
+    "LSTM": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9888288288288288,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.9866666666666667,
+     "macro_f1_unanswered_as_error": 0.9888288288288288
+    },
+    "RF+LSTM": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9888288288288288,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.9866666666666667,
+     "macro_f1_unanswered_as_error": 0.9888288288288288
+    }
+   },
+   "kp_conf_mean": 0.9206382632255554,
+   "shift_vs_clean": {
+    "n_paired_clips": 75,
+    "joint_frame_median_sw": 0.022930873557925224,
+    "joint_frame_p90_sw": 0.14801599085330963,
+    "frac_joint_frames_gt_0.5sw": 0.02516339869281046,
+    "per_joint_median_sw": [
+     0.010236618109047413,
+     0.009840374812483788,
+     0.009321380406618118,
+     0.011379631236195564,
+     0.012157902121543884,
+     0.016945485025644302,
+     0.01717115193605423,
+     0.035757046192884445,
+     0.031721729785203934,
+     0.044855885207653046,
+     0.04395943135023117,
+     0.024228699505329132,
+     0.02584482915699482,
+     0.0302205178886652,
+     0.029457204043865204,
+     0.04009633511304855,
+     0.035453714430332184
+    ],
+    "high_conf_frac_gt_0.5sw": 0.021247206987609183,
+    "high_conf_share_of_gt_0.5sw": 0.6792207792207792
+   }
+  },
+  "bright_0.25": {
+   "n_clips": 75,
+   "n_verdict": 75,
+   "answer_rate": 1.0,
+   "frame_coverage": 0.959902794653706,
+   "n_feat_total": 3160,
+   "n_proc_total": 3292,
+   "models": {
+    "RF": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0
+    },
+    "LSTM": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9888288288288288,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.9866666666666667,
+     "macro_f1_unanswered_as_error": 0.9888288288288288
+    },
+    "RF+LSTM": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9888288288288288,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.9866666666666667,
+     "macro_f1_unanswered_as_error": 0.9888288288288288
+    }
+   },
+   "kp_conf_mean": 0.91827791929245,
+   "shift_vs_clean": {
+    "n_paired_clips": 75,
+    "joint_frame_median_sw": 0.03350017964839935,
+    "joint_frame_p90_sw": 0.21087577939033508,
+    "frac_joint_frames_gt_0.5sw": 0.038496732026143794,
+    "per_joint_median_sw": [
+     0.016514090821146965,
+     0.01478753611445427,
+     0.014584580436348915,
+     0.015562616288661957,
+     0.01772104576230049,
+     0.0252559632062912,
+     0.024245820939540863,
+     0.05320099741220474,
+     0.04524002596735954,
+     0.06549394875764847,
+     0.06445254385471344,
+     0.036981649696826935,
+     0.03724537044763565,
+     0.04432392865419388,
+     0.04127689078450203,
+     0.05489666014909744,
+     0.054851967841386795
+    ],
+    "high_conf_frac_gt_0.5sw": 0.029522253981216825,
+    "high_conf_share_of_gt_0.5sw": 0.6137521222410866
+   }
+  },
+  "blur_1.5": {
+   "n_clips": 75,
+   "n_verdict": 75,
+   "answer_rate": 1.0,
+   "frame_coverage": 0.959902794653706,
+   "n_feat_total": 3160,
+   "n_proc_total": 3292,
+   "models": {
+    "RF": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9822222222222222,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.875
+     ],
+     "accuracy_unanswered_as_error": 0.9866666666666667,
+     "macro_f1_unanswered_as_error": 0.9822222222222222
+    },
+    "LSTM": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9888288288288288,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.9866666666666667,
+     "macro_f1_unanswered_as_error": 0.9888288288288288
+    },
+    "RF+LSTM": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9888288288288288,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.9866666666666667,
+     "macro_f1_unanswered_as_error": 0.9888288288288288
+    }
+   },
+   "kp_conf_mean": 0.9221264719963074,
+   "shift_vs_clean": {
+    "n_paired_clips": 75,
+    "joint_frame_median_sw": 0.020766519010066986,
+    "joint_frame_p90_sw": 0.1637481153011322,
+    "frac_joint_frames_gt_0.5sw": 0.02872549019607843,
+    "per_joint_median_sw": [
+     0.012738149613142014,
+     0.012062277644872665,
+     0.010769054293632507,
+     0.012819804251194,
+     0.011229860596358776,
+     0.013429217040538788,
+     0.013090959750115871,
+     0.024100568145513535,
+     0.024508709087967873,
+     0.030196407809853554,
+     0.029206532984972,
+     0.024969007819890976,
+     0.024825990200042725,
+     0.029514044523239136,
+     0.028795236721634865,
+     0.03581957519054413,
+     0.033037830144166946
+    ],
+    "high_conf_frac_gt_0.5sw": 0.027128648823481847,
+    "high_conf_share_of_gt_0.5sw": 0.7633674630261661
+   }
+  },
+  "blur_3.0": {
+   "n_clips": 75,
+   "n_verdict": 75,
+   "answer_rate": 1.0,
+   "frame_coverage": 0.9595990279465371,
+   "n_feat_total": 3159,
+   "n_proc_total": 3292,
+   "models": {
+    "RF": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9694017094017094,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      1.0,
+      1.0,
+      0.875
+     ],
+     "accuracy_unanswered_as_error": 0.9733333333333334,
+     "macro_f1_unanswered_as_error": 0.9694017094017094
+    },
+    "LSTM": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9736485631741799,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.9733333333333334,
+     "macro_f1_unanswered_as_error": 0.9736485631741799
+    },
+    "RF+LSTM": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9888288288288288,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.9866666666666667,
+     "macro_f1_unanswered_as_error": 0.9888288288288288
+    }
+   },
+   "kp_conf_mean": 0.9156000018119812,
+   "shift_vs_clean": {
+    "n_paired_clips": 75,
+    "joint_frame_median_sw": 0.044508617371320724,
+    "joint_frame_p90_sw": 0.2611895501613617,
+    "frac_joint_frames_gt_0.5sw": 0.04820261437908497,
+    "per_joint_median_sw": [
+     0.03499670699238777,
+     0.03193288296461105,
+     0.028751671314239502,
+     0.026486551389098167,
+     0.02690671570599079,
+     0.030845798552036285,
+     0.02964441105723381,
+     0.05625351518392563,
+     0.051900558173656464,
+     0.06996850669384003,
+     0.06821781396865845,
+     0.04735242575407028,
+     0.0475783571600914,
+     0.06501995027065277,
+     0.05909964069724083,
+     0.06924712657928467,
+     0.06774558126926422
+    ],
+    "high_conf_frac_gt_0.5sw": 0.036692336202281434,
+    "high_conf_share_of_gt_0.5sw": 0.6040677966101695
+   }
+  },
+  "blur_5.0": {
+   "n_clips": 75,
+   "n_verdict": 75,
+   "answer_rate": 1.0,
+   "frame_coverage": 0.9605103280680437,
+   "n_feat_total": 3162,
+   "n_proc_total": 3292,
+   "models": {
+    "RF": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.975136476426799,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.9733333333333334,
+     "macro_f1_unanswered_as_error": 0.975136476426799
+    },
+    "LSTM": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9736485631741799,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.9733333333333334,
+     "macro_f1_unanswered_as_error": 0.9736485631741799
+    },
+    "RF+LSTM": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9736485631741799,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.9733333333333334,
+     "macro_f1_unanswered_as_error": 0.9736485631741799
+    }
+   },
+   "kp_conf_mean": 0.9082506895065308,
+   "shift_vs_clean": {
+    "n_paired_clips": 75,
+    "joint_frame_median_sw": 0.07382334768772125,
+    "joint_frame_p90_sw": 0.38431698083877563,
+    "frac_joint_frames_gt_0.5sw": 0.07310457516339869,
+    "per_joint_median_sw": [
+     0.06208157539367676,
+     0.05898334085941315,
+     0.05545846372842789,
+     0.04423298314213753,
+     0.048523664474487305,
+     0.05149832367897034,
+     0.048783741891384125,
+     0.08816802501678467,
+     0.08082467317581177,
+     0.10175161063671112,
+     0.10136057436466217,
+     0.08169751614332199,
+     0.07515861093997955,
+     0.11594493687152863,
+     0.10082516074180603,
+     0.11176270246505737,
+     0.11733455955982208
+    ],
+    "high_conf_frac_gt_0.5sw": 0.04358587129792768,
+    "high_conf_share_of_gt_0.5sw": 0.4644613321412606
+   }
+  },
+  "patch_torso": {
+   "n_clips": 75,
+   "n_verdict": 74,
+   "answer_rate": 0.9866666666666667,
+   "frame_coverage": 0.8997569866342648,
+   "n_feat_total": 2962,
+   "n_proc_total": 3292,
+   "models": {
+    "RF": {
+     "accuracy": 0.9459459459459459,
+     "macro_f1": 0.9472944372944373,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      0.8666666666666667,
+      1.0,
+      0.875
+     ],
+     "accuracy_unanswered_as_error": 0.9333333333333333,
+     "macro_f1_unanswered_as_error": 0.9419578198888544
+    },
+    "LSTM": {
+     "accuracy": 0.9054054054054054,
+     "macro_f1": 0.9023391812865498,
+     "per_class_recall": [
+      1.0,
+      0.5,
+      0.9230769230769231,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.8933333333333333,
+     "macro_f1_unanswered_as_error": 0.8969628372005283
+    },
+    "RF+LSTM": {
+     "accuracy": 0.9324324324324325,
+     "macro_f1": 0.9340852130325814,
+     "per_class_recall": [
+      1.0,
+      0.6666666666666666,
+      0.9230769230769231,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.92,
+     "macro_f1_unanswered_as_error": 0.9287088689465599
+    }
+   },
+   "kp_conf_mean": 0.8820343613624573,
+   "shift_vs_clean": {
+    "n_paired_clips": 74,
+    "joint_frame_median_sw": 0.024875875562429428,
+    "joint_frame_p90_sw": 0.4556524157524109,
+    "frac_joint_frames_gt_0.5sw": 0.09336910439851616,
+    "per_joint_median_sw": [
+     0.01043098233640194,
+     0.008544540032744408,
+     0.010413951240479946,
+     0.013944161124527454,
+     0.014231272041797638,
+     0.028920873999595642,
+     0.023284096270799637,
+     0.0549921840429306,
+     0.04205946624279022,
+     0.052249662578105927,
+     0.04168025031685829,
+     0.030689001083374023,
+     0.03291653096675873,
+     0.031828317791223526,
+     0.034621141850948334,
+     0.0349489226937294,
+     0.037186913192272186
+    ],
+    "high_conf_frac_gt_0.5sw": 0.055785309718601093,
+    "high_conf_share_of_gt_0.5sw": 0.4402270308620078
+   }
+  },
+  "patch_lower": {
+   "n_clips": 75,
+   "n_verdict": 75,
+   "answer_rate": 1.0,
+   "frame_coverage": 0.9592952612393681,
+   "n_feat_total": 3158,
+   "n_proc_total": 3292,
+   "models": {
+    "RF": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9706730386300279,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      0.9375,
+      1.0,
+      0.875
+     ],
+     "accuracy_unanswered_as_error": 0.9733333333333334,
+     "macro_f1_unanswered_as_error": 0.9706730386300279
+    },
+    "LSTM": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9736485631741799,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.9733333333333334,
+     "macro_f1_unanswered_as_error": 0.9736485631741799
+    },
+    "RF+LSTM": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9888288288288288,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.9866666666666667,
+     "macro_f1_unanswered_as_error": 0.9888288288288288
+    }
+   },
+   "kp_conf_mean": 0.8908485174179077,
+   "shift_vs_clean": {
+    "n_paired_clips": 75,
+    "joint_frame_median_sw": 0.019935261458158493,
+    "joint_frame_p90_sw": 0.3494393527507782,
+    "frac_joint_frames_gt_0.5sw": 0.07447712418300653,
+    "per_joint_median_sw": [
+     0.0069028837606310844,
+     0.006989525631070137,
+     0.005884422920644283,
+     0.009504150599241257,
+     0.00941227562725544,
+     0.016953617334365845,
+     0.015914514660835266,
+     0.026084477081894875,
+     0.029704485088586807,
+     0.0271499864757061,
+     0.025463247671723366,
+     0.025891177356243134,
+     0.027928713709115982,
+     0.05214458331465721,
+     0.052657537162303925,
+     0.06321170926094055,
+     0.05114420875906944
+    ],
+    "high_conf_frac_gt_0.5sw": 0.0464437481220758,
+    "high_conf_share_of_gt_0.5sw": 0.4747696358051777
+   }
+  },
+  "jpeg_15": {
+   "n_clips": 75,
+   "n_verdict": 75,
+   "answer_rate": 1.0,
+   "frame_coverage": 0.959902794653706,
+   "n_feat_total": 3160,
+   "n_proc_total": 3292,
+   "models": {
+    "RF": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9822222222222222,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.875
+     ],
+     "accuracy_unanswered_as_error": 0.9866666666666667,
+     "macro_f1_unanswered_as_error": 0.9822222222222222
+    },
+    "LSTM": {
+     "accuracy": 0.96,
+     "macro_f1": 0.9613860183713125,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.8461538461538461,
+      0.9375,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.96,
+     "macro_f1_unanswered_as_error": 0.9613860183713125
+    },
+    "RF+LSTM": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9736485631741799,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.9733333333333334,
+     "macro_f1_unanswered_as_error": 0.9736485631741799
+    }
+   },
+   "kp_conf_mean": 0.9260299205780029,
+   "shift_vs_clean": {
+    "n_paired_clips": 75,
+    "joint_frame_median_sw": 0.044526390731334686,
+    "joint_frame_p90_sw": 0.3281240463256836,
+    "frac_joint_frames_gt_0.5sw": 0.0619281045751634,
+    "per_joint_median_sw": [
+     0.01988820731639862,
+     0.017916608601808548,
+     0.0179549902677536,
+     0.021472878754138947,
+     0.0248551107943058,
+     0.034628976136446,
+     0.03489673137664795,
+     0.0781950056552887,
+     0.06215225160121918,
+     0.10162708163261414,
+     0.08739867061376572,
+     0.04322422295808792,
+     0.04135194420814514,
+     0.057032473385334015,
+     0.05634760856628418,
+     0.07088261842727661,
+     0.06488324701786041
+    ],
+    "high_conf_frac_gt_0.5sw": 0.05421951902684967,
+    "high_conf_share_of_gt_0.5sw": 0.7150395778364116
+   }
+  }
+ }
+}

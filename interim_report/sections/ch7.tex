@@ -1,0 +1,23 @@
+\chapter{Conclusion}
+\label{ch:conclusion}
+
+This interim report has described a complete and reproducible real-time
+exercise-recognition baseline built on a frozen 2D pose detector, a
+body-scale-normalised feature representation and an RF/LSTM ensemble, together
+with a confidence-aware gating prototype and a replay protocol that lets
+recorded sessions be re-run frame-accurately through the live code. On
+self-recorded data the classifier is accurate within its sensing domain, the
+replay regression is consistent, and the reliability cues already in the
+prototype change end-to-end behaviour in measurable ways. The same evidence,
+however, also shows the limits of hand-tuned rules: they lack calibration,
+are evaluated at segment rather than joint level, and have not been tested
+under controlled degradation on a dataset with annotated joints.
+
+The plan for the remainder of the project turns these cues into a calibrated,
+joint-level reliability estimate built from detector confidence,
+body-normalised motion residuals and projected-limb consistency, drives a
+lightweight short-gap recovery and abstention mechanism with it, and evaluates
+it against confidence-only, interpolation and generative-completion baselines
+on Penn Action under a controlled-degradation protocol. Gate A at week four
+will decide whether the premise holds; the self-recorded recordings and the
+existing live pipeline remain as complementary real-world evidence.

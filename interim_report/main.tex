@@ -1,0 +1,146 @@
+% !TEX program = pdflatex
+% =====================================================================
+%  COMP3050 Individual Dissertation -- Interim Report
+%  Author: Yihan Zhang (20616645)  |  Supervisor: Dr Mujtaba Asad
+%  Compile on Overleaf with pdfLaTeX + BibTeX (standard recipe).
+%  Files needed in the same Overleaf project: main.tex, references.bib,
+%  and the sections/ folder.
+% =====================================================================
+\documentclass[12pt,a4paper]{report}
+
+% ---------- packages ----------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{ragged2e}
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\usepackage{tocloft}
+\usepackage{microtype}
+\setlength{\cftbeforechapskip}{2pt}
+\setlength{\cftbeforesecskip}{0pt}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,patterns}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf,justification=justified,singlelinecheck=false}
+
+% ---------- layout ----------
+\setstretch{1.06}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\arraystretch}{1.12}
+\newcommand{\wordcount}{4,723}   % rendered body words (Abstract + Ch.1-7 incl. tables/captions, excl. cover, contents, references, appendix)
+\renewcommand{\bibname}{References}
+\newcommand{\studentemail}{scyyz32@nottingham.edu.cn}
+
+% chapter headings: compact style similar to the example reports
+\usepackage{titlesec}
+\titleformat{\chapter}[display]
+  {\normalfont\huge\bfseries\filcenter}{\chaptertitlename\ \thechapter}{12pt}{\Huge\filcenter}
+\titlespacing*{\chapter}{0pt}{10pt}{22pt}
+\titleformat{\section}{\normalfont\Large\bfseries}{\thesection}{0.8em}{}
+\titlespacing*{\section}{0pt}{9pt}{4pt}
+\titleformat{\subsection}{\normalfont\large\bfseries}{\thesubsection}{0.7em}{}
+
+% colours for the Gantt chart / tables
+\definecolor{cvblue}{HTML}{2F5D8A}
+\definecolor{cvorange}{HTML}{D9822B}
+\definecolor{cvgreen}{HTML}{3F7D4E}
+\definecolor{cvgray}{HTML}{6B7280}
+
+\begin{document}
+
+% =====================================================================
+%  COVER PAGE (mandatory details per COMP3050 issue sheet)
+% =====================================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+\vspace*{0.6cm}
+
+{\large\scshape School of Computer Science\\[2pt]
+University of Nottingham Ningbo China}\\[0.35cm]
+{\large\scshape COMP3050 Individual Dissertation}\\[1.3cm]
+
+\rule{\linewidth}{0.4pt}\\[0.5cm]
+{\Huge\bfseries Adaptive Joint Reliability Estimation and\\[6pt]
+Recovery for Real-Time Pose-Based Exercise Recognition}\\[0.45cm]
+{\large\itshape Interim Report}\\[0.3cm]
+\rule{\linewidth}{0.4pt}\\[1.4cm]
+
+{\large\bfseries Yihan Zhang}\\[0.35cm]
+{\normalsize Student ID: 20616645}\\
+{\normalsize Email: \studentemail}\\
+{\normalsize Programme: BSc Computer Science and Artificial Intelligence (CSAI)}\\[0.9cm]
+
+\begin{minipage}{0.84\linewidth}
+\centering
+\begin{tabular}{@{}ll@{}}
+\textbf{Module code:} & COMP3050 \\
+\textbf{Supervisor:} & Dr Mujtaba Asad \\
+\textbf{Submission type:} & Interim Report \\
+\textbf{Word count:} & \wordcount\ (excl.\ cover, references and appendix) \\
+\textbf{Date:} & 22 December 2026 \\
+\end{tabular}
+\end{minipage}
+
+\vfill
+
+\begin{minipage}{0.88\linewidth}
+\rule{\linewidth}{0.4pt}\\[4pt]
+\textbf{Declaration of Originality}\\[3pt]
+\small
+I declare that the work presented in this report is my own and has been
+carried out in accordance with the University's rules on academic integrity.
+All sources of information and material have been acknowledged by means of
+references. This report has not been submitted for assessment in any other
+module or degree programme.\\[8pt]
+Signed: \textit{Yihan Zhang} \hfill Date: 22 December 2026\\[2pt]
+\rule{\linewidth}{0.4pt}
+\end{minipage}
+
+\vspace{0.5cm}
+\end{titlepage}
+
+\setcounter{page}{2}
+\phantomsection
+\addcontentsline{toc}{chapter}{Abstract}
+\chapter*{Abstract}
+\input{sections/abstract}
+\clearpage
+\tableofcontents
+\clearpage
+
+% =====================================================================
+%  BODY
+% =====================================================================
+\input{sections/ch1}
+\input{sections/ch2}
+\input{sections/ch3}
+\input{sections/ch4}
+\input{sections/ch5}
+\input{sections/ch6}
+\input{sections/ch7}
+\input{sections/appendix}
+
+% =====================================================================
+%  REFERENCES
+% =====================================================================
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{References}
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}

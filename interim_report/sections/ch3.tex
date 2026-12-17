@@ -1,0 +1,184 @@
+\chapter{Work Completed: Baseline, Reliability Cues and Replay Protocol}
+\label{ch:work}
+
+The design is modular: pose detector, feature representation, classifier and
+decision logic are separate, and every evaluation replays recordings through
+the identical inference code rather than an offline re-implementation.
+
+\section{System Overview}
+\label{sec:overview}
+
+Figure~\ref{fig:pipeline} shows the live path. A 30-fps frame passes to a
+frozen YOLO11s-pose model with a persistent tracker; each person becomes an
+independent tracker object receiving 17 keypoints with confidences. A
+geometric guard substitutes the last stable skeleton when proportions are
+physically implausible; bounded hold completion fills short limb gaps from
+recent observations. An event-driven state machine detects the start and end
+of a movement, trims static head and tail frames and resamples the segment to
+24 uniformly spaced frames, matching training-sample construction. The
+24$\times$36 sequence is classified by the RF/LSTM ensemble, and
+confidence-aware rules show a verdict, route it to a specialist head, or
+abstain.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  font=\scriptsize,
+  box/.style={draw=black!55, rounded corners=2pt, fill=blue!4, align=center,
+              text width=3.05cm, minimum height=0.92cm, inner sep=3pt},
+  arr/.style={-{Latex[length=2.2mm]}, semithick, draw=black!70}
+]
+\node[box] (cam)  at (0,0)      {Camera frame\\(30\,fps)};
+\node[box] (det)  at (4.05,0)   {YOLO11s-pose\\(frozen) + tracker};
+\node[box] (geo)  at (8.10,0)   {Geometry guard\\(projected consistency)};
+\node[box] (hold) at (12.15,0)  {Bounded hold\\completion};
+\node[box] (seg)  at (12.15,-1.75) {Event-driven\\segmentation};
+\node[box] (feat) at (8.10,-1.75) {36-d body-scale\\normalised features};
+\node[box] (clf)  at (4.05,-1.75) {RF $+$ LSTM\\probability fusion};
+\node[box] (gate) at (0,-1.75)  {Confidence-aware\\gate / abstention};
+\draw[arr] (cam)--(det);
+\draw[arr] (det)--(geo);
+\draw[arr] (geo)--(hold);
+\draw[arr] (hold)--(seg);
+\draw[arr] (seg)--(feat);
+\draw[arr] (feat)--(clf);
+\draw[arr] (clf)--(gate);
+\node[font=\footnotesize, text=cvgray, align=center] at (6.075,-2.8)
+  {Implemented with fixed thresholds; the forward plan replaces these\\
+   with calibrated joint-level reliability scores.};
+\end{tikzpicture}
+\caption{Completed baseline and live prototype. Each person is tracked
+independently; training and inference share the same features and 24-frame
+sequence construction.}
+\label{fig:pipeline}
+\end{figure}
+
+\section{Pose Backend and Body-Scale Representation}
+\label{sec:backend}
+
+YOLO11s-pose outputs 17 COCO keypoints with per-keypoint confidence and
+persistent identities through its tracking mode; frames are processed at
+30\,fps with a skip of two, giving about 15 feature frames per second. An
+adapter interface keeps the backend replaceable. A comparison with MediaPipe showed it lacked
+persistent identities, lost people under crossing and detected less reliably
+in the room, so YOLO was retained.
+
+To compare people at different distances and viewing angles, each frame
+yields 36 features: 34 are $x,y$ coordinates of the 17 keypoints after
+subtracting the shoulder midpoint and dividing by a body scale
+\begin{equation}
+  s = \max\bigl(\text{shoulder width},\; 0.3 \times \text{torso length}\bigr),
+\end{equation}
+and two are left/right wrist heights relative to the shoulders in that scale.
+Shoulders are the origin because hips disappear first near the camera; the
+maximum with a torso fraction prevents the scale collapsing when a person
+turns sideways. Keypoints with confidence below $0.25$ have coordinates set
+to zero, removing them from the features. These thresholds and the scale are
+the anchors of the reliability logic below.
+
+\section{Dataset and Baseline Classifiers}
+\label{sec:dataset}
+
+The corpus contains 300 clips of six classes from one subject: standing (30),
+arms raised (47), squat (54), biceps curl (64), shoulder press (72) and
+jumping jack (33), of which 68 are supplementary side-view clips of squat,
+curl and press. Each clip follows stand--perform--return and is trimmed by
+motion energy, then resampled to 24 frames. A stratified split yields 225
+training and 75 test clips. Only these 300 clips are used for training; the
+10 December live recordings are evaluation-only, preserving the data
+boundary.
+
+Augmentations simulate field failure modes symmetrically: leg-frozen and
+leg-zeroed copies, vertical stretch, ankle masking, swapped legs, head and
+lower-body masking, mirroring, scale jitter, overhead clipping and arm arcs.
+Symmetry matters: an earlier version gave missing-leg copies mainly to
+squat/jumping jack and the classifier learned that ``legs missing'' implies
+squat.
+
+\begin{table}[htbp]
+\centering
+\caption{Baseline accuracy on the 75-clip held-out test split. Both figures
+are optimistic: one subject and room are shared between training and test.}
+\label{tab:baseline}
+\small
+\begin{tabularx}{\linewidth}{@{}l l Y c@{}}
+\toprule
+\textbf{Model} & \textbf{Input} & \textbf{Configuration} & \textbf{Accuracy}\\
+\midrule
+RF & 864-d vector & 300 trees, balanced weights; ignores temporal order & 1.000 (75/75)\\
+LSTM & 24$\times$36 sequence & 2 layers, hidden 64, dropout 0.3, temporal jitter & 0.973 (73/75); squat recall 0.85\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Reliability Cues Currently Implemented}
+\label{sec:cues}
+
+The prototype already contains the cues that the forward plan will
+calibrate; today they are explicit rules with fixed thresholds
+(Table~\ref{tab:cues}). Completion covers limb joints only and is bounded in
+age and distance: anchors are never fabricated, and an earlier unbounded hold
+stretched shoulders across the screen. The geometric guard replaces an
+implausible skeleton with the last stable one; it affected 160 person-frames
+(about 5\%) in the two-person recording.
+
+\begin{table}[htbp]
+\centering
+\caption{Current reliability cues and fixed rules. Thresholds were calibrated
+from the 300 clips and recorded sessions.}
+\label{tab:cues}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\linewidth}{@{}L{2.0cm} L{4.1cm} L{6.4cm} Y@{}}
+\toprule
+\textbf{Cue} & \textbf{Computation} & \textbf{Current rule / threshold} & \textbf{Role}\\
+\midrule
+Confidence $c_k(t)$ & YOLO joint score & $c<0.25$: zeroed; non-wrists kept to $0.30$; wrists need $0.30$ & Input gate; hold trigger\\
+Limb freshness $F_{\text{limb}}$ & Frames with knee/ankle observed ($c\ge0.25$, inside border $0.03$--$0.97$) & $F_{\text{leg}}<0.25$: leg verdicts rejected; $>30\%$ frames without ankles: top-1 $0.45\to0.55$ & Trust in lower-body evidence\\
+Projected consistency & Shoulder ratio, midpoint jump, arm and forearm ratios & Width $\in[0.60,1.60]$; jump $\le0.10$; arm $\in[0.42,1.25]$; forearm $\in[0.33,1.15]$; violation: last stable for $\le6$ frames & Suppresses impossible geometry\\
+Vertical travel & Wrist--shoulder and shoulder excursion in ruler units & $\ge0.30$ (arm classes); $\ge0.50$ (squat) & Requires motion evidence\\
+Bounded hold & Reuse last confident limb position & Elbow/wrist/knee/ankle only; shoulders observed; age $\le24$ frames; radius $\{2.4,4.2,7.8,11.0\}$ & Short-gap recovery baseline\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Replay Protocol and Results}
+\label{sec:replay}
+
+The replay harness imports the live tracker and decision classes and feeds
+recorded frames through the same code path, matching frame skip to the
+recording rate. It logs detections, verdicts, abstentions and switches, and renders
+re-simulated skeletons alone.
+Table~\ref{tab:results} reports three evaluations. Replaying all 300 clips
+yields 307 segments, 225 of them training clips, so 98.4\% measures pipeline
+consistency rather than generalisation. Cropping the bottom 30\% (legs leaving frame) raises squat from 0/8 to 6/8
+and jumping jack from 0/8 to 8/8 after symmetric augmentation and gating. A 146.4\,s two-person recording detects both
+people in 98.1\% of the scored span with two identities and no switches,
+yielding 54 segments and four abstentions. Likewise, the 1.000 RF and 0.973
+LSTM accuracies were obtained on held-out clips from the same subject and
+room; they bound separability of the six classes for that user rather than
+cross-subject accuracy.
+
+\begin{table}[htbp]
+\centering
+\caption{Replay results of the completed baseline.}
+\label{tab:results}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\linewidth}{@{}L{2.0cm} L{3.2cm} L{5.5cm} Y@{}}
+\toprule
+\textbf{Evaluation} & \textbf{Setting} & \textbf{Key result} & \textbf{Notes}\\
+\midrule
+Pipeline replay & 300 clips, 307 segments & RF 300/307; LSTM 300/307; fusion 302/307 (98.4\%) & 225 clips were in training\\
+Occlusion probe & Bottom 30\% cropped & Squat 6/8; jumping jack 8/8; arms 10/10; curl 8/8 & Before: squat 0/8, jumping jack 0/8\\
+Two-person session & 1810 frames, 146.4\,s & Both 1608/1639 (98.1\%); 2 IDs; 0 switches & 54 segments; 4 abstentions; 160 guard frames\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Progress against Objectives}
+O1 is done; O2 needs annotated joints to relate confidence to error; O3 and
+O4 are the forward plan (bounded hold as baseline); O5 runs live but latency
+is unmeasured.

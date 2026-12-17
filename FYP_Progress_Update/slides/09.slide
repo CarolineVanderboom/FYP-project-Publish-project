@@ -1,0 +1,45 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#FFFFFF', padding: '0', display: 'flex', flexDirection: 'column' }}>
+  <Box style={{ width: '1280px', height: 60, background: '#1E4FA8', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: '0 60px' }}>
+    <Text style={{ fontSize: 22, color: '#FFFFFF', fontWeight: 'bold' }}>Sanity Check — Key Findings</Text>
+    <Text style={{ fontSize: 14, color: '#E8EFF8' }}>08 · Interpretation</Text>
+  </Box>
+  <Box style={{ padding: '20px 60px 0 60px', flexDirection: 'column', gap: 12, flex: 1 }}>
+    <Box style={{ background: '#E8EFF8', padding: '12px 22px', flexDirection: 'column', gap: 4 }}>
+      <Text style={{ fontSize: 13, color: '#1E4FA8', fontWeight: 600, letterSpacing: 1 }}>WHAT THE RESULTS MEAN</Text>
+      <Text style={{ fontSize: 19, color: '#1A2230', lineHeight: 1.5 }}>Four findings — one positive, three exposing limitations that argue against treating this as a baseline.</Text>
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 20, flex: 1 }}>
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 12, padding: '18px 20px', background: '#F7F9FC', borderTop: '4px solid #1E4FA8' }}>
+        <Text style={{ fontSize: 15, color: '#1E4FA8', fontWeight: 600, letterSpacing: 1 }}>F1 · POSITIVE</Text>
+        <Text style={{ fontSize: 20, color: '#1A2230', fontWeight: 'bold' }}>Pipeline runs, signal exists</Text>
+        <Text style={{ fontSize: 16, color: '#1A2230', lineHeight: 1.55 }}>Acc <span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>0.677</span> is well above the 0.50 random baseline; macro-F1 <span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>0.596</span> confirms it is not a class-imbalance artefact.</Text>
+        <Text style={{ fontSize: 15, color: '#4A5568', lineHeight: 1.5 }}>Answers both motivation questions affirmatively: the 2D pipeline is functional and 2D keypoints carry discriminative information.</Text>
+      </Box>
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 12, padding: '18px 20px', background: '#FAFAFA', borderTop: '4px solid #8B97A8' }}>
+        <Text style={{ fontSize: 15, color: '#8B97A8', fontWeight: 600, letterSpacing: 1 }}>F2 · KNOWN ISSUE</Text>
+        <Text style={{ fontSize: 20, color: '#1A2230', fontWeight: 'bold' }}>Biased toward abnormal</Text>
+        <Text style={{ fontSize: 16, color: '#1A2230', lineHeight: 1.55 }}><span style={{ fontWeight: 'bold', color: '#D9534F' }}>66%</span> of normal windows (81/122) misclassified as abnormal.</Text>
+        <Text style={{ fontSize: 15, color: '#4A5568', lineHeight: 1.5 }}>Root cause: abnormal:normal ratio ~2:1 (237 vs 122); even with class_weight=balanced the classifier leans majority. Will be addressed by proper split + velocity-gate (Stage 1).</Text>
+      </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 20, flex: 1 }}>
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 12, padding: '18px 20px', background: '#FAFAFA', borderTop: '4px solid #D9534F' }}>
+        <Text style={{ fontSize: 15, color: '#D9534F', fontWeight: 600, letterSpacing: 1 }}>F3 · KEY WEAKNESS</Text>
+        <Text style={{ fontSize: 20, color: '#1A2230', fontWeight: 'bold' }}>Cross-behaviour fails</Text>
+        <Text style={{ fontSize: 16, color: '#1A2230', lineHeight: 1.55 }}>Trained on Shoplifting + Stealing, tested on Fighting → abnormal recall drops to <span style={{ fontWeight: 'bold', color: '#D9534F' }}>0.484</span> (near random).</Text>
+        <Text style={{ fontSize: 15, color: '#4A5568', lineHeight: 1.5 }}>Shoplifting and fighting produce very different 2D motion patterns; 3 clips cannot span the behaviour space. Strongest argument this is NOT a baseline.</Text>
+      </Box>
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 12, padding: '18px 20px', background: '#FAFAFA', borderTop: '4px solid #8B97A8' }}>
+        <Text style={{ fontSize: 15, color: '#8B97A8', fontWeight: 600, letterSpacing: 1 }}>F4 · UNSTABLE</Text>
+        <Text style={{ fontSize: 20, color: '#1A2230', fontWeight: 'bold' }}>Per-fold variance high</Text>
+        <Text style={{ fontSize: 16, color: '#1A2230', lineHeight: 1.55 }}>Macro-F1 across folds: <span style={{ fontWeight: 'bold' }}>0.595 / 0.521 / 0.589</span> — spread of ±0.2.</Text>
+        <Text style={{ fontSize: 15, color: '#4A5568', lineHeight: 1.5 }}>Shoplifting001: model guesses "abnormal" for most frames (rec-n 0.266). 3 clips are insufficient for a stable estimate; the main dataset is required.</Text>
+      </Box>
+    </Box>
+    <Box style={{ height: 2, background: '#1E4FA8' }} />
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingBottom: 14 }}>
+      <Text style={{ fontSize: 15, color: '#4A5568' }}>Confidence: moderate for F1; low-to-moderate for F2–F4 (sample too small for stable estimates).</Text>
+      <Text style={{ fontSize: 13, color: '#8B97A8' }}>09 / 11</Text>
+    </Box>
+  </Box>
+</Slide>

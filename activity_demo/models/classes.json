@@ -1,0 +1,12 @@
+{
+  "classes": [
+    "standing",
+    "arms_raised",
+    "squat",
+    "biceps_curl",
+    "shoulder_press",
+    "jumping_jack"
+  ],
+  "seq_len": 24,
+  "feat_dim": 36
+}

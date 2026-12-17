@@ -1,0 +1,43 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#FFFFFF', padding: '0', display: 'flex', flexDirection: 'column' }}>
+  <Box style={{ width: '1280px', height: 60, background: '#1E4FA8', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: '0 60px' }}>
+    <Text style={{ fontSize: 22, color: '#FFFFFF', fontWeight: 'bold' }}>Confidence-Aware Method Sketch</Text>
+    <Text style={{ fontSize: 14, color: '#E8EFF8' }}>05 · Proposal §8.5</Text>
+  </Box>
+  <Box style={{ padding: '24px 60px 0 60px', flexDirection: 'column', gap: 18, flex: 1 }}>
+    <Box style={{ background: '#E8EFF8', padding: '12px 22px', flexDirection: 'column', gap: 4 }}>
+      <Text style={{ fontSize: 13, color: '#1E4FA8', fontWeight: 600, letterSpacing: 1 }}>DIRECTION ONLY — NOT YET IMPLEMENTED</Text>
+      <Text style={{ fontSize: 19, color: '#1A2230', lineHeight: 1.5 }}>Three techniques to counter keypoint noise. Only Stage 1 is in 2D scope; Stages 2–3 are deferred to the 3D phase.</Text>
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 20, flex: 1 }}>
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 12, padding: '18px 18px', background: '#F7F9FC', borderTop: '4px solid #1E4FA8' }}>
+        <Text style={{ fontSize: 15, color: '#1E4FA8', fontWeight: 600, letterSpacing: 1 }}>STAGE 1 · 2D — IN SCOPE</Text>
+        <Text style={{ fontSize: 20, color: '#1A2230', fontWeight: 'bold' }}>Velocity Gate</Text>
+        <Text style={{ fontSize: 15, color: '#1A2230', lineHeight: 1.55 }}><span style={{ fontWeight: 'bold' }}>Bone-normalised</span> frame-to-frame displacement; catches large jumps (occlusion / ID hand-off).</Text>
+        <Text style={{ fontSize: 15, color: '#1A2230', lineHeight: 1.55 }}><span style={{ fontWeight: 'bold' }}>Does NOT catch</span> high-freq jitter (0.0271) — that is a temporal-smoothing pass.</Text>
+        <Text style={{ fontSize: 15, color: '#1A2230', lineHeight: 1.55 }}>Trigger → t−1 / t+1 interpolation; {">"}3 consecutive frames → mark low-trust, no extrapolation.</Text>
+        <Text style={{ fontSize: 14, color: '#4A5568', lineHeight: 1.5 }}>Threshold τ: data-driven, calibrated in Weeks 7–8.</Text>
+      </Box>
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 12, padding: '18px 18px', background: '#FAFAFA', borderTop: '4px solid #8B97A8' }}>
+        <Text style={{ fontSize: 15, color: '#8B97A8', fontWeight: 600, letterSpacing: 1 }}>STAGE 2 · 3D — DEFERRED</Text>
+        <Text style={{ fontSize: 20, color: '#1A2230', fontWeight: 'bold' }}>Bone-Length Prior</Text>
+        <Text style={{ fontSize: 15, color: '#1A2230', lineHeight: 1.55 }}>Bone-length <span style={{ fontWeight: 'bold' }}>ratio</span> + temporal median ± tolerance as a soft prior.</Text>
+        <Text style={{ fontSize: 15, color: '#D9534F', lineHeight: 1.55 }}><span style={{ fontWeight: 'bold' }}>Cannot hard-threshold in 2D:</span> projection length varies with limb angle to camera.</Text>
+        <Text style={{ fontSize: 15, color: '#1A2230', lineHeight: 1.55 }}>Arm pointing at lens → projected bone shrinks; absolute length threshold would false-alarm.</Text>
+        <Text style={{ fontSize: 14, color: '#4A5568', lineHeight: 1.5 }}>Use as soft prior, not hard reject.</Text>
+      </Box>
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 12, padding: '18px 18px', background: '#FAFAFA', borderTop: '4px solid #8B97A8' }}>
+        <Text style={{ fontSize: 15, color: '#8B97A8', fontWeight: 600, letterSpacing: 1 }}>STAGE 3 · 3D — DEFERRED</Text>
+        <Text style={{ fontSize: 20, color: '#1A2230', fontWeight: 'bold' }}>Cross-Model Vote</Text>
+        <Text style={{ fontSize: 15, color: '#1A2230', lineHeight: 1.55 }}>YOLO conf high + MediaPipe visibility low → conflict alarm.</Text>
+        <Text style={{ fontSize: 15, color: '#D9534F', lineHeight: 1.55 }}><span style={{ fontWeight: 'bold' }}>Two preconditions:</span></Text>
+        <Text style={{ fontSize: 15, color: '#1A2230', lineHeight: 1.55 }}>• Both models must detect the <span style={{ fontWeight: 'bold' }}>same person</span><br/>• MediaPipe not-seeing <span style={{ fontWeight: 'bold' }}>≠ point absent</span> (28.9% detection on CCTV)</Text>
+        <Text style={{ fontSize: 14, color: '#4A5568', lineHeight: 1.5 }}>= §5.2 top-down candidate; inherits its three risks.</Text>
+      </Box>
+    </Box>
+    <Box style={{ height: 2, background: '#1E4FA8' }} />
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingBottom: 14 }}>
+      <Text style={{ fontSize: 15, color: '#4A5568' }}>Only F1 (detected-person keypoint noise) is targeted here; F2 (empty-scene hallucination) is handled by the adapter's mean-score gate.</Text>
+      <Text style={{ fontSize: 13, color: '#8B97A8' }}>06 / 11</Text>
+    </Box>
+  </Box>
+</Slide>

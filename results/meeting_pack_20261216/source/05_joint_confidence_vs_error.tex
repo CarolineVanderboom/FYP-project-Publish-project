@@ -1,0 +1,54 @@
+% Item 5 of 5 — Joint confidence vs joint error (Gate A pilot, one page)
+% Compile from this folder: /tmp/tect/tectonic 05_joint_confidence_vs_error.tex
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1.8cm]{geometry}
+\usepackage{microtype}
+\setlength{\emergencystretch}{2em}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,array}
+\usepackage{ragged2e}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\definecolor{cvblue}{HTML}{2F5D8A}
+\definecolor{cvgray}{HTML}{6B7280}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.2pt}
+\pagestyle{empty}
+\input{pilot_numbers}
+
+\newcommand{\packhead}[3]{%
+  {\small\scshape\color{cvgray} FYP supervision meeting $\cdot$ 16 December 2026 $\cdot$ #1}\\[2pt]
+  {\Large\bfseries\color{cvblue} #2}\\[1pt]
+  {\small Yihan Zhang (20616645) $\cdot$ BSc Computer Science and AI $\cdot$ Supervisor: Dr Mujtaba Asad}\\[-1pt]
+  {\small\color{cvgray} #3}\\[3pt]
+  \noindent\rule{\linewidth}{0.6pt}\par\vspace{2pt}}
+
+\begin{document}
+\packhead{Item 5 of 5}{Joint confidence vs.\ joint error: Gate A pilot}{Do high-confidence wrong joints exist? 75 held-out clips, 28{,}050 joint-frames, two error proxies (no landmark GT on self-recorded data)}
+
+\textbf{Question and data.} Gate A asks whether confidence can already serve as an error bar. We take the 75 held-out clips (same fold as the classifiers), the YOLO keypoints at all 24 resampled frames, and the 17 joints at the 22 interior frames (frames 1--22, so a temporal residual is defined): $75\times22\times17=\pilotN$ joint-frames. Each joint-frame has the YOLO confidence $c\in[0,1]$ and two error proxies, both in shoulder-width (sw) units: (i) \textbf{$e_{cross}$} $=\lVert p_{\text{YOLO}}-p_{\text{RTM}}\rVert/\text{sw}$, the deviation from an independent estimator (RTMPose-S, a different architecture trained on different data; 100\% of frames valid); (ii) \textbf{$e_{kin}$} $=\lVert p_t-\tfrac12(p_{t-1}+p_{t+1})\rVert/\text{sw}$, a linear-interpolation (constant-velocity) residual. An ``erroneous'' joint-frame means $e>\tau=0.5$\,sw, the PCK$_{\text{sw}}@0.5$ tolerance used in our backend benchmark; sensitivity at $\tau=0.25$ and $1.0$ is in the data file.
+
+\begin{center}
+\includegraphics[width=0.965\linewidth]{../figures/fig5_joint_confidence_vs_error.pdf}
+\end{center}
+\vspace{-7pt}
+
+\textbf{What the pilot shows.}
+\begin{itemize}\setlength{\itemsep}{0.5pt}\setlength{\parsep}{0pt}
+\item \textbf{Confidence is informative but far from an error bar.} Median confidence is 0.985 (IQR 0.958--0.997) and 81.5\% of joint-frames have $c\ge0.9$. The rank correlation with $e_{cross}$ is Spearman $\rho=\pilotRho$; the AUROC of confidence for separating $e_{cross}>0.5$\,sw from the rest is \pilotAUC\ (0.69 at $\tau{=}0.25$, 0.78 at $\tau{=}1.0$). The temporal proxy agrees in direction: $\rho=\pilotRhoKin$, AUROC \pilotAUCKin\ for $e_{kin}>0.5$\,sw (only 1.3\% of frames, because true fast motion also contributes to $e_{kin}$).
+\item \textbf{High-confidence wrong joints exist.} Overall, \pilotErrAll\% of joint-frames (1{,}920) exceed $\tau$ on $e_{cross}$. Of the \pilotHiN\ joint-frames with $c\ge0.9$, \pilotHiRate\% (949) still deviate by more than 0.5\,sw from the independent estimator; these are \pilotHiShare\% of all deviations. At $c\ge0.95$ the rate is 3.4\% (38\% of all deviations); at $c\ge0.8$ it is 4.9\% (63\%). A confidence threshold cannot remove this tail without discarding most of the data.
+\item \textbf{The confidence--error curve is not monotonic.} Error rate by confidence bin: 44.5\% ($<0.30$), 39.4\% (0.30--0.50), 21.2\% (0.50--0.70), 6.9\% (0.70--0.80), 13.7\% (0.80--0.90), \textbf{17.1\% (0.90--0.95)}, 4.3\% (0.95--0.98), 3.8\% (0.98--0.99), 2.5\% ($\ge0.99$). The 0.90--0.95 bin (1{,}256 joint-frames) is worse than the bin below it, and its deviations concentrate on hips, ankles and knees --- joints whose median confidence is 0.97--1.00.
+\item \textbf{Per joint} (panel c), the highest deviation rates belong to left/right hip (14.8\% / 12.8\%, median $c=0.999$), knees and ankles (7--12\%, $c\approx0.97$--1.00) and the left wrist (10.5\%, $c=0.98$); the lowest are eyes, nose and right shoulder (1.3--2.8\%). Ears have the lowest confidence (median 0.75 / 0.87) but not the highest deviation. Confidence and error therefore rank joints differently.
+\end{itemize}
+
+\textbf{Caveats.} (1) $e_{cross}$ is estimator \emph{disagreement}, not ground truth: it includes each joint's systematic offset between the two estimators (median 0.07--0.16\,sw across joints) and RTMPose-S's own errors; it tells us a joint cannot be trusted by both estimators, not which one is wrong. Absolute PCK and joint-error AUROC against human annotations require Penn Action and will be the first experiment there. (2) $e_{kin}$ is confounded by genuine acceleration, so its absolute rate is low and its AUROC is the more conservative one. (3) The self-recorded clips are clean and close-range, so confidence is near ceiling (81.5\% $\ge0.9$); an occluded, multi-person recording will spread confidence further. (4) Single subject, 75 clips: these are pilot effect sizes, not final estimates.
+
+\textbf{Gate A verdict and next step.} Both preconditions of Idea 1 hold at pilot level: (a) high-confidence wrong joints exist (4.2\% of $c\ge0.9$ joint-frames; 49\% of all deviations; non-monotonic bins), so a confidence threshold alone is insufficient; (b) the frozen baseline degrades under structured corruption (item 4: macro-F1 1.000/0.977 $\to$ 0.799/0.517 for RF/LSTM under a one-second whole-side dropout). Proposed next step: repeat this measurement with Penn Action ground truth (visibility flags, 12 shared joints, official split) before the week-4 gate, and use the two cues jointly---confidence and a motion/limb-consistency residual---as the first multi-cue reliability score.
+
+\vspace{-1pt}
+{\scriptsize\color{cvgray} Script: \texttt{activity\_demo/eval\_conf\_error.py} (YOLO re-run, verified against \texttt{pose\_keypoints.csv}, max.\ diff $5\times10^{-5}$). \newline
+Data: \texttt{data/conf\_error\_joint\_frames.csv}, \texttt{conf\_error\_summary.json}; figure: \texttt{figures/fig5\_joint\_confidence\_vs\_error.pdf}.}
+\end{document}

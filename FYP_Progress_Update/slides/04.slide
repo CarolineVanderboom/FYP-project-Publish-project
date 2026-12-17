@@ -1,0 +1,61 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#FFFFFF', padding: '0', display: 'flex', flexDirection: 'column' }}>
+  <Box style={{ width: '1280px', height: 60, background: '#1E4FA8', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: '0 60px' }}>
+    <Text style={{ fontSize: 22, color: '#FFFFFF', fontWeight: 'bold' }}>Backend Selection — Results</Text>
+    <Text style={{ fontSize: 14, color: '#E8EFF8' }}>03 · Evidence</Text>
+  </Box>
+  <Box style={{ padding: '22px 60px 0 60px', flexDirection: 'column', gap: 16, flex: 1 }}>
+    <Box style={{ flexDirection: 'column', gap: 8 }}>
+      <Text style={{ fontSize: 18, color: '#1E4FA8', fontWeight: 'bold' }}>Target-domain scene (Shoplifting001, convenience store)</Text>
+      <Table
+        style={{ width: '100%', height: 140 }}
+        defaultTextStyle={{ fontSize: 16, textAlign: 'center', color: '#1A2230' }}
+        defaultCellStyle={{ border: { left: { width: 1, color: '#D6DCE5' }, right: { width: 1, color: '#D6DCE5' }, top: { width: 1, color: '#D6DCE5' }, bottom: { width: 1, color: '#D6DCE5' } } }}
+        cells={[
+          [
+            { text: 'Backend', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#1E4FA8' } } },
+            { text: 'Detection', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#1E4FA8' } } },
+            { text: 'Wrist conf', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#1E4FA8' } } },
+            { text: 'Jitter', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#1E4FA8' } } },
+            { text: 'Spike %', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#1E4FA8' } } },
+            { text: 'ms/frame', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#1E4FA8' } } }
+          ],
+          [
+            { text: 'YOLO11s-pose', textStyle: { bold: true } },
+            { text: '55.8%', textStyle: { bold: true, color: '#1E4FA8' } },
+            { text: '0.665', textStyle: { bold: true, color: '#1E4FA8' } },
+            { text: '0.0271', textStyle: { bold: true, color: '#1E4FA8' } },
+            '16.0', '37'
+          ],
+          [ 'RTMPose', '48.5%', '0.387', '0.0364', '18.8', '16' ],
+          [ 'MediaPipe', '28.9%', '0.346', '0.0463', '16.6', '9' ]
+        ]}
+      />
+    </Box>
+    <Box style={{ flexDirection: 'column', gap: 8 }}>
+      <Text style={{ fontSize: 18, color: '#1E4FA8', fontWeight: 'bold' }}>All five scenes — detection rate (%)</Text>
+      <Table
+        style={{ width: '100%', height: 220 }}
+        defaultTextStyle={{ fontSize: 16, textAlign: 'center', color: '#1A2230' }}
+        defaultCellStyle={{ border: { left: { width: 1, color: '#D6DCE5' }, right: { width: 1, color: '#D6DCE5' }, top: { width: 1, color: '#D6DCE5' }, bottom: { width: 1, color: '#D6DCE5' } } }}
+        cells={[
+          [
+            { text: 'Scene', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#1E4FA8' } } },
+            { text: 'MediaPipe', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#1E4FA8' } } },
+            { text: 'RTMPose', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#1E4FA8' } } },
+            { text: 'YOLO11s-pose', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#1E4FA8' } } }
+          ],
+          [ 'Shoplifting001 — store', '28.9', '48.5', { text: '55.8', textStyle: { bold: true, color: '#1E4FA8' } } ],
+          [ 'Stealing002 — outdoor', '13.3', { text: '24.6', textStyle: { bold: true, color: '#1E4FA8' } }, '14.4' ],
+          [ 'Stealing003 — top-down', '0.0', { text: '1.1', textStyle: { bold: true, color: '#1E4FA8' } }, '0.1' ],
+          [ 'Fighting002 — dim', '9.4', '10.1', { text: '18.5', textStyle: { bold: true, color: '#1E4FA8' } } ],
+          [ 'Shooting001 — compressed', '68.3', '35.7', { text: '80.2', textStyle: { bold: true, color: '#1E4FA8' } } ]
+        ]}
+      />
+    </Box>
+    <Box style={{ height: 2, background: '#1E4FA8' }} />
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingBottom: 14 }}>
+      <Text style={{ fontSize: 15, color: '#4A5568' }}>YOLO is best in 3 of 5 scenes; all three fail on extreme top-down (0–1.1%).</Text>
+      <Text style={{ fontSize: 13, color: '#8B97A8' }}>04 / 11</Text>
+    </Box>
+  </Box>
+</Slide>

@@ -1,0 +1,61 @@
+<Slide style={{ padding: 0, background: '#FFFFFF' }}>
+    <Box style={{ height: 80, background: '#1E4FA8', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: '0 60px', flexShrink: 0 }}>
+        <Text style={{ fontSize: 32, color: '#FFFFFF', fontWeight: 'bold' }}>Next Steps — and One Question for You</Text>
+        <Text style={{ fontSize: 16, color: '#FFFFFF', opacity: 0.85, letterSpacing: 2 }}>07 · NEXT</Text>
+    </Box>
+
+    <Box style={{ flex: 1, padding: '24px 60px 16px 60px', flexDirection: 'column', gap: 22 }}>
+        <Box style={{ height: 74, background: '#1E4FA8', flexDirection: 'row', alignItems: 'center', padding: '12px 24px', gap: 16, flexShrink: 0 }}>
+            <Text style={{ fontSize: 14, color: '#FFFFFF', letterSpacing: 3, fontWeight: 600, flexShrink: 0 }}>KEY QUESTION</Text>
+            <Box style={{ width: 1, height: 34, background: '#FFFFFF', opacity: 0.4, flexShrink: 0 }} />
+            <Text style={{ fontSize: 19, color: '#FFFFFF', lineHeight: 1.35 }}>
+                Should the FYP main line officially move from crime-scene recognition to exercise recognition? This decision determines where all remaining effort goes.
+            </Text>
+        </Box>
+
+        <Box style={{ flexDirection: 'row', gap: 36, flex: 1 }}>
+            <Box style={{ flex: 1, flexDirection: 'column', gap: 14 }}>
+                <Text style={{ fontSize: 22, color: '#1A2230', fontWeight: 'bold' }}>Before next meeting</Text>
+                <Box style={{ flexDirection: 'column', gap: 12 }}>
+                    <Box style={{ flexDirection: 'row', gap: 10, alignItems: 'flex-start' }}>
+                        <Box style={{ width: 8, height: 8, background: '#1E4FA8', marginTop: 8, flexShrink: 0 }} />
+                        <Text style={{ fontSize: 18, color: '#4A5568', lineHeight: 1.45 }}>Record samples under real demo conditions (lighting, distance, clothing) — priority on shoulder press and biceps-curl — then retrain.</Text>
+                    </Box>
+                    <Box style={{ flexDirection: 'row', gap: 10, alignItems: 'flex-start' }}>
+                        <Box style={{ width: 8, height: 8, background: '#1E4FA8', marginTop: 8, flexShrink: 0 }} />
+                        <Text style={{ fontSize: 18, color: '#4A5568', lineHeight: 1.45 }}>Optional: a small "walking" test set to verify that unknown actions fall to "uncertain" — the core claim of my FYP.</Text>
+                    </Box>
+                    <Box style={{ flexDirection: 'row', gap: 10, alignItems: 'flex-start' }}>
+                        <Box style={{ width: 8, height: 8, background: '#1E4FA8', marginTop: 8, flexShrink: 0 }} />
+                        <Text style={{ fontSize: 18, color: '#4A5568', lineHeight: 1.45 }}>Live camera re-test of the current build (fusion mode default) covering the alternating-action scenario.</Text>
+                    </Box>
+                </Box>
+            </Box>
+
+            <Box style={{ width: 1, background: '#D6DCE5' }} />
+
+            <Box style={{ flex: 1, flexDirection: 'column', gap: 14 }}>
+                <Text style={{ fontSize: 22, color: '#1A2230', fontWeight: 'bold' }}>Mid-term direction</Text>
+                <Box style={{ flexDirection: 'column', gap: 12 }}>
+                    <Box style={{ flexDirection: 'row', gap: 10, alignItems: 'flex-start' }}>
+                        <Box style={{ width: 8, height: 8, background: '#3D7BD9', marginTop: 8, flexShrink: 0 }} />
+                        <Text style={{ fontSize: 18, color: '#4A5568', lineHeight: 1.45 }}>Cross-subject validation — collect data from a second person and measure how far the current numbers drop.</Text>
+                    </Box>
+                    <Box style={{ flexDirection: 'row', gap: 10, alignItems: 'flex-start' }}>
+                        <Box style={{ width: 8, height: 8, background: '#3D7BD9', marginTop: 8, flexShrink: 0 }} />
+                        <Text style={{ fontSize: 18, color: '#4A5568', lineHeight: 1.45 }}>Multi-person support — currently only the first detected person is tracked.</Text>
+                    </Box>
+                    <Box style={{ flexDirection: 'row', gap: 10, alignItems: 'flex-start' }}>
+                        <Box style={{ width: 8, height: 8, background: '#3D7BD9', marginTop: 8, flexShrink: 0 }} />
+                        <Text style={{ fontSize: 18, color: '#4A5568', lineHeight: 1.45 }}>A principled rejection mechanism for unknown actions, beyond the current confidence threshold.</Text>
+                    </Box>
+                </Box>
+            </Box>
+        </Box>
+    </Box>
+
+    <Box style={{ height: 30, flexShrink: 0, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: '0 60px' }}>
+        <Text style={{ fontSize: 14, color: '#8B97A8' }}>FYP Weekly Update — Pose-Based Activity Recognition</Text>
+        <Text style={{ fontSize: 14, color: '#8B97A8' }}>08 / 09</Text>
+    </Box>
+</Slide>

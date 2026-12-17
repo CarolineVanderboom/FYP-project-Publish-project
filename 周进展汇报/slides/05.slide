@@ -1,0 +1,56 @@
+<Slide style={{ padding: 0, background: '#FFFFFF' }}>
+    <Box style={{ height: 80, background: '#1E4FA8', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: '0 60px', flexShrink: 0 }}>
+        <Text style={{ fontSize: 32, color: '#FFFFFF', fontWeight: 'bold' }}>Real-World Debugging — 8 Issues Fixed</Text>
+        <Text style={{ fontSize: 16, color: '#FFFFFF', opacity: 0.85, letterSpacing: 2 }}>04 · DEBUG LOG</Text>
+    </Box>
+
+    <Box style={{ flex: 1, padding: '24px 60px 16px 60px', flexDirection: 'column', gap: 18 }}>
+        <Box style={{ height: 62, background: '#1E4FA8', flexDirection: 'row', alignItems: 'center', padding: '10px 24px', gap: 16, flexShrink: 0 }}>
+            <Text style={{ fontSize: 14, color: '#FFFFFF', letterSpacing: 3, fontWeight: 600, flexShrink: 0 }}>METHOD</Text>
+            <Box style={{ width: 1, height: 26, background: '#FFFFFF', opacity: 0.4, flexShrink: 0 }} />
+            <Text style={{ fontSize: 18, color: '#FFFFFF', lineHeight: 1.35 }}>
+                For every live bug: reproduce offline first (replay recorded videos through the identical pipeline) → locate the root cause with controlled experiments → fix → verify with a full 242-segment regression.
+            </Text>
+        </Box>
+
+        <Table
+            style={{ width: '100%', flex: 1 }}
+            defaultTextStyle={{ fontSize: 16, textAlign: 'left', color: '#1A2230', lineHeight: 1.3 }}
+            defaultCellStyle={{
+                border: {
+                    left: { width: 1, color: '#E5E7EB' },
+                    right: { width: 1, color: '#E5E7EB' },
+                    top: { width: 1, color: '#E5E7EB' },
+                    bottom: { width: 1, color: '#E5E7EB' },
+                },
+                padding: 7,
+            }}
+            cells={[
+                [
+                    { text: '#', textStyle: { fontSize: 16, color: '#FFFFFF', bold: true }, cellStyle: { background: { color: '#1E4FA8' } } },
+                    { text: 'Symptom in live testing', textStyle: { fontSize: 16, color: '#FFFFFF', bold: true }, cellStyle: { background: { color: '#1E4FA8' } } },
+                    { text: 'Root cause', textStyle: { fontSize: 16, color: '#FFFFFF', bold: true }, cellStyle: { background: { color: '#1E4FA8' } } },
+                    { text: 'Fix', textStyle: { fontSize: 16, color: '#FFFFFF', bold: true }, cellStyle: { background: { color: '#1E4FA8' } } },
+                ],
+                ['1', 'Standing read as arms-raised; walking read as squat', 'Sliding window fed arbitrary fragments', 'Event-driven state machine'],
+                ['2', '2–3s reaction delay', 'Waited for full stop before predicting', 'Streaming prediction, first feedback ~0.5s'],
+                ['3', 'Squat classified as jumping-jack', 'Feet out of frame, ankle keypoints invented', 'Bad samples isolated + ankle gating'],
+                ['4', 'Same press: uncertain once, correct next time', 'Pause at the top split the action in two', 'Segment merge + returned-to-stand gate'],
+                ['5', 'LSTM confidently wrong on squats (p=0.99)', 'Overfitting: 400 epochs, last-state head', 'Temporal jitter + early stop + mean pooling'],
+                ['6', 'Upper-body-only framing failed', 'Training set had only full-body samples', 'Leg-masking augmentation (+125 copies)'],
+                [
+                    { text: '7', textStyle: { color: '#D9534F', bold: true } },
+                    { text: 'Full-body press read as jj / curl / uncertain' },
+                    { text: 'Wrists leave the top of the frame — YOLO pins them at the edge with false confidence', textStyle: { color: '#D9534F' } },
+                    { text: 'Overhead-clipping augmentation (+196 copies) — case study next page' },
+                ],
+                ['8', 'Swapping the pose model meant editing the main loop', 'Backend hard-coded', 'Adapter layer: one-line swap'],
+            ]}
+        />
+    </Box>
+
+    <Box style={{ height: 30, flexShrink: 0, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: '0 60px' }}>
+        <Text style={{ fontSize: 14, color: '#8B97A8' }}>FYP Weekly Update — Pose-Based Activity Recognition</Text>
+        <Text style={{ fontSize: 14, color: '#8B97A8' }}>05 / 09</Text>
+    </Box>
+</Slide>

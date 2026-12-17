@@ -1,0 +1,36 @@
+# ---- Python / environment ----
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+.idea/
+.slidep/
+.DS_Store
+
+# ---- Raw / heavy media (not tracked; kept on disk) ----
+*.mp4
+*.mov
+*.avi
+*.mkv
+activity_demo/data/raw_actions/
+activity_demo/data/raw_actions_side/
+activity_demo/data/raw_actions_rejected/
+activity_demo/data/raw_actions_side_rejected/
+activity_demo/data/raw_actions_friend/
+activity_demo/data/raw_actions_sitting/
+activity_demo/data/raw_bad_too_close/
+activity_demo/data/raw/
+activity_demo/vis/
+data/raw_videos/
+results/videos/
+benchmark/results/
+
+# ---- Backups / snapshots / handoff copies ----
+_backup/
+activity_demo/_backup_*/
+results/handoff_20261216/FYP_handoff_20261216.zip
+results/handoff_20261216/FYP_handoff_20261216/
+
+# ---- Logs ----
+*.log

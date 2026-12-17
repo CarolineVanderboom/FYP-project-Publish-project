@@ -1,0 +1,398 @@
+{
+ "0.3": {
+  "squat": {
+   "ok": 6,
+   "total": 8,
+   "vis": {
+    "left_hip": 0.98,
+    "right_hip": 0.93,
+    "left_knee": 0.4,
+    "right_knee": 0.42,
+    "left_ankle": 0.0,
+    "right_ankle": 0.0
+   },
+   "conf": {
+    "left_hip": 0.71,
+    "right_hip": 0.71,
+    "left_knee": 0.21,
+    "right_knee": 0.23,
+    "left_ankle": 0.03,
+    "right_ankle": 0.03
+   },
+   "rows": [
+    {
+     "stem": "squat_001",
+     "verdict": "uncertain",
+     "raw": "standing",
+     "prob": 0.462,
+     "ankle_bad": true,
+     "seg_len": 17,
+     "hip_d": 1.62
+    },
+    {
+     "stem": "squat_002",
+     "verdict": "squat",
+     "raw": "squat",
+     "prob": 0.921,
+     "ankle_bad": true,
+     "seg_len": 40,
+     "hip_d": 2.54
+    },
+    {
+     "stem": "squat_003",
+     "verdict": "biceps_curl",
+     "raw": "biceps_curl",
+     "prob": 0.815,
+     "ankle_bad": true,
+     "seg_len": 12,
+     "hip_d": 1.49
+    },
+    {
+     "stem": "squat_004",
+     "verdict": "squat",
+     "raw": "squat",
+     "prob": 0.783,
+     "ankle_bad": true,
+     "seg_len": 38,
+     "hip_d": 1.38
+    },
+    {
+     "stem": "squat_005",
+     "verdict": "squat",
+     "raw": "squat",
+     "prob": 0.824,
+     "ankle_bad": true,
+     "seg_len": 42,
+     "hip_d": 1.79
+    },
+    {
+     "stem": "squat_006",
+     "verdict": "squat",
+     "raw": "squat",
+     "prob": 0.831,
+     "ankle_bad": true,
+     "seg_len": 36,
+     "hip_d": 2.38
+    },
+    {
+     "stem": "squat_007",
+     "verdict": "squat",
+     "raw": "squat",
+     "prob": 0.893,
+     "ankle_bad": true,
+     "seg_len": 32,
+     "hip_d": 2.25
+    },
+    {
+     "stem": "squat_008",
+     "verdict": "squat",
+     "raw": "squat",
+     "prob": 0.831,
+     "ankle_bad": true,
+     "seg_len": 32,
+     "hip_d": 2.27
+    }
+   ]
+  },
+  "jumping_jack": {
+   "ok": 8,
+   "total": 8,
+   "vis": {
+    "left_hip": 1.0,
+    "right_hip": 1.0,
+    "left_knee": 0.83,
+    "right_knee": 0.93,
+    "left_ankle": 0.0,
+    "right_ankle": 0.0
+   },
+   "conf": {
+    "left_hip": 0.91,
+    "right_hip": 0.92,
+    "left_knee": 0.29,
+    "right_knee": 0.32,
+    "left_ankle": 0.04,
+    "right_ankle": 0.04
+   },
+   "rows": [
+    {
+     "stem": "jumping_jack_001",
+     "verdict": "jumping_jack",
+     "raw": "jumping_jack",
+     "prob": 0.936,
+     "ankle_bad": true,
+     "seg_len": 34,
+     "hip_d": 1.99
+    },
+    {
+     "stem": "jumping_jack_002",
+     "verdict": "jumping_jack",
+     "raw": "jumping_jack",
+     "prob": 0.958,
+     "ankle_bad": true,
+     "seg_len": 32,
+     "hip_d": 1.99
+    },
+    {
+     "stem": "jumping_jack_003",
+     "verdict": "jumping_jack",
+     "raw": "jumping_jack",
+     "prob": 0.865,
+     "ankle_bad": true,
+     "seg_len": 35,
+     "hip_d": 2.06
+    },
+    {
+     "stem": "jumping_jack_004",
+     "verdict": "jumping_jack",
+     "raw": "jumping_jack",
+     "prob": 0.964,
+     "ankle_bad": true,
+     "seg_len": 34,
+     "hip_d": 2.14
+    },
+    {
+     "stem": "jumping_jack_005",
+     "verdict": "jumping_jack",
+     "raw": "jumping_jack",
+     "prob": 0.86,
+     "ankle_bad": true,
+     "seg_len": 33,
+     "hip_d": 1.79
+    },
+    {
+     "stem": "jumping_jack_006",
+     "verdict": "jumping_jack",
+     "raw": "jumping_jack",
+     "prob": 0.952,
+     "ankle_bad": true,
+     "seg_len": 33,
+     "hip_d": 1.37
+    },
+    {
+     "stem": "jumping_jack_007",
+     "verdict": "jumping_jack",
+     "raw": "jumping_jack",
+     "prob": 0.898,
+     "ankle_bad": true,
+     "seg_len": 34,
+     "hip_d": 2.25
+    },
+    {
+     "stem": "jumping_jack_008",
+     "verdict": "jumping_jack",
+     "raw": "jumping_jack",
+     "prob": 0.96,
+     "ankle_bad": true,
+     "seg_len": 32,
+     "hip_d": 1.83
+    }
+   ]
+  },
+  "arms_raised": {
+   "ok": 10,
+   "total": 10,
+   "vis": {
+    "left_hip": 1.0,
+    "right_hip": 1.0,
+    "left_knee": 1.0,
+    "right_knee": 1.0,
+    "left_ankle": 0.0,
+    "right_ankle": 0.0
+   },
+   "conf": {
+    "left_hip": 0.97,
+    "right_hip": 0.98,
+    "left_knee": 0.39,
+    "right_knee": 0.49,
+    "left_ankle": 0.04,
+    "right_ankle": 0.05
+   },
+   "rows": [
+    {
+     "stem": "arms_raised_001",
+     "verdict": "arms_raised",
+     "raw": "arms_raised",
+     "prob": 0.94,
+     "ankle_bad": true,
+     "seg_len": 29,
+     "hip_d": 0.5
+    },
+    {
+     "stem": "arms_raised_002",
+     "verdict": "arms_raised",
+     "raw": "arms_raised",
+     "prob": 0.968,
+     "ankle_bad": true,
+     "seg_len": 29,
+     "hip_d": 0.37
+    },
+    {
+     "stem": "arms_raised_003",
+     "verdict": "arms_raised",
+     "raw": "arms_raised",
+     "prob": 0.954,
+     "ankle_bad": true,
+     "seg_len": 22,
+     "hip_d": 0.33
+    },
+    {
+     "stem": "arms_raised_003",
+     "verdict": "arms_raised",
+     "raw": "arms_raised",
+     "prob": 0.978,
+     "ankle_bad": false,
+     "seg_len": 31,
+     "hip_d": 0.33
+    },
+    {
+     "stem": "arms_raised_004",
+     "verdict": "arms_raised",
+     "raw": "arms_raised",
+     "prob": 0.746,
+     "ankle_bad": true,
+     "seg_len": 27,
+     "hip_d": 0.46
+    },
+    {
+     "stem": "arms_raised_005",
+     "verdict": "arms_raised",
+     "raw": "arms_raised",
+     "prob": 0.769,
+     "ankle_bad": true,
+     "seg_len": 39,
+     "hip_d": 0.42
+    },
+    {
+     "stem": "arms_raised_006",
+     "verdict": "arms_raised",
+     "raw": "arms_raised",
+     "prob": 0.966,
+     "ankle_bad": true,
+     "seg_len": 31,
+     "hip_d": 0.38
+    },
+    {
+     "stem": "arms_raised_007",
+     "verdict": "arms_raised",
+     "raw": "arms_raised",
+     "prob": 0.956,
+     "ankle_bad": true,
+     "seg_len": 33,
+     "hip_d": 0.3
+    },
+    {
+     "stem": "arms_raised_008",
+     "verdict": "arms_raised",
+     "raw": "arms_raised",
+     "prob": 0.942,
+     "ankle_bad": true,
+     "seg_len": 21,
+     "hip_d": 0.27
+    },
+    {
+     "stem": "arms_raised_008",
+     "verdict": "arms_raised",
+     "raw": "arms_raised",
+     "prob": 0.974,
+     "ankle_bad": true,
+     "seg_len": 37,
+     "hip_d": 0.33
+    }
+   ]
+  },
+  "biceps_curl": {
+   "ok": 8,
+   "total": 8,
+   "vis": {
+    "left_hip": 1.0,
+    "right_hip": 1.0,
+    "left_knee": 0.0,
+    "right_knee": 0.02,
+    "left_ankle": 0.0,
+    "right_ankle": 0.0
+   },
+   "conf": {
+    "left_hip": 0.86,
+    "right_hip": 0.89,
+    "left_knee": 0.17,
+    "right_knee": 0.21,
+    "left_ankle": 0.02,
+    "right_ankle": 0.02
+   },
+   "rows": [
+    {
+     "stem": "biceps_curl_001",
+     "verdict": "biceps_curl",
+     "raw": "biceps_curl",
+     "prob": 0.95,
+     "ankle_bad": true,
+     "seg_len": 36,
+     "hip_d": 0.63
+    },
+    {
+     "stem": "biceps_curl_002",
+     "verdict": "biceps_curl",
+     "raw": "biceps_curl",
+     "prob": 0.843,
+     "ankle_bad": true,
+     "seg_len": 37,
+     "hip_d": 0.66
+    },
+    {
+     "stem": "biceps_curl_003",
+     "verdict": "biceps_curl",
+     "raw": "biceps_curl",
+     "prob": 0.957,
+     "ankle_bad": true,
+     "seg_len": 35,
+     "hip_d": 0.62
+    },
+    {
+     "stem": "biceps_curl_004",
+     "verdict": "biceps_curl",
+     "raw": "biceps_curl",
+     "prob": 0.931,
+     "ankle_bad": true,
+     "seg_len": 35,
+     "hip_d": 0.72
+    },
+    {
+     "stem": "biceps_curl_005",
+     "verdict": "biceps_curl",
+     "raw": "biceps_curl",
+     "prob": 0.968,
+     "ankle_bad": true,
+     "seg_len": 30,
+     "hip_d": 0.57
+    },
+    {
+     "stem": "biceps_curl_011",
+     "verdict": "biceps_curl",
+     "raw": "biceps_curl",
+     "prob": 0.95,
+     "ankle_bad": true,
+     "seg_len": 42,
+     "hip_d": 0.64
+    },
+    {
+     "stem": "biceps_curl_012",
+     "verdict": "biceps_curl",
+     "raw": "biceps_curl",
+     "prob": 0.887,
+     "ankle_bad": true,
+     "seg_len": 32,
+     "hip_d": 0.61
+    },
+    {
+     "stem": "biceps_curl_013",
+     "verdict": "biceps_curl",
+     "raw": "biceps_curl",
+     "prob": 0.978,
+     "ankle_bad": true,
+     "seg_len": 34,
+     "hip_d": 0.5
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,70 @@
+\chapter{Introduction}
+\label{ch:intro}
+
+\section{Background and Motivation}
+\label{sec:background}
+
+Home exercise without supervision is common, and a webcam is an inexpensive
+sensor for observing it. Markerless 2D pose estimation has advanced from
+regression and heatmap networks~\citep{toshev2014deeppose,newell2016hourglass,sun2019hrnet}
+to fast multi-person detectors that return a skeleton and a confidence value
+for each joint~\citep{cao2017openpose,maji2022yolopose}. Skeleton sequences
+are compact and insensitive to lighting and clothing, which has motivated
+skeleton-based action recognition~\citep{yan2018stgcn,duan2022posec3d}.
+
+In an ordinary room, however, the pose signal is frequently degraded: limbs
+leave the frame, arms self-occlude the torso and one person occludes another.
+Detectors do not fail gracefully. They return low-confidence joints that
+blink on and off, geometrically impossible skeletons with high confidence, or
+joints frozen at an old position. The per-joint confidence is widely treated
+as a truth value, yet it is derived from heuristic heatmap peaks and is known
+to be poorly calibrated with respect to actual keypoint
+error~\citep{gu2024calibration}. A high score means the detector believes a
+joint is present, not that it is in the right place.
+
+This project started from a real-time prototype that addresses these problems
+with engineering rules. It freezes YOLO11s-pose~\citep{ultralytics2024yolo11},
+classifies body-scale-normalised skeleton sequences with a Random Forest (RF)
+and LSTM ensemble, and adds event-driven segmentation, bounded keypoint
+completion, geometric sanity checks and confidence-aware gates. Recorded
+sessions are replayed through identical code. The prototype is accurate
+within its sensing span, but its reliability rules are hand-tuned for
+observed failures and evaluated only at segment level. The project is
+therefore being reframed around one methodological question: can those cues
+become a calibrated, joint-level reliability estimate that drives lightweight
+short-gap recovery and abstention, evaluated under controlled degradation?
+
+\section{Aims and Objectives}
+\label{sec:aims}
+
+The aim is to design, implement and evaluate a lightweight joint-reliability
+estimation and short-gap recovery module for real-time pose-based exercise
+recognition, improving robustness when keypoints are missing or unreliable
+without retraining the pose estimator or requiring a large labelled corpus.
+
+\begin{enumerate}
+  \item \textbf{O1 --- Reproducible baseline.} Establish the frozen-detector
+  baseline, body-scale-normalised features, RF/LSTM classifier and a replay
+  protocol that runs recorded sessions through the same inference code.
+  \item \textbf{O2 --- Degradation characterisation.} Quantify how keypoint
+  degradation affects the system and whether high-confidence keypoint errors
+  exist, using confidence, temporal motion residuals and projected-limb
+  consistency as candidate signals.
+  \item \textbf{O3 --- Reliability and recovery.} Define and calibrate a
+  joint-level reliability score as the probability of exceeding an error
+  tolerance, and use it to blend observed and forecast joint positions.
+  \item \textbf{O4 --- Controlled evaluation.} Evaluate on a public benchmark
+  with annotated joints under controlled corruption, reporting macro-F1,
+  keypoint-error detection and ablations against confidence-only,
+  interpolation and generative baselines.
+  \item \textbf{O5 --- Real-time feasibility.} Measure latency and memory
+  overhead in the live pipeline and retain self-recorded footage as
+  complementary real-world evidence.
+\end{enumerate}
+
+\section{Report Structure}
+Chapter~\ref{ch:related} reviews related work. Chapter~\ref{ch:work}
+describes completed work, Chapter~\ref{ch:reflection} reflects on it, and
+Chapter~\ref{ch:plan} presents the forward plan for adaptive joint
+reliability and recovery. Chapter~\ref{ch:management} covers project
+management and reflection, and Chapter~\ref{ch:conclusion} concludes.

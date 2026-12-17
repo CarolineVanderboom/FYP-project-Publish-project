@@ -1,0 +1,17 @@
+{
+  "classes": [
+    "standing",
+    "arms_raised",
+    "biceps_curl",
+    "shoulder_press"
+  ],
+  "global_idx": [
+    0,
+    1,
+    3,
+    4
+  ],
+  "seq_len": 24,
+  "feat_dim": 36,
+  "model": "rf"
+}

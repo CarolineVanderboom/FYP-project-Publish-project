@@ -1,0 +1,12 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#FFFFFF', padding: '60px', display: 'flex', flexDirection: 'column', justifyContent: 'center', position: 'relative' }}>
+  <Box style={{ flexDirection: 'column', gap: 20, alignItems: 'flex-start' }}>
+    <Text style={{ fontSize: 16, color: '#3D7BD9', fontWeight: 600, letterSpacing: 3 }}>FINAL-YEAR PROJECT · PROGRESS UPDATE</Text>
+    <Text style={{ fontSize: 50, color: '#1E4FA8', fontWeight: 'bold', lineHeight: 1.15 }}>2D Pose Backend Selection<br/>&amp; End-to-End Sanity Check</Text>
+    <Box style={{ width: 120, height: 4, background: '#1E4FA8' }} />
+    <Text style={{ fontSize: 20, color: '#4A5568', lineHeight: 1.55 }}>Interim evidence for the 2D prototype — in line with the supervisor's<br/>guidance to try multiple pose models before committing.</Text>
+  </Box>
+  <Box style={{ position: 'absolute', bottom: 50, left: 60, right: 60, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+    <Text style={{ fontSize: 15, color: '#8B97A8' }}>Yihan Zhang (20616645)  ·  Supervisor: Dr. Mujtaba Asad</Text>
+    <Text style={{ fontSize: 15, color: '#8B97A8' }}>19 November 2026</Text>
+  </Box>
+</Slide>

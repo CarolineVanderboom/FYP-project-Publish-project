@@ -1,0 +1,134 @@
+% Item 2 of 5 — Literature comparison matrix (landscape one page)
+% Compile: /tmp/tect/tectonic 02_literature_comparison_matrix.tex
+\documentclass[9pt,a4paper,landscape]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[utf8]{inputenc}
+\usepackage[a4paper,landscape,margin=1.1cm]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs,tabularx,array}
+\usepackage{ragged2e}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\definecolor{cvblue}{HTML}{2F5D8A}
+\definecolor{cvgray}{HTML}{6B7280}
+\definecolor{ourrow}{HTML}{E8F0F8}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1.5pt}
+\pagestyle{empty}
+
+\begin{document}
+\noindent
+{\small\scshape\color{cvgray} FYP supervision meeting $\cdot$ 16 December 2026 $\cdot$ Item 2 of 5}\hfill
+{\small Yihan Zhang (20616645) $\cdot$ Supervisor: Dr Mujtaba Asad}\\[1pt]
+{\large\bfseries\color{cvblue} Literature comparison matrix}\hfill
+{\small\itshape All numbers are as reported by the authors; no re-implementation was run.}\\[2pt]
+\noindent\rule{\linewidth}{0.6pt}\par\vspace{1pt}
+
+{\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabularx}{\linewidth}{@{}L{2.75cm} L{2.55cm} L{3.65cm} L{2.25cm} L{2.35cm} L{2.45cm} L{3.05cm} Y@{}}
+\toprule
+\textbf{Work (method)} & \textbf{Problem} & \textbf{Method} & \textbf{Data} & \textbf{Corruption} & \textbf{Metrics} & \textbf{Reported result} & \textbf{Limitations for this project}\\
+\midrule
+BATL\newline Al-Otaibi et al., \emph{Sci.\ Rep.} 2026
+& Lightweight exercise recognition from skeleton sequences
+& Biomechanical constraints (joint-angle consistency, velocity smoothness, bone-length stability) $+$ unsupervised phase discovery
+& 146 clips, 4 exercises; 5-fold CV
+& None: clean skeletons only
+& Accuracy, parameters, latency
+& 93.33\% $\pm$ 0.94; 3.57M params; 5.2\,ms / 30 frames (network only); 1.574\,s end-to-end, OpenPose 99.7\%
+& No missing/occluded joints; detector dominates end-to-end latency; phase discovery overlaps our event segmentation\\
+\addlinespace[1pt]
+STGAIN$+$FJMAE\newline Wu et al., \emph{Neurocomputing} 2025
+& Missing joints in 3D skeleton action recognition
+& Two-stage: GAN interpolation of missing joints $+$ frame--joint masked autoencoder
+& NTU RGB+D 60/120 (3D)
+& Missing joints (simulated)
+& Accuracy
+& Outperforms most SOTA on NTU 60/120
+& 3D, two-stage, offline; needs large-scale pretraining; no frozen 2D detector or latency\\
+\addlinespace[1pt]
+Skeleton-Prompt\newline Lu et al., \emph{Pattern Recognition} 2026
+& Incomplete skeletons; cross-dataset transfer
+& Prompt tuning $+$ joint-enhanced multi-stream fusion on a pretrained skeleton model
+& 2D and 3D skeleton datasets
+& Incomplete skeletons
+& Accuracy (transfer)
+& Robust transfer gains over baselines
+& Needs a large pretrained backbone; not a real-time 2D pipeline with a frozen detector\\
+\addlinespace[1pt]
+CRR\newline Yun et al., \emph{Informatics} 2026
+& Severe occlusion in skeleton action recognition
+& Fixed classifier $\to$ uncertainty gate (top-1 conf $+$ margin) $\to$ generative prior (OmniControl) proposes candidates $\to$ consistency selection $\to$ replace missing region only $\to$ re-classify
+& Own 3D-style clips; NW-UCLA; 64 frames
+& Occlusion (simulated)
+& Accuracy
+& 61.01$\to$65.00\% ($+$3.99 pts); 42.63$\to$50.31\% ($+$7.68 pts)
+& Heavy generative prior; no real-time cost reported (reviewers flag gain vs.\ compute); leaves high-confidence errors untouched\\
+\addlinespace[1pt]
+CCNet\newline Gu et al., \emph{ICML} 2024
+& Pose confidence is systematically miscalibrated
+& Calibrated ConfidenceNet: closed-form $+$ learned calibration of heatmap confidence
+& 2D pose benchmarks (COCO-style)
+& Calibration error under size / visibility shift
+& AP; calibration error
+& AP up to $+$1.4\%
+& Static-image localisation only; no motion cue and no downstream action decision\\
+\addlinespace[1pt]
+Trust-gate LSTM\newline Liu et al., \emph{TPAMI} 2018
+& Unreliable joints in skeleton sequences
+& Spatio-temporal LSTM with trust gates that reweight joints
+& NTU; SYSU 3D HOI
+& Noisy / unreliable joints
+& Accuracy
+& Improves on prior skeleton LSTMs
+& Gates are learned end-to-end inside the classifier; not a separate calibrated reliability score for a frozen 2D detector\\
+\addlinespace[1pt]
+GRU-D\newline Che et al., \emph{Sci.\ Rep.} 2018
+& Multivariate clinical time series with missing values
+& GRU with learned decay on inputs and hidden state $+$ missingness masks
+& Healthcare time series (PhysioNet)
+& Missing values
+& AUROC / AUPRC
+& Outperforms GRU/RNN baselines with missing values
+& Not pose; requires training; no detector-confidence cue; medical domain\\
+\addlinespace[1pt]
+Skelbumentations\newline Cormier et al., \emph{WACV-W} 2024
+& Deployment noise in skeleton action recognition
+& Realistic skeleton augmentation (part/frame occlusion, jitter, swaps, mirroring), open-source library
+& UAV-Human, JHMDB
+& Synthetic augmentation (training time)
+& Accuracy
+& Up to $+$4.63 pts
+& Training-time augmentation only; no inference-time reliability, recovery or abstention\\
+\addlinespace[1pt]
+PoseC3D\newline Duan et al., \emph{CVPR} 2022
+& 3D skeleton action recognition
+& 3D heatmap volumes $+$ 3D CNN
+& NTU RGB+D, Kinetics
+& None: clean skeletons
+& Top-1 accuracy
+& State of the art on NTU 60/120 at publication
+& Heavy 3D representation; assumes accurate skeletons\\
+\addlinespace[1.5pt]
+\rowcolor{ourrow}
+\textbf{This project (v8.11)}\newline YOLO$+$RF/LSTM $+$ rules
+& Real-time exercise recognition with a frozen 2D detector under missing / unreliable landmarks
+& YOLO11s-pose $\to$ body-normalised 36-d features $\to$ RF $+$ LSTM $\to$ event-driven segmentation with fixed hold / route / reject rules
+& 300 self-recorded 2D clips; 10 Dec two-person recording (eval only)
+& Training-time symmetric missingness augmentation; inference-time fixed rules; no calibrated joint-level reliability
+& Accuracy, macro-F1, multi-person detection coverage
+& RF 1.000 / LSTM 0.973 held-out; 1608/1639 $=$ 98.1\% both-person detection, 0 ID switches, 54 segments on the 10 Dec recording
+& No joint-level error estimate or calibration; single subject / room; hand-tuned thresholds $\Rightarrow$ the gap below\\
+\bottomrule
+\end{tabularx}
+}
+
+\vspace{2pt}
+\noindent\fcolorbox{cvblue}{ourrow}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\small
+\textbf{Candidate gap.} Existing work either assumes clean skeletons, compensates with training-time augmentation or heavy generative priors, or calibrates static pose confidence for localisation. None turns the cues already available in a frozen, real-time 2D pipeline (detector confidence, motion-prediction residual, projected-limb consistency) into a \emph{calibrated, joint-level, per-frame reliability estimate} that triggers lightweight recovery or abstention at real-time cost.}}
+\end{document}

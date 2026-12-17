@@ -1,0 +1,66 @@
+% Item 3 of 5 — Current dataset and split (one page)
+% Compile: /tmp/tect/tectonic 03_dataset_and_split.tex
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1.85cm]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs,tabularx,array}
+\usepackage{amsmath}
+\usepackage{ragged2e}
+\usepackage{xcolor}
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\definecolor{cvblue}{HTML}{2F5D8A}
+\definecolor{cvgray}{HTML}{6B7280}
+\definecolor{lightgrey}{HTML}{F2F4F7}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\pagestyle{empty}
+
+\newcommand{\packhead}[3]{%
+  {\small\scshape\color{cvgray} FYP supervision meeting $\cdot$ 16 December 2026 $\cdot$ #1}\\[2pt]
+  {\Large\bfseries\color{cvblue} #2}\\[1pt]
+  {\small Yihan Zhang (20616645) $\cdot$ BSc Computer Science and AI $\cdot$ Supervisor: Dr Mujtaba Asad}\\[-1pt]
+  {\small\color{cvgray} #3}\\[3pt]
+  \noindent\rule{\linewidth}{0.6pt}\par\vspace{2pt}}
+
+\begin{document}
+\packhead{Item 3 of 5}{Current dataset and split}{300 self-recorded 2D clips, 6 classes; the dataset used for the RF/LSTM models reported in the interim report}
+
+\textbf{1. Data at a glance.} One clip $=$ one complete repetition (held still $\to$ action $\to$ return to still); no sliding windows. All clips were recorded by the author, in one room, with one fixed front-facing camera: 300 clips, median 3.0\,s at $\approx$30\,fps (median 89 frames). Six classes, counts below; a clip is never split across folds.
+
+\vspace{2pt}
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \textbf{standing} & \textbf{arms\_raised} & \textbf{squat} & \textbf{biceps\_curl} & \textbf{shoulder\_press} & \textbf{jumping\_jack}\\
+\midrule
+Total (300) & 30 & 47 & 54 & 64 & 72 & 33\\
+Training fold (225) & 22 & 35 & 41 & 48 & 54 & 25\\
+Held-out test fold (75) & 8 & 12 & 13 & 16 & 18 & 8\\
+\bottomrule
+\end{tabular}
+\end{center}
+\vspace{-4pt}
+
+\textbf{2. From video to one sample (the chain).}
+Every 2nd frame is kept ($\approx$15\,fps effective) and passed through YOLO11s-pose (COCO-17 keypoints). Each frame becomes a 36-d feature vector: the 17 joints' coordinates are shifted to the shoulder midpoint and divided by a body scale $\max(\text{shoulder width},\,0.3\times\text{torso length})$, so the feature is invariant to distance and standing position; two wrist-to-shoulder relative heights are appended. Joints with confidence $<0.25$ are set to zero; a frame is dropped if either shoulder has confidence $<0.3$. The static head/tail is trimmed by motion energy and the action segment is uniformly resampled to 24 frames $\Rightarrow$ one sample is a $24\times36$ matrix (LSTM input; flattened to 864-d for RF).
+
+\textbf{3. Split.} Stratified random split by clip, seed 42, test size 25\%: 225 training / 75 held-out clips, every class represented in both folds (8--18 clips per class in test). The same split is used for RF, LSTM and the upper-body head; it is written to \texttt{split\_seed42.csv} (copy in \texttt{data/}). A grouped split is not meaningful here because each clip is its own sample. The test fold is never used for training, augmentation or early stopping (the LSTM's early-stopping validation split is carved from the training fold only, 20\%). The 10 December two-person recording (146.4\,s, 1810 sampled frames) is \emph{evaluation only} and never enters training or validation.
+
+\textbf{4. Augmentation (training fold only; label-preserving transforms of the 225 training clips).} Eleven shared blocks, 225 copies each: leg hold, leg masking, hold+crop-stretch, mask+crop-stretch, ankle-only masking, swapped-leg trajectories, head masking, head+lower-body masking, left--right mirror, proportion jitter $\pm6\%$, and y-scale jitter $0.78$--$1.08$. Class-specific blocks: $+159$ lower-body-masked copies for upper-body + standing classes (squat / jumping\_jack deliberately excluded), $+228$ overhead wrist-clipped copies for arms\_raised, shoulder\_press and jumping\_jack (2 each), $+35$ arms\_raised overhead-arc copies. RF therefore trains on $225+2{,}475+159+228+35=3{,}122$ rows. The LSTM uses the same blocks plus per-epoch temporal jitter (0--2 frame head/tail trim, re-resample, Gaussian noise $0.012$). The upper-body head (used only when legs are not fresh) trains on the 159 training-fold clips of the four upper-body classes + standing, expanded to 1{,}342 rows; RF only; held-out accuracy under lower-body masking is 54/54 $=$ 1.000.
+
+\textbf{5. Known limits and proposed changes (for discussion).}
+\begin{itemize}\setlength{\itemsep}{0.5pt}\setlength{\parsep}{0pt}
+\item \textbf{Subject / room bias.} Train and test share subject, room and session, so the held-out 1.000 (RF) / 0.973 (LSTM) is optimistic for a new person; the split is clip-level, not subject-level. This is stated in the interim report and is the main reason to move to an external dataset.
+\item \textbf{No landmark ground truth.} The self-recorded clips have no hand-annotated joint positions, so PCK / joint-error AUROC (RQ1) cannot be measured on them; the confidence--error pilot in item 5 therefore uses an independent estimator and a kinematic residual as proxies.
+\item \textbf{Proposed primary dataset: Penn Action} (2,326 sequences, 15 classes, 13 annotated joints, visibility flags, official train/test split), starting with squats, push-ups, pull-ups, sit-ups and jumping jacks over the 12 shared limb--torso joints. Before committing we will verify YOLO11s-pose detection rate and per-class counts on it. The 300 self-recorded clips stay as the real-time / complementary evaluation set (with the 10 Dec recording as held-out demo evidence), not as the main benchmark.
+\end{itemize}
+
+\vfill
+{\scriptsize\color{cvgray} Sources: activity\_demo/data/sequences/activity\_data.npz (X: 300$\times$24$\times$36) and pose\_keypoints.csv; full facts in data/dataset\_facts.json. Numbers computed from the files on 16 Dec 2026.}
+
+\end{document}

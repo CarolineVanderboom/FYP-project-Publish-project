@@ -1,0 +1,66 @@
+<Slide style={{ padding: 0, background: '#FFFFFF' }}>
+    <Box style={{ height: 80, background: '#1E4FA8', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: '0 60px', flexShrink: 0 }}>
+        <Text style={{ fontSize: 32, color: '#FFFFFF', fontWeight: 'bold' }}>Last Meeting's Requirements — All Delivered</Text>
+        <Text style={{ fontSize: 16, color: '#FFFFFF', opacity: 0.85, letterSpacing: 2 }}>02 · STATUS</Text>
+    </Box>
+
+    <Box style={{ flex: 1, padding: '28px 60px 16px 60px', flexDirection: 'column', gap: 20 }}>
+        <Table
+            style={{ width: '100%', flex: 1 }}
+            defaultTextStyle={{ fontSize: 17, textAlign: 'left', color: '#1A2230', lineHeight: 1.4 }}
+            defaultCellStyle={{
+                border: {
+                    left: { width: 1, color: '#E5E7EB' },
+                    right: { width: 1, color: '#E5E7EB' },
+                    top: { width: 1, color: '#E5E7EB' },
+                    bottom: { width: 1, color: '#E5E7EB' },
+                },
+                padding: 10,
+            }}
+            cells={[
+                [
+                    { text: 'Requirement from last meeting', textStyle: { fontSize: 17, color: '#FFFFFF', bold: true }, cellStyle: { background: { color: '#1E4FA8' } } },
+                    { text: 'Status', textStyle: { fontSize: 17, color: '#FFFFFF', bold: true }, cellStyle: { background: { color: '#1E4FA8' } } },
+                    { text: 'Evidence', textStyle: { fontSize: 17, color: '#FFFFFF', bold: true }, cellStyle: { background: { color: '#1E4FA8' } } },
+                ],
+                [
+                    { text: 'One repetition = one sample (no more 10s-video slicing)' },
+                    { text: 'Done', textStyle: { color: '#1E4FA8', bold: true } },
+                    { text: 'Per-rep recording; motion-trimmed, resampled to 24 frames; one video = one row (36-dim × 24) in CSV' },
+                ],
+                [
+                    { text: 'At least 5–7 actions' },
+                    { text: 'Done', textStyle: { color: '#1E4FA8', bold: true } },
+                    { text: '6 actions — standing / arms-raised / squat / biceps-curl / shoulder-press / jumping-jack; 30–51 samples each' },
+                ],
+                [
+                    { text: 'Export CSV' },
+                    { text: 'Done', textStyle: { color: '#1E4FA8', bold: true } },
+                    { text: 'pose_features.csv (model input) + pose_keypoints.csv (17 keypoints with confidence)' },
+                ],
+                [
+                    { text: 'LSTM needs more layers' },
+                    { text: 'Done', textStyle: { color: '#1E4FA8', bold: true } },
+                    { text: '2 layers (hidden 64), trained on the same split & seed as RF for a fair comparison' },
+                ],
+                [
+                    { text: 'Latency within 1–2 seconds' },
+                    { text: 'Done', textStyle: { color: '#1E4FA8', bold: true } },
+                    { text: 'First streaming feedback ~0.5s after motion starts; final verdict ~0.7s after it stops' },
+                ],
+            ]}
+        />
+
+        <Box style={{ height: 56, background: '#E8EFF8', flexDirection: 'row', alignItems: 'center', padding: '0 24px', flexShrink: 0 }}>
+            <Text style={{ fontSize: 19, color: '#1A2230', lineHeight: 1.35 }}>
+                <span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>Held-out test set (N=58):</span>
+                Random Forest <span style={{ fontWeight: 'bold' }}>0.966</span>, 2-layer LSTM <span style={{ fontWeight: 'bold' }}>0.931</span> — same data, same split, directly comparable.
+            </Text>
+        </Box>
+    </Box>
+
+    <Box style={{ height: 30, flexShrink: 0, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: '0 60px' }}>
+        <Text style={{ fontSize: 14, color: '#8B97A8' }}>FYP Weekly Update — Pose-Based Activity Recognition</Text>
+        <Text style={{ fontSize: 14, color: '#8B97A8' }}>03 / 09</Text>
+    </Box>
+</Slide>

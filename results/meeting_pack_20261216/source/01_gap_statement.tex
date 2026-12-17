@@ -1,0 +1,50 @@
+% Item 1 of 5 — One-page gap statement
+% Compile from this folder: /tmp/tect/tectonic 01_gap_statement.tex
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1.8cm]{geometry}
+\usepackage{microtype}
+\setlength{\emergencystretch}{2em}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{booktabs,tabularx,array}
+\usepackage{ragged2e}
+\newcolumntype{I}{>{\RaggedRight\arraybackslash}p{0.42cm}}
+\definecolor{cvblue}{HTML}{2F5D8A}
+\definecolor{cvgray}{HTML}{6B7280}
+\definecolor{lightgrey}{HTML}{F2F4F7}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.5pt}
+\pagestyle{empty}
+
+% ---- pilot numbers (auto-generated from data/conf_error_summary.json) ----
+\input{pilot_numbers}
+
+\newcommand{\packhead}[3]{%
+  {\small\scshape\color{cvgray} FYP supervision meeting $\cdot$ 16 December 2026 $\cdot$ #1}\\[2pt]
+  {\Large\bfseries\color{cvblue} #2}\\[1pt]
+  {\small Yihan Zhang (20616645) $\cdot$ BSc Computer Science and AI $\cdot$ Supervisor: Dr Mujtaba Asad}\\[-1pt]
+  {\small\color{cvgray} #3}\\[3pt]
+  \noindent\rule{\linewidth}{0.6pt}\par\vspace{2pt}}
+
+\begin{document}
+\packhead{Item 1 of 5}{One-page gap statement}{What recent work has done, what is still missing, and where Idea 1 sits}
+
+\noindent\fcolorbox{cvblue}{lightgrey}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{0pt}%
+\textbf{In one paragraph.} Skeleton-based exercise recognition is accurate on clean, complete skeletons. When landmarks are missing or wrong, the literature either augments the training data, learns to interpolate/adapt inside a large retrained model, or invokes a heavy generative prior at inference time; pose-confidence calibration exists, but for static image localisation. None of them turns the cues already available in a live, frozen 2D pipeline---detector confidence, motion-prediction residual and projected-limb consistency---into a \emph{calibrated, joint-level reliability estimate} that decides when to trust, recover or abstain at real-time cost.}}
+
+\textbf{1.\ Clean-skeleton recognition is solved well enough for exercise.} BATL (Al-Otaibi et al., \emph{Sci.\ Rep.} 2026) reports 93.33\%$\pm$0.94 accuracy (five-fold CV) on 146 clips of four exercises with 3.57M parameters and 5.2\,ms per 30 frames for the network alone; in their end-to-end pipeline OpenPose accounts for 99.7\% of the 1.574\,s runtime. It uses biomechanical constraints (joint-angle consistency, velocity smoothness, bone-length stability) and discovers exercise phases without labels. Two things are absent: incomplete skeletons, and a real-time end-to-end cost. Graph/heatmap-volume models (PoseC3D, Duan et al., CVPR 2022) likewise assume reasonably accurate skeletons on large 3D benchmarks.
+
+\textbf{2.\ Missing or corrupted keypoints are handled at the training end, or with heavy inference machinery.} (a) \emph{Training-time augmentation}: Skelbumentations (Cormier et al., WACV-W 2024) adds realistic part/frame occlusion, jitter and swaps, reporting up to $+$4.63 points on UAV-Human and JHMDB; our own classifiers already train on symmetric missingness copies (item 3). This makes a fixed model more tolerant but does not tell it \emph{which} landmarks are trustworthy at test time. (b) \emph{Learned missing-value models}: GRU-D (Che et al., \emph{Sci.\ Rep.} 2018) decays hidden states for missing clinical series; STGAIN$+$FJMAE (Wu et al., \emph{Neurocomputing} 2025) interpolates missing 3D joints and pretrains a frame--joint masked autoencoder; Skeleton-Prompt (Lu et al., \emph{Pattern Recognition} 2026) prompt-tunes a pretrained skeleton backbone for incomplete inputs; trust-gate LSTMs (Liu et al., TPAMI 2018) learn joint weights inside the classifier. These rely on large 3D training corpora and fold reliability into a retrained network rather than exposing it. (c) \emph{Inference-time generative recovery}: CRR (Yun et al., \emph{Informatics} 2026) gates a generative prior (OmniControl, ~50 candidates) on classifier uncertainty and replaces only the missing region, lifting 61.01$\to$65.00\% and 42.63$\to$50.31\%. The gating idea is close to ours, but the generator is heavy, no runtime is reported, and high-confidence errors are left untouched.
+
+\textbf{3.\ Confidence is known to be miscalibrated.} Gu et al. (ICML 2024) show that pose confidence is usually a heatmap maximum, is systematically miscalibrated, and must be adjusted for instance size and visibility; their CCNet improves AP by up to 1.4 points. That work calibrates \emph{localisation accuracy of a single image}. It does not ask whether a joint, in a sequence, is reliable enough for a downstream exercise decision, nor does it combine confidence with motion history or limb geometry.
+
+\textbf{4.\ The gap, and evidence that it is real.} So three things are missing: (i) a joint-level, per-frame reliability estimate built from cues that a frozen real-time 2D pipeline already produces; (ii) calibration of that estimate against a prespecified error tolerance; (iii) evidence of what recovery buys at real-time cost. Our pilot (item 5; 75 held-out clips, \pilotN\ joint-frames, two error proxies) shows that confidence is informative but not an error bar: Spearman $\rho$ between confidence and deviation from an independent estimator is \pilotRho\ and the AUROC for detecting deviations above half a shoulder width is \pilotAUC, yet \pilotHiRate\% of the \pilotHiN\ joint-frames with confidence $\ge0.9$ still deviate by more than half a shoulder width---\pilotHiShare\% of all such deviations---and the error rate is not monotonic across confidence bins. Meanwhile the frozen baseline does degrade where it matters: under a one-second contiguous loss of a whole side, macro-F1 falls from 1.000 (RF) / 0.977 (LSTM) to 0.799 / 0.517 (item 4). High-confidence wrong joints therefore exist, and the baseline drops under structured corruption---the two preconditions for Idea 1.
+
+\textbf{5.\ What this project will do (Idea 1) and the decision requested.} Estimate joint reliability from confidence $+$ kinematic prediction residual $+$ projected-limb consistency, calibrate it to the probability that a joint's error exceeds a tolerance, and use it to trigger short-horizon recovery or abstention \emph{without retraining the classifier}; evaluate with the frozen corruption protocol (item 4), joint-error AUROC/PCK on Penn Action (official split) and end-to-end latency. \emph{Requested today:} agree Idea 1 as the primary direction before the model is expanded, confirm Penn Action as the primary dataset with our 300 clips as real-time/complementary evidence, and confirm the week-4 Gate A: if confidence alone already separates erroneous joints well (AUROC $\ge0.9$, with few high-confidence errors), the premise fails and we pivot to Idea 4 (structured corruption $+$ consistency) or Idea 5 (selective prediction).
+
+\vspace{-1pt}
+{\scriptsize\color{cvgray} References: Al-Otaibi et al., \emph{Sci.\ Rep.} 16:20271 (2026); Cormier et al., WACV-W (2024), pp.\ 290--299; Che et al., \emph{Sci.\ Rep.} 8:6085 (2018); Wu et al., \emph{Neurocomputing} 623:129433 (2025); Lu et al., \emph{Pattern Recognition} 169:111885 (2026); Liu et al., TPAMI (2018); Yun et al., \emph{Informatics} 13(9):140 (2026); Gu et al., ICML (2024), PMLR 235; Duan et al., CVPR (2022). Full matrix in item 2; pilot evidence in item 5.}
+\end{document}

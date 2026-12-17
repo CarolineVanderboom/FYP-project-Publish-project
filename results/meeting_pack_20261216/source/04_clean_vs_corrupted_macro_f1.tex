@@ -1,0 +1,53 @@
+% Item 4 of 5 — Clean vs corrupted macro-F1 (one page, figure + protocol + reading)
+% Compile from this folder: /tmp/tect/tectonic 04_clean_vs_corrupted_macro_f1.tex
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1.8cm]{geometry}
+\usepackage{microtype}
+\setlength{\emergencystretch}{2em}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,array}
+\usepackage{ragged2e}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\definecolor{cvblue}{HTML}{2F5D8A}
+\definecolor{cvgray}{HTML}{6B7280}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\pagestyle{empty}
+\newcommand{\packhead}[3]{%
+  {\small\scshape\color{cvgray} FYP supervision meeting $\cdot$ 16 December 2026 $\cdot$ #1}\\[2pt]
+  {\Large\bfseries\color{cvblue} #2}\\[1pt]
+  {\small Yihan Zhang (20616645) $\cdot$ BSc Computer Science and AI $\cdot$ Supervisor: Dr Mujtaba Asad}\\[-1pt]
+  {\small\color{cvgray} #3}\\[3pt]
+  \noindent\rule{\linewidth}{0.6pt}\par\vspace{2pt}}
+
+\begin{document}
+\packhead{Item 4 of 5}{Clean vs.\ corrupted macro-F1}{Gate A precondition: does the current baseline really degrade under controlled corruption? (Frozen models, 75 held-out clips)}
+
+\textbf{Question.} Your guide (Weeks 3--4 milestone) asks for a clean-versus-corrupted macro-F1 plot. The models are not retrained or adapted here: RF and the LSTM are the same frozen checkpoints reported in the interim report, evaluated on the same 75-clip test fold under three corruption families applied to the input features (24 frames $\times$ 36 body-normalised features).
+
+\begin{center}
+\includegraphics[width=\linewidth]{../figures/fig4_clean_vs_corrupted_macro_f1.pdf}
+\end{center}
+\vspace{-6pt}
+
+\textbf{Reading of the three panels} (macro-F1, 6 classes, 75 clips; RF+LSTM = probability average, the ensemble used live):
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}
+\item \textbf{Clean:} RF 1.000, LSTM 0.973, RF+LSTM 0.989.
+\item \textbf{(a) Contiguous joint dropout} is the damaging axis, and it is region-specific. A gap of 2 resampled frames ($\approx$0.2\,s) already costs the LSTM 0.022 on average (0.955) while RF is essentially unaffected (0.999). At 10 frames ($\approx$1.0\,s) the mean over the seven body regions is RF 0.943, LSTM 0.746, RF+LSTM 0.800; the worst region is a whole side (RF 0.799, LSTM 0.517), while one leg costs RF nothing (1.000). Head dropout is almost free for both models (0.977--1.000).
+\item \textbf{(b) Coordinate noise} separates the two models: RF degrades once $\sigma \ge 0.2$ shoulder widths (0.926 at $\sigma{=}0.2$, 0.798 at $\sigma{=}0.3$), almost entirely because \emph{standing} recall collapses (0.05 at $\sigma{=}0.3$; other classes $\ge 0.94$) --- RF's static class is defined by precise coordinates. The LSTM averages noise over 24 frames and stays $\ge 0.952$ up to $\sigma{=}0.3$.
+\item \textbf{(c) Occasional gross joint errors} (0.5--1.5 shoulder widths, per joint-frame) are absorbed: RF 1.000$\to$0.988 and LSTM 0.973$\to$0.956 at $p{=}0.2$ ($\approx$20\% of joint-frames corrupted, confidence values unchanged). Isolated errors that do not persist in time barely move a 24-frame vote; a confidence-only monitor would not flag them because confidence is untouched in this family.
+\end{itemize}
+
+\textbf{Protocol (now frozen for all later comparisons).} Test fold = 75 clips, stratified seed 42, same split as \texttt{train.py} and \texttt{train\_lstm.py}. \emph{Dropout:} one region (head, left/right arm, left/right leg, left/right side) zeroed for $L\in\{2,5,10\}$ contiguous frames, averaged over 5 seeded start positions; wrist-to-shoulder height columns zeroed whenever the wrist is in the region. \emph{Noise:} i.i.d.\ $\mathcal{N}(0,\sigma)$ on all 17 joints' $x,y$ in shoulder-width units, $\sigma\in\{0.02,0.05,0.10,0.20,0.30\}$, 5 seeds; the two wrist-height features receive the propagated noise $\sqrt{2}\sigma$. \emph{Outliers:} each joint-frame independently displaced by $U(0.5,1.5)$ shoulder widths in a random direction with probability $p\in\{0.02,0.05,0.10,0.20\}$, 5 seeds. Seeds are shared across models (paired). Action segments have median 38 frames at 15\,fps ($\sim$2.5\,s; p10/p90 = 22/44) and are resampled to 24 frames, so one resampled frame $\approx 0.106$\,s and 2/5/10 frames $\approx$ 0.21/0.53/1.06\,s.
+
+\textbf{Why this matters for Idea 1.} The degradation is structured in time (contiguous gaps) and localised by body region, and the two failure modes need different evidence: a missing limb leaves other cues intact (a reliability score should stay high for the visible side and drop for the hidden side), whereas isolated wrong coordinates leave confidence high. That is the argument for a \emph{joint-level, multi-cue} reliability estimate rather than a single global confidence threshold---and this protocol gives the numbers any proposed reliability/recovery layer must beat.
+
+\vspace{-2pt}
+{\scriptsize\color{cvgray} Script: \texttt{activity\_demo/eval\_corruption.py}; data: \texttt{results/meeting\_pack\_20261216/data/corruption\_eval.json} (all runs, per-class recall) and \texttt{corruption\_eval\_table.csv}; figure: \texttt{figures/fig4\_clean\_vs\_corrupted\_macro\_f1.pdf}. Error bars in (a) are std across the seven body regions; (b, c) std across 5 seeds.}
+\end{document}

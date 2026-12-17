@@ -1,0 +1,38 @@
+\chapter{Critical Reflection on the Current Evidence}
+\label{ch:reflection}
+
+The completed work establishes that a small six-class recogniser can reach
+high accuracy on self-recorded data (1.000 RF, 0.973 LSTM) and that the
+confidence and geometry cues in Table~\ref{tab:cues} materially change
+end-to-end behaviour: the occlusion probe improves squat from 0/8 to 6/8 and
+jumping jack from 0/8 to 8/8, the two-person replay reaches 98.1\% coverage
+in the scored span with two persistent identities, and five reported live
+failures were traced frame by frame to specific rules. The replay protocol is
+itself an asset: every improvement can be reproduced through the same code.
+
+The limits are equally clear. Test accuracy is measured on one subject in
+one room; the 307-segment replay includes training clips; the two-person
+session is a single 146-second recording. Most importantly, no ground-truth
+joint coordinates exist for the self-recorded data, so the relationship
+between confidence and real keypoint error has never been measured. The idea
+that high-confidence errors dominate is a hypothesis from anecdote, not a
+measured fact. In addition, the thresholds were tuned on the same 300 clips
+that trained the classifiers and after inspecting evaluation recordings, so
+they may encode session-specific regularities. The cues are binary---0.299
+and 0.300 confidence are treated differently---whereas reliability is
+continuous and probabilistic. Finally, segment-level accuracy does not
+measure calibration, risk--coverage behaviour or robustness to systematic
+corruption, and no prior method has been reproduced as a baseline. Four
+remaining abstentions and six frames rejected because an occluded shoulder
+fell below the anchor threshold illustrate where rules, rather than
+reliability estimation, break down.
+
+This is why the project adopts the supervisor's adaptive joint reliability
+and recovery direction instead of adding more rules. The existing assets
+(body-scale normalisation, bounded hold, geometric consistency, event-driven
+segmentation and replay) carry over; what changes is the abstraction level.
+Confidence, temporal motion residuals and projected-limb consistency become
+inputs to a calibrated joint-level estimate; the deterministic hold becomes
+reliability-weighted recovery with explicit failure behaviour; and evaluation
+moves to annotated joints under controlled degradation so that claims can be
+tested rather than asserted.

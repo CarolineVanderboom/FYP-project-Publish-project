@@ -1,0 +1,21 @@
+% Abstract (added 2026-12-16 per review P2)
+\noindent
+Pose-based exercise recognition in ordinary rooms is fragile: limbs leave the
+frame, people occlude one another, and the detector returns low-confidence,
+implausible or frozen joints while still scoring them highly. This report
+presents interim results from a real-time prototype: a frozen YOLO11s-pose
+detector with persistent tracking, 36 body-scale-normalised features over
+24-frame segments, and a Random Forest/LSTM ensemble driven by event-driven
+segmentation and fixed confidence, completion and geometry rules. Replaying
+recorded sessions through the identical inference code, the prototype reaches
+test accuracy of 1.000 (RF) and 0.973 (LSTM) on the 300 self-recorded clips,
+and an occlusion probe raises squat accuracy from 0/8 to 6/8 after symmetric
+augmentation and gating. On a 146.4~s two-person recording the system detects
+both people in 98.1\% of the scored span with two identities and no switches.
+Two limits motivate the remaining work: the evidence covers one subject in
+one room without ground-truth joint coordinates, and the rules are hand-tuned
+rather than calibrated. The forward plan therefore recasts these cues as a
+calibrated joint-level reliability estimate that drives short-gap recovery
+and abstention, evaluated on Penn Action under controlled degradation against
+confidence-only, interpolation and generative baselines, with a gate at week
+four.

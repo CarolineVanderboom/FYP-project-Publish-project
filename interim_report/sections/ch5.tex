@@ -1,0 +1,143 @@
+\chapter{Forward Plan: Adaptive Joint Reliability and Recovery}
+\label{ch:plan}
+
+The plan treats the existing cues as a reliability-estimation problem. Each
+joint should carry a calibrated probability of being reliable, and that
+probability should decide whether a joint is trusted, briefly recovered from
+its recent motion, or flagged as missing.
+
+\section{Research Questions}
+\label{sec:rq}
+
+\begin{table}[htbp]
+\centering
+\caption{Research questions, metrics and baselines.}
+\label{tab:rqs}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}L{0.75cm} Y L{3.3cm} L{4.3cm}@{}}
+\toprule
+\textbf{RQ} & \textbf{Question} & \textbf{Primary metrics} & \textbf{Baselines / ablations}\\
+\midrule
+RQ1 & Can confidence, body-normalised motion residuals and projected-limb consistency form a calibrated joint-level error estimate? & Joint-error AUROC; ECE; Brier score & Raw confidence; CCNet-style calibration; confidence only; confidence + residual; full model\\
+RQ2 & Does reliability-weighted short-gap recovery improve recognition under degradation at low cost? & Macro-F1 and per-class recall across corruption levels; PCK; clean vs corrupted curve & Zero-filling; linear interpolation; bounded hold; generative completion as upper bound\\
+RQ3 & Does reliability-gated abstention improve the risk--coverage trade-off over fixed thresholds? & Risk--coverage curve; AURC; abstention at fixed risk & Prototype thresholds; raw-confidence gate; single-cue gates\\
+RQ4 & Is it deployable in the live pipeline? & Added latency per segment; model size; feature rate & Current prototype without the module\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Hypotheses: H1, raw confidence is miscalibrated for joint error and a
+multi-cue score improves AUROC; H2, reliability-weighted blending beats
+interpolation and zero-filling for short gaps; H3, calibrated gates improve
+risk--coverage over fixed thresholds at equal coverage.
+
+\section{Method}
+\label{sec:method}
+
+\paragraph{Per-joint features.} For joint $k$ at frame $t$, let
+$\mathbf{p}_k(t)$ and $c_k(t)$ be position and confidence, and $s(t)$ the
+body scale. Confidence features are $c_k(t)$, its recent median and gap age
+$g_k(t)$. Motion features compare the observation with a forecast from recent
+reliable history:
+\begin{equation}
+  \hat{\mathbf{p}}_k(t\mid t-1)=\mathbf{p}_k(t-1)+\mathbf{v}_k(t-1),\qquad
+  r_k(t)=\frac{\lVert \mathbf{p}_k(t)-\hat{\mathbf{p}}_k(t\mid t-1)\rVert}{s(t)},
+\end{equation}
+where velocity is estimated over the last three to five reliable
+observations and $r_k(t)$ is distance-invariant. Consistency features are
+deviations of upper-arm and forearm lengths from the person's running median,
+shoulder-width ratio and midpoint displacement, and an edge-proximity flag.
+They form $\mathbf{z}_k(t)=\bigl[c_k(t),\bar c_k(t),r_k(t),d_k(t),g_k(t),e_k(t)\bigr]$.
+
+\paragraph{Calibration.} On a training split with annotated joints, a
+logistic regression or small MLP (under 10k parameters) predicts
+$y_k(t)=\mathbf{1}\!\left[\lVert\mathbf{p}_k(t)-\mathbf{p}_k^\star(t)\rVert>\tau s(t)\right]$,
+the event that localisation error exceeds tolerance $\tau$ (e.g.\ 0.05 of
+body scale). The output is calibrated by isotonic regression on a separate
+video-level validation split, giving error probability $\hat q_k(t)$ and
+reliability $\rho_k(t)=1-\hat q_k(t)$. A high-confidence joint with
+implausible geometry can thus score low, while a modest-confidence joint on
+a consistent trajectory can remain usable. Raw confidence and a CCNet-style
+confidence calibration~\citep{gu2024calibration} are the baselines.
+
+\paragraph{Recovery and decision.} For a joint missing or unreliable for $h$
+frames, recovery blends observation and forecast over a bounded horizon $G$
+(expected 4--8 frames, 0.3--0.5\,s at 15\,Hz):
+\begin{equation}
+  \tilde{\mathbf{p}}_k(t)=\alpha_k(h)\,\mathbf{p}_k(t)+\bigl(1-\alpha_k(h)\bigr)\hat{\mathbf{p}}_k(t\mid t-h),\qquad
+  \alpha_k(h)=\frac{\rho_k^{\mathrm{obs}}}{\rho_k^{\mathrm{obs}}+(1-\rho_k^{\mathrm{obs}})\,h/h_0},
+\end{equation}
+with the observation term omitted when the joint is absent and $h_0$ a
+calibrated scale (around 2). Beyond $G$ the joint is marked missing and a
+binary mask is passed downstream so the classifier learns to ignore it.
+Reliability is aggregated into limb and frame scores that trigger recovery,
+specialist routing or abstention in place of the fixed rules. The classifiers
+stay frozen; a later variant may add the mask as an auxiliary input and
+retrain only the lightweight classifier on the training fold.
+
+\section{Data and Controlled-Degradation Protocol}
+\label{sec:protocol}
+
+The primary benchmark is Penn Action~\citep{zhang2013penn} (about 2,300
+sequences, 15 actions, 13 joints with visibility flags and an official
+train/test split), which includes squats, push-ups, pull-ups, sit-ups and
+jumping jacks. Before modelling we will verify access and per-class counts,
+define the 13-to-17 joint mapping and record which COCO joints cannot be
+scored, and measure detector coverage on this older footage; if coverage is
+too low, only classes above a stated threshold are used and the limitation is
+reported. The 300 self-recorded clips and the two-person session remain
+complementary real-world evidence under the same data boundary; a second
+volunteer will be added if available.
+
+Corruption is applied deterministically at several severity levels:
+body-part occlusion (one limb group hidden for 10--50\% of frames), temporal
+gaps (1, 2, 4, 8 or 16 frames), Gaussian localisation noise, occasional
+large spikes, left/right swap and mirroring, and confidence-thresholded joint
+dropout, following the corruption families of
+\citet{cormier2024}. Both clean and corrupted versions of the same held-out
+clips are evaluated, isolating each factor and then combining them in a
+small factorial design. Reported measures are macro-F1 versus severity,
+joint-error AUROC and calibration error, PCK before and after recovery, and
+risk--coverage behaviour of abstention.
+
+\section{Gate A and Staged Plan}
+\label{sec:gates}
+
+Five items will be prepared for the supervisor before Gate A: a one-page gap
+statement, an updated comparison matrix, dataset and split details, a
+clean-versus-corrupted baseline curve, and a joint-confidence-versus-error
+plot. Gate A tests the premise: do high-confidence keypoint errors exist, and
+does the baseline degrade materially under corruption? If raw confidence
+already predicts joint error almost perfectly (for example AUROC above 0.95)
+or degradation is negligible, the project pivots to the augmentation or
+selective-prediction direction rather than proceeding with Idea~1.
+Table~\ref{tab:milestones} gives the staged schedule, assuming a start in the
+first week of January 2027.
+
+\begin{table}[htbp]
+\centering
+\caption{Staged plan after the interim report.}
+\label{tab:milestones}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}L{1.45cm} L{1.2cm} L{5.1cm} Y@{}}
+\toprule
+\textbf{Stage} & \textbf{Week} & \textbf{Activities} & \textbf{Gate / output}\\
+\midrule
+Gate A & 1--4 (Jan) & Verify Penn Action, joint mapping and detector coverage; freeze splits and seeds; baseline clean vs corrupted macro-F1; confidence vs error plot & \textbf{Gate A:} proceed only if high-confidence errors exist and degradation is material\\
+Gate B & 5--6 (Feb) & Reliability features, calibration and RQ1 experiments & \textbf{Gate B:} calibrated multi-cue score beats raw confidence and is well calibrated\\
+Recovery & 7--9 (Feb--Mar) & Blending, horizon calibration, RQ2/RQ3, ablations, latency (RQ4) & Recovery, selective-prediction and latency results\\
+Gate C & 10 (Mar) & Factorial evaluation on held-out clips; error analysis by corruption and class & Decide paper scope and venue\\
+Write-up & 10--12 (Mar) & Paper draft and final-report chapters; freeze code, seeds and splits & Submission-ready draft and plan\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Technical Risks and Mitigations}
+The main risk is Penn Action itself: older, low-resolution YouTube footage
+may yield poor detector coverage, so coverage is measured in week one and a
+thresholded class subset is the fallback rather than silently mixing
+unsuitable data. The 13-to-17 mapping will be documented and only matched
+joints scored. Overfitting is limited by video-level splits, fixed seeds and
+separate calibration. Prior art (CCNet, CRR) is used as baselines, with the
+contribution framed around multi-cue joint calibration plus short-gap
+recovery at real-time cost.

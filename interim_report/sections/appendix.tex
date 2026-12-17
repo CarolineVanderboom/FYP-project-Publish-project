@@ -1,0 +1,30 @@
+\clearpage
+\appendix
+\chapter{Abbreviations and Notation}
+\label{app:abbrev}
+
+\begin{table}[htbp]
+\centering
+\caption{Abbreviations and symbols used in this report.}
+\label{tab:abbrev}
+\small
+\begin{tabularx}{\linewidth}{@{}L{2.6cm} Y@{}}
+\toprule
+\textbf{Term} & \textbf{Meaning}\\
+\midrule
+AUROC & Area under the receiver operating characteristic curve\\
+AURC & Area under the risk--coverage curve\\
+COCO-17 & The 17-keypoint body layout defined by the COCO dataset\\
+CRR & The recognition-guided generative skeleton imputation pipeline compared in Chapter~\ref{ch:related}\\
+ECE & Expected calibration error\\
+PCK & Percentage of correct keypoints (within a tolerance of body scale)\\
+RF & Random Forest classifier\\
+LSTM & Long Short-Term Memory recurrent network\\
+$c_k(t)$ & Detector confidence of joint $k$ at frame $t$\\
+$s(t)$ & Body scale, $\max(\text{shoulder width}, 0.3\times\text{torso length})$\\
+$r_k(t)$ & Body-normalised residual between observed and forecast joint position\\
+$\rho_k(t)$ & Calibrated reliability score of joint $k$ at frame $t$\\
+$G$ & Maximum gap length (frames) for which recovery is attempted\\
+\bottomrule
+\end{tabularx}
+\end{table}

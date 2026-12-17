@@ -1,0 +1,43 @@
+<Slide style={{ width: '1280px', height: '720px', background: '#FFFFFF', padding: '0', display: 'flex', flexDirection: 'column' }}>
+  <Box style={{ width: '1280px', height: 60, background: '#1E4FA8', flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: '0 60px' }}>
+    <Text style={{ fontSize: 22, color: '#FFFFFF', fontWeight: 'bold' }}>Limitations &amp; Next Steps</Text>
+    <Text style={{ fontSize: 14, color: '#E8EFF8' }}>09 · Roadmap</Text>
+  </Box>
+  <Box style={{ padding: '22px 60px 0 60px', flexDirection: 'column', gap: 16, flex: 1 }}>
+    <Box style={{ background: '#E8EFF8', padding: '12px 22px', flexDirection: 'column', gap: 4 }}>
+      <Text style={{ fontSize: 13, color: '#1E4FA8', fontWeight: 600, letterSpacing: 1 }}>WEEKS 5–8 ROADMAP</Text>
+      <Text style={{ fontSize: 19, color: '#1A2230', lineHeight: 1.5 }}>From sanity check to a real baseline — six steps before macro-F1 can be reported as a result.</Text>
+    </Box>
+    <Box style={{ flexDirection: 'row', gap: 28, flex: 1 }}>
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 12 }}>
+        <Text style={{ fontSize: 20, color: '#D9534F', fontWeight: 'bold' }}>Current limitations</Text>
+        <Text style={{ fontSize: 16, color: '#1A2230', lineHeight: 1.5 }}>• <span style={{ fontWeight: 'bold' }}>3 clips</span>, hand-marked event bounds</Text>
+        <Text style={{ fontSize: 16, color: '#1A2230', lineHeight: 1.5 }}>• <span style={{ fontWeight: 'bold' }}>ID drift</span> untreated (pseudo object_{`{index}`} IDs)</Text>
+        <Text style={{ fontSize: 16, color: '#1A2230', lineHeight: 1.5 }}>• <span style={{ fontWeight: 'bold' }}>No tuning</span> — seq_len, step, frame_skip at defaults</Text>
+        <Text style={{ fontSize: 16, color: '#1A2230', lineHeight: 1.5 }}>• <span style={{ fontWeight: 'bold' }}>Single dataset</span> (UCF-Crime only)</Text>
+        <Text style={{ fontSize: 16, color: '#1A2230', lineHeight: 1.5 }}>• <span style={{ fontWeight: 'bold' }}>Class imbalance</span> 2:1 (abnormal : normal)</Text>
+        <Text style={{ fontSize: 16, color: '#1A2230', lineHeight: 1.5 }}>• <span style={{ fontWeight: 'bold' }}>No GT landmarks</span> — metrics are proxies, not accuracy</Text>
+        <Text style={{ fontSize: 16, color: '#1A2230', lineHeight: 1.5 }}>• <span style={{ fontWeight: 'bold' }}>Behaviour mix</span> — Fighting as abnormal dilutes signal</Text>
+      </Box>
+      <Box style={{ width: 1, background: '#D6DCE5' }} />
+      <Box style={{ flex: 1, flexDirection: 'column', gap: 12 }}>
+        <Text style={{ fontSize: 20, color: '#1E4FA8', fontWeight: 'bold' }}>Next steps</Text>
+        <Text style={{ fontSize: 16, color: '#1A2230', lineHeight: 1.5 }}><span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>1.</span> Main dataset selection + protocol (Weeks 3–4)</Text>
+        <Text style={{ fontSize: 16, color: '#1A2230', lineHeight: 1.5 }}><span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>2.</span> Proper video-level train/val/test split</Text>
+        <Text style={{ fontSize: 16, color: '#1A2230', lineHeight: 1.5 }}><span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>3.</span> Tracker tuning (fix ID drift)</Text>
+        <Text style={{ fontSize: 16, color: '#1A2230', lineHeight: 1.5 }}><span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>4.</span> Hyperparameter sweep (seq_len, step, frame_skip)</Text>
+        <Text style={{ fontSize: 16, color: '#1A2230', lineHeight: 1.5 }}><span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>5.</span> Velocity-gate handling — Stage 1 (§8.5)</Text>
+        <Text style={{ fontSize: 16, color: '#1A2230', lineHeight: 1.5 }}><span style={{ fontWeight: 'bold', color: '#1E4FA8' }}>6.</span> Report macro-F1 as a real baseline</Text>
+        <Box style={{ background: '#FAFAFA', padding: '10px 14px', flexDirection: 'column', gap: 4, borderLeft: '3px solid #8B97A8' }}>
+          <Text style={{ fontSize: 14, color: '#8B97A8', fontWeight: 600 }}>FROZEN UNTIL 2D SIGNED OFF</Text>
+          <Text style={{ fontSize: 14, color: '#4A5568', lineHeight: 1.4 }}>3D / pseudo-3D · Stages 2–3 · true LSTM/GRU · MoveNet</Text>
+        </Box>
+      </Box>
+    </Box>
+    <Box style={{ height: 2, background: '#1E4FA8' }} />
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingBottom: 14 }}>
+      <Text style={{ fontSize: 15, color: '#4A5568' }}>Only after steps 1–5 can macro-F1 be reported as a result, not a sanity signal.</Text>
+      <Text style={{ fontSize: 13, color: '#8B97A8' }}>10 / 11</Text>
+    </Box>
+  </Box>
+</Slide>
