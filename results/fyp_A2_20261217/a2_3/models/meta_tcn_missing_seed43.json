@@ -1,0 +1,25 @@
+{
+  "path": "results/fyp_A2_20261217/a2_3/models/tcn_missing_seed43.pt",
+  "arch": "tcn",
+  "n_params": 102662,
+  "n_aug_base": 3122,
+  "p_miss": 0.75,
+  "val_clean_acc": 0.9952,
+  "val_miss_acc": 0.9931,
+  "val_score": 0.9941,
+  "test_clean_acc": 1.0,
+  "train_seconds": 55.9,
+  "config": {
+    "arch": "tcn",
+    "hidden": 64,
+    "dropout": 0.3,
+    "lr": 0.001,
+    "num_layers": 4,
+    "input_dim": 36,
+    "mask_dim": 17,
+    "seed": 43,
+    "missing_aug": true,
+    "p_miss": 0.75
+  },
+  "finished_at": "2026-12-17 19:23:36"
+}

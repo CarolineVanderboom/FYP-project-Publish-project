@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>A2.3 非LSTM时序模型+可见性mask — 结果审核页</title><style>
+:root{--bg:#f7f8fa;--card:#fff;--ink:#1c2430;--muted:#5b6b7f;--line:#dfe5ec;
+      --accent:#1f5fbf;--good:#e9f7ee;--warn:#fff4d6;--bad:#ffe1e1;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+     font:14px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:28px 34px 60px}
+h1{font-size:22px;margin:0 0 4px}
+h2{font-size:16px;margin:28px 0 8px;padding-bottom:5px;border-bottom:1px solid var(--line)}
+h3{font-size:13.5px;margin:14px 0 2px}
+.sub{color:var(--muted);font-size:12.5px;margin:0 0 14px}
+.callout{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);
+         padding:12px 16px;border-radius:8px;margin:10px 0 16px;font-size:13px}
+.callout b{color:#0b4f9c}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+table{border-collapse:collapse;width:100%;background:var(--card);font-size:12.4px;
+      border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:8px 0 10px}
+th{background:#eef2f7;text-align:right;font-weight:600;padding:7px 9px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+td{padding:6px 9px;border-bottom:1px solid #eef1f5;text-align:right;font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:none}
+td.good{background:var(--good);color:#0b6b3a;font-weight:600}
+td.warn{background:var(--warn)}
+td.bad{background:var(--bad);font-weight:600}
+.note{color:var(--muted);font-size:12px;margin:2px 0 10px}
+ul{margin:6px 0 10px;padding-left:20px}
+li{margin:4px 0}
+img{max-width:100%;border:1px solid var(--line);border-radius:8px;background:#fff}
+.ok{color:#0b6b3a;font-weight:600}
+</style></head><body>
+<div class="wrap">
+<h1>A2.3 · 非 LSTM 时序模型（TCN / 小 Transformer）+ 显式可见性 mask — 结果审核页</h1>
+<p class="sub">FYP Track A · 2026-12-17 · 同一 75 条测试 / seed 42 划分 / 36 维特征 / 同一训练协议（原增强 + 每 epoch 缺失增强 + 早停口径）· 唯一变化 = 模型架构与显式可见性 mask</p>
+
+<div class="callout"><b>一句话结论：</b>在同一套缺失评测上，非 LSTM 时序模型（TCN / Transformer）配合显式可见性 mask 与 A2.2 的 LSTM 打成同一水平（干净输入与缺失最差格都 ≥0.95），
+没有哪个架构全面碾压；seed 42 稳健性综合分最高的是 <b>LSTM+mask</b>，融合里最高的是 <b>RF+LSTM_mask</b>（0.986）。</div>
+
+<h2>1 · 做了什么（人话版）</h2>
+<div class="grid2">
+<div class="card"><b>没动的东西（与 A2.2 对齐）</b>
+<ul>
+<li>训练 225 / 测试 75 条：seed 42 同折，没有新数据</li>
+<li>36 维特征、24 帧、6 类、原增强块、每 epoch 时序抖动：原样</li>
+<li>缺失增强家族与 p_miss=0.75、早停分 0.5·clean+0.5·缺失验证：原样</li>
+<li>三个 seed 42/43/44 重复：结论不靠单次运气</li>
+</ul></div>
+<div class="card"><b>新增：显式可见性 mask + 两种非 LSTM 架构</b>
+<ul>
+<li><b>mask</b>：每个关节-帧 &nbsp;|x|+|y|&gt;1e-6 记 1（缺失约定是置零）→ 17 维拼在 36 维后（共 53 维输入）；池化时整帧全缺的帧不计；Transformer 另把全缺帧作为 key_padding_mask</li>
+<li><b>LSTM+mask</b>（消融）：A2.2 LSTM 仅加 mask 输入 + mask 池化，参数量 64134（原 LSTM 59782）</li>
+<li><b>TCN+mask</b>：4 个残差膨胀卷积块（k=3, dilation 1/2/4/8，感受野 31 ≥ 24 帧），参数量 102662</li>
+<li><b>Transformer+mask</b>：2 层 Encoder（d_model 64, nhead 4, ffn 128），参数量 72454</li>
+</ul></div>
+</div>
+
+<h2>2 · 单模型总表（seed 42，macro-F1，75 条 test）</h2>
+<table><thead><tr><th>条件</th><th>基线 RF</th><th>基线 LSTM</th><th>基线 ENS</th><th>A2.2 RF</th><th>A2.2 LSTM</th><th>A2.2 ENS</th><th>LSTM+mask</th><th>TCN+mask</th><th>Transformer+mask</th></tr></thead><tbody>
+<tr><td>干净输入 (clean)</td><td>1.000</td><td>0.977</td><td>0.989</td><td>0.971</td><td>1.000</td><td>1.000</td><td>1.000</td><td>1.000</td><td class="warn">0.988</td></tr>
+<tr><td>S1 连续缺失 · 7 部位平均 · 缺 2 帧 (0.21 s)</td><td>0.999</td><td>0.955</td><td>0.982</td><td>0.974</td><td>0.998</td><td>0.997</td><td>1.000</td><td>1.000</td><td class="warn">0.987</td></tr>
+<tr><td>S1 连续缺失 · 7 部位平均 · 缺 5 帧 (0.53 s)</td><td>0.997</td><td>0.843</td><td>0.898</td><td>0.974</td><td>0.991</td><td>0.990</td><td class="good">0.999</td><td class="good">1.000</td><td class="warn">0.984</td></tr>
+<tr><td>S1 连续缺失 · 7 部位平均 · 缺 10 帧 (1.06 s)</td><td>0.943</td><td>0.746</td><td>0.800</td><td>0.977</td><td>0.986</td><td>0.986</td><td class="good">0.999</td><td class="good">0.995</td><td>0.984</td></tr>
+<tr><td>S1 最差格子 · 缺 10 帧（部位）</td><td>0.799 <span style='color:#7a8798;font-size:11px'>(left_side)</span></td><td>0.517 <span style='color:#7a8798;font-size:11px'>(left_side)</span></td><td>0.565 <span style='color:#7a8798;font-size:11px'>(left_side)</span></td><td>0.971 <span style='color:#7a8798;font-size:11px'>(left_leg)</span></td><td>0.975 <span style='color:#7a8798;font-size:11px'>(left_side)</span></td><td>0.975 <span style='color:#7a8798;font-size:11px'>(left_side)</span></td><td>0.993 <span style='color:#7a8798;font-size:11px'>(left_side)</span></td><td>0.986 <span style='color:#7a8798;font-size:11px'>(left_arm)</span></td><td>0.979 <span style='color:#7a8798;font-size:11px'>(right_side)</span></td></tr>
+<tr><td>S3 随机关节-帧缺失 p=0.10</td><td>0.998</td><td>0.819</td><td>0.871</td><td>0.977</td><td>0.978</td><td>0.982</td><td>0.983</td><td class="good">0.998</td><td>0.983</td></tr>
+<tr><td>S3 随机关节-帧缺失 p=0.25</td><td>0.945</td><td>0.538</td><td>0.570</td><td>0.978</td><td>0.989</td><td>0.989</td><td>0.994</td><td class="good">0.997</td><td>0.990</td></tr>
+<tr><td>S3 随机关节-帧缺失 p=0.50</td><td>0.585</td><td>0.349</td><td>0.357</td><td>0.987</td><td>0.950</td><td>0.961</td><td>0.965</td><td>0.960</td><td class="good">0.978</td></tr>
+<tr><td>S1b 坐标噪声 σ=0.30</td><td>0.798</td><td>0.952</td><td>0.953</td><td>0.832</td><td>0.963</td><td>0.963</td><td class="good">0.977</td><td class="good">0.970</td><td class="bad">0.810</td></tr>
+<tr><td>S1b 偶发跳飞 p=0.20</td><td>0.988</td><td>0.956</td><td>0.959</td><td>0.973</td><td>0.961</td><td>0.969</td><td class="good">0.977</td><td class="good">0.975</td><td class="bad">0.801</td></tr>
+<tr><td>S2 图像 clean_paired</td><td>0.988</td><td>0.977</td><td>0.989</td><td>0.971</td><td>1.000</td><td>1.000</td><td>1.000</td><td>1.000</td><td class="warn">0.988</td></tr>
+<tr><td>S2 图像 patch_torso</td><td>0.947</td><td>0.902</td><td>0.934</td><td>0.946</td><td>0.987</td><td>0.987</td><td>0.988</td><td>0.989</td><td class="bad">0.964</td></tr>
+<tr><td>S2 图像 blur_5.0</td><td>0.975</td><td>0.974</td><td>0.974</td><td>0.971</td><td>0.987</td><td>0.971</td><td class="good">1.000</td><td class="good">1.000</td><td class="good">0.988</td></tr>
+</tbody></table>
+<p class="note">草底 = 比 A2.2 ENS 高 ≥0.005；红底 = 低 ≥0.02；黄底 = 低 0.005–0.02。ENS = 概率平均。S1 最差格子 = 缺 10 帧时 7 个部位里最低的一个（括号内是部位）。</p>
+
+<h2>3 · 融合对比（概率平均，seed 42）</h2>
+<table><thead><tr><th>条件</th><th>基线 ENS</th><th>A2.2 ENS</th><th>ENS(RF+LSTM)</th><th>RF+LSTM_mask</th><th>RF+TCN</th><th>RF+Transformer</th><th>TCN+Transformer</th><th>RF+TCN+Transformer</th></tr></thead><tbody>
+<tr><td>干净输入</td><td>0.989</td><td>1.000</td><td>1.000</td><td>1.000</td><td>1.000</td><td class="warn">0.988</td><td class="warn">0.988</td><td class="warn">0.988</td></tr>
+<tr><td>S1 缺 2 帧均值</td><td>0.982</td><td>0.997</td><td>0.997</td><td>1.000</td><td>1.000</td><td class="warn">0.987</td><td class="warn">0.988</td><td class="warn">0.988</td></tr>
+<tr><td>S1 缺 5 帧均值</td><td>0.898</td><td>0.990</td><td>0.990</td><td class="good">0.999</td><td class="good">1.000</td><td class="warn">0.984</td><td>0.988</td><td>0.988</td></tr>
+<tr><td>S1 缺 10 帧均值</td><td>0.800</td><td>0.986</td><td>0.986</td><td class="good">0.998</td><td class="good">0.996</td><td>0.984</td><td>0.986</td><td>0.986</td></tr>
+<tr><td>S1 缺 10 帧最差格子</td><td>0.565 <span style='color:#7a8798;font-size:11px'>(left_side)</span></td><td>0.975 <span style='color:#7a8798;font-size:11px'>(left_side)</span></td><td>0.975 <span style='color:#7a8798;font-size:11px'>(left_side)</span></td><td>0.990 <span style='color:#7a8798;font-size:11px'>(left_side)</span></td><td>0.986 <span style='color:#7a8798;font-size:11px'>(left_arm)</span></td><td>0.979 <span style='color:#7a8798;font-size:11px'>(right_side)</span></td><td>0.980 <span style='color:#7a8798;font-size:11px'>(left_side)</span></td><td>0.983 <span style='color:#7a8798;font-size:11px'>(left_side)</span></td></tr>
+<tr><td>S3 p=0.25</td><td>0.570</td><td>0.989</td><td>0.989</td><td>0.991</td><td class="good">0.997</td><td>0.990</td><td>0.993</td><td>0.993</td></tr>
+<tr><td>S3 p=0.50</td><td>0.357</td><td>0.961</td><td>0.961</td><td class="good">0.972</td><td class="good">0.978</td><td class="good">0.980</td><td class="good">0.977</td><td class="good">0.980</td></tr>
+<tr><td>S1b 噪声 σ=0.30</td><td>0.953</td><td>0.963</td><td>0.963</td><td class="good">0.977</td><td class="good">0.970</td><td class="bad">0.810</td><td class="bad">0.923</td><td class="bad">0.907</td></tr>
+<tr><td>S2 patch_torso</td><td>0.934</td><td>0.987</td><td>0.987</td><td class="good">1.000</td><td>0.989</td><td class="bad">0.964</td><td>0.987</td><td class="warn">0.975</td></tr>
+</tbody></table>
+
+<h2>4 · 图：三个关键视角</h2>
+<img src="figures/fig_A2_3_temporal_models.png" alt="A2.3 figure">
+<p class="note">(a) S1 连续缺失均值曲线（灰虚线=基线 ENS，黑点线=A2.2 ENS，彩线=带 mask 的单模型）；
+(b) S3 随机关节-帧缺失；(c) 缺 10 帧的均值与最差部位。</p>
+
+<h2>5 · mask 消融（同一 LSTM，仅多喂 mask + mask 池化）</h2>
+<div class="callout">LSTM（无 mask, A2.2）→ LSTM+mask：clean 1.000 → 1.000；S1 缺 10 帧均值 0.986 → 0.999；最差格子 0.975 → 0.993；S3 p=0.50 0.950 → 0.965。</div>
+
+<h2>6 · 多 seed 稳定性（A2.3 模型，seed 42 / 43 / 44）</h2>
+<table><thead><tr><th>模型</th><th>Clean</th><th>S1 缺 10 帧均值</th><th>S1 缺 10 帧最差</th><th>S3 p=0.50</th><th>噪声 σ=0.3</th><th>patch_torso</th></tr></thead><tbody>
+<tr><td>RF</td><td>0.972 [0.972, 0.972]</td><td>0.977 [0.975, 0.978]</td><td>0.970 [0.968, 0.972]</td><td>0.986 [0.984, 0.987]</td><td>0.829</td><td>0.946</td></tr>
+<tr><td>LSTM</td><td>1.000 [1.000, 1.000]</td><td>0.988 [0.986, 0.993]</td><td>0.977 [0.973, 0.984]</td><td>0.964 [0.950, 0.973]</td><td>0.966</td><td>0.991</td></tr>
+<tr><td>LSTM+mask</td><td>1.000 [1.000, 1.000]</td><td>0.998 [0.997, 0.999]</td><td>0.993 [0.991, 0.993]</td><td>0.968 [0.965, 0.969]</td><td>0.972</td><td>0.996</td></tr>
+<tr><td>TCN</td><td>1.000 [1.000, 1.000]</td><td>0.996 [0.995, 0.997]</td><td>0.988 [0.986, 0.991]</td><td>0.970 [0.960, 0.981]</td><td>0.964</td><td>0.996</td></tr>
+<tr><td>Transformer</td><td>0.984 [0.975, 0.989]</td><td>0.986 [0.984, 0.987]</td><td>0.980 [0.978, 0.983]</td><td>0.980 [0.978, 0.985]</td><td>0.842</td><td>0.981</td></tr>
+<tr><td>ENS(RF+LSTM)</td><td>1.000 [1.000, 1.000]</td><td>0.989 [0.986, 0.992]</td><td>0.975 [0.970, 0.981]</td><td>0.970 [0.961, 0.977]</td><td>0.964</td><td>0.991</td></tr>
+<tr><td>RF+LSTM_mask</td><td>1.000 [1.000, 1.000]</td><td>0.997 [0.995, 0.998]</td><td>0.989 [0.984, 0.993]</td><td>0.972 [0.969, 0.975]</td><td>0.972</td><td>1.000</td></tr>
+<tr><td>RF+TCN</td><td>1.000 [1.000, 1.000]</td><td>0.997 [0.996, 0.998]</td><td>0.988 [0.986, 0.991]</td><td>0.982 [0.978, 0.986]</td><td>0.962</td><td>0.996</td></tr>
+<tr><td>RF+Transformer</td><td>0.984 [0.975, 0.989]</td><td>0.986 [0.984, 0.987]</td><td>0.980 [0.978, 0.983]</td><td>0.982 [0.978, 0.988]</td><td>0.843</td><td>0.984</td></tr>
+<tr><td>TCN+Transformer</td><td>0.992 [0.989, 1.000]</td><td>0.989 [0.986, 0.993]</td><td>0.984 [0.981, 0.989]</td><td>0.983 [0.977, 0.989]</td><td>0.921</td><td>0.992</td></tr>
+<tr><td>RF+TCN+Transformer</td><td>0.992 [0.989, 1.000]</td><td>0.989 [0.987, 0.992]</td><td>0.984 [0.983, 0.986]</td><td>0.984 [0.980, 0.989]</td><td>0.905</td><td>0.988</td></tr>
+</tbody></table>
+
+<h2>7 · S1 缺 10 帧逐部位（seed 42）</h2>
+<table><thead><tr><th>部位</th><th>基线 ENS</th><th>A2.2 ENS</th><th>LSTM</th><th>LSTM+mask</th><th>TCN+mask</th><th>Transformer+mask</th></tr></thead><tbody>
+<tr><td>head</td><td>0.989</td><td>1.000</td><td>1.000</td><td>1.000</td><td>1.000</td><td>0.988</td></tr>
+<tr><td>left_arm</td><td>0.792</td><td>0.980</td><td>0.980</td><td>0.998</td><td>0.986</td><td>0.986</td></tr>
+<tr><td>right_arm</td><td>0.593</td><td>0.986</td><td>0.985</td><td>1.000</td><td>0.988</td><td>0.986</td></tr>
+<tr><td>left_leg</td><td>0.986</td><td>0.988</td><td>0.988</td><td>1.000</td><td>1.000</td><td>0.983</td></tr>
+<tr><td>right_leg</td><td>0.984</td><td>0.988</td><td>0.988</td><td>1.000</td><td>1.000</td><td>0.986</td></tr>
+<tr><td>left_side</td><td>0.565</td><td>0.975</td><td>0.975</td><td>0.993</td><td>0.993</td><td>0.980</td></tr>
+<tr><td>right_side</td><td>0.690</td><td>0.983</td><td>0.983</td><td>1.000</td><td>1.000</td><td>0.979</td></tr>
+<tr><td><b>7 部位平均</b></td><td><b>0.800</b></td><td><b>0.986</b></td><td><b>0.986</b></td><td><b>0.999</b></td><td><b>0.995</b></td><td><b>0.984</b></td></tr>
+</tbody></table>
+
+<h2>8 · 诚实记录 / 局限</h2>
+<ul>
+<li><b>Transformer+mask 怕「坐标错」不怕「坐标缺」</b>：S1b 噪声 σ=0.30 只有 0.810、跳飞 p=0.20 只有 0.801（3 seed 噪声均值 0.842），明显低于 LSTM+mask 0.977/0.977 与 TCN+mask 0.970/0.975；clean 也略低（0.988）。mask 只告诉模型「哪些关节缺了」，并不处理「坐标被噪声/跳飞污染」，所以 Transformer 这条路要先用坐标噪声增强补短板才谈得上部署。</li>
+<li>各架构同量级参数量、未做针对性调参；比较口径是「A2.2 同一训练配方直接换架构」，不是每架构各自调最优。</li>
+<li>A2.3 模型在 Apple MPS 上训练（同一协议），A2.2 模型在 CPU 上训练；设备级数值差异可能带来单 clip/0.005 级差别，不要过度解读 0.01 以内的差。</li>
+<li>仍是同一人/同一房间/自录、合成置零（无 GT 关键点）；测试集 75 条偏易；真实环境鲁棒性仍未测（按约定排在后面）。</li>
+<li>mask 在训练缺失增强下才真正有意义：干净数据上所有关节都可见，mask 全 1，它只在缺失/退化输入时起作用。</li>
+</ul>
+
+<h2>9 · 下一步（A2.4）</h2>
+<ul>
+<li>根据本页选型：保留哪套单模型 + 融合规则（需要按缺失程度加权，避免 A2.1 发现的「整侧缺失时 LSTM 自信答错拖低固定平均」问题）。</li>
+<li>选定后接进 live 管线并回归测试 UI / replay，之后再进入环境鲁棒性验证。</li>
+</ul>
+</div></body></html>

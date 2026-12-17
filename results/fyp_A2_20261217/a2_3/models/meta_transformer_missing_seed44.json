@@ -1,0 +1,25 @@
+{
+  "path": "results/fyp_A2_20261217/a2_3/models/transformer_missing_seed44.pt",
+  "arch": "transformer",
+  "n_params": 72454,
+  "n_aug_base": 3122,
+  "p_miss": 0.75,
+  "val_clean_acc": 0.9984,
+  "val_miss_acc": 0.9979,
+  "val_score": 0.9981,
+  "test_clean_acc": 0.9867,
+  "train_seconds": 61.8,
+  "config": {
+    "arch": "transformer",
+    "hidden": 64,
+    "dropout": 0.3,
+    "lr": 0.001,
+    "num_layers": 2,
+    "input_dim": 36,
+    "mask_dim": 17,
+    "seed": 44,
+    "missing_aug": true,
+    "p_miss": 0.75
+  },
+  "finished_at": "2026-12-17 19:27:30"
+}

@@ -1,0 +1,169 @@
+===== SEED 42 =====
+[data] 300 clips; train=225 test=75; seed=42 tag=missing missing=True device=mps
+[lstm_mask] train samples: base aug 3122 (fit=2497, val=625) params=64134 missing=True p_miss=0.75 seed=42 tag=missing dev=mps
+  epoch   1  loss=1.7921  train_acc=0.130  val_acc=0.138  val_miss=0.133  score=0.135  (best=0.135)
+  epoch  50  loss=0.5590  train_acc=0.878  val_acc=0.906  val_miss=0.879  score=0.893  (best=0.893)
+  epoch 100  loss=0.1862  train_acc=0.964  val_acc=0.976  val_miss=0.965  score=0.970  (best=0.974)
+  epoch 150  loss=0.0968  train_acc=0.983  val_acc=0.994  val_miss=0.979  score=0.987  (best=0.987)
+  epoch 200  loss=0.0638  train_acc=0.989  val_acc=0.994  val_miss=0.986  score=0.990  (best=0.990)
+  epoch 250  loss=0.0366  train_acc=0.995  val_acc=1.000  val_miss=0.990  score=0.995  (best=0.995)
+  epoch 300  loss=0.0412  train_acc=0.990  val_acc=0.995  val_miss=0.988  score=0.991  (best=0.996)
+  epoch 350  loss=0.0296  train_acc=0.995  val_acc=1.000  val_miss=0.995  score=0.997  (best=0.998)
+  epoch 400  loss=0.0341  train_acc=0.995  val_acc=0.998  val_miss=0.993  score=0.996  (best=0.998)
+  epoch 450  loss=0.0210  train_acc=0.995  val_acc=1.000  val_miss=0.993  score=0.996  (best=0.998)
+  epoch 500  loss=0.0205  train_acc=0.993  val_acc=0.994  val_miss=0.990  score=0.992  (best=0.999)
+  epoch 550  loss=0.0190  train_acc=0.996  val_acc=1.000  val_miss=0.997  score=0.998  (best=0.999)
+  [early stop] epoch 580: no improvement for 120
+[lstm_mask] done 45.1s  val_clean=1.000  val_miss=0.998
+[lstm_mask] test clean acc = 1.000
+[save] /Users/zhangyihan/FYP_Confidence_Pose/results/fyp_A2_20261217/a2_3/models/lstm_mask_missing.pt
+[save] /Users/zhangyihan/FYP_Confidence_Pose/results/fyp_A2_20261217/a2_3/models/meta_lstm_mask_missing.json
+[tcn] train samples: base aug 3122 (fit=2497, val=625) params=102662 missing=True p_miss=0.75 seed=42 tag=missing dev=mps
+  epoch   1  loss=1.8535  train_acc=0.297  val_acc=0.309  val_miss=0.292  score=0.300  (best=0.300)
+  epoch  50  loss=0.2256  train_acc=0.941  val_acc=0.957  val_miss=0.950  score=0.953  (best=0.953)
+  epoch 100  loss=0.0917  train_acc=0.975  val_acc=0.979  val_miss=0.972  score=0.976  (best=0.976)
+  epoch 150  loss=0.0628  train_acc=0.980  val_acc=0.987  val_miss=0.980  score=0.984  (best=0.987)
+  epoch 200  loss=0.0480  train_acc=0.985  val_acc=0.992  val_miss=0.982  score=0.987  (best=0.987)
+  epoch 250  loss=0.0389  train_acc=0.992  val_acc=0.994  val_miss=0.989  score=0.991  (best=0.991)
+  epoch 300  loss=0.0280  train_acc=0.991  val_acc=0.992  val_miss=0.985  score=0.988  (best=0.991)
+  epoch 350  loss=0.0262  train_acc=0.992  val_acc=0.989  val_miss=0.986  score=0.988  (best=0.992)
+  epoch 400  loss=0.0237  train_acc=0.994  val_acc=0.995  val_miss=0.989  score=0.992  (best=0.995)
+  epoch 450  loss=0.0142  train_acc=0.997  val_acc=0.997  val_miss=0.991  score=0.994  (best=0.995)
+  epoch 500  loss=0.3078  train_acc=0.930  val_acc=0.931  val_miss=0.926  score=0.928  (best=0.995)
+  [early stop] epoch 510: no improvement for 120
+[tcn] done 43.2s  val_clean=0.998  val_miss=0.991
+[tcn] test clean acc = 1.000
+[save] /Users/zhangyihan/FYP_Confidence_Pose/results/fyp_A2_20261217/a2_3/models/tcn_missing.pt
+[save] /Users/zhangyihan/FYP_Confidence_Pose/results/fyp_A2_20261217/a2_3/models/meta_tcn_missing.json
+[transformer] train samples: base aug 3122 (fit=2497, val=625) params=72454 missing=True p_miss=0.75 seed=42 tag=missing dev=mps
+  epoch   1  loss=1.9446  train_acc=0.170  val_acc=0.173  val_miss=0.183  score=0.178  (best=0.178)
+  epoch  50  loss=0.1991  train_acc=0.956  val_acc=0.968  val_miss=0.954  score=0.961  (best=0.961)
+  epoch 100  loss=0.0643  train_acc=0.986  val_acc=0.989  val_miss=0.982  score=0.985  (best=0.985)
+  epoch 150  loss=0.0338  train_acc=0.993  val_acc=0.994  val_miss=0.990  score=0.992  (best=0.992)
+  epoch 200  loss=0.0191  train_acc=0.996  val_acc=0.995  val_miss=0.993  score=0.994  (best=0.996)
+  epoch 250  loss=0.0150  train_acc=0.997  val_acc=0.997  val_miss=0.995  score=0.996  (best=0.996)
+  epoch 300  loss=0.0077  train_acc=0.999  val_acc=0.998  val_miss=0.997  score=0.998  (best=0.999)
+  epoch 350  loss=0.0090  train_acc=0.999  val_acc=0.998  val_miss=0.997  score=0.998  (best=1.000)
+  epoch 400  loss=0.0084  train_acc=0.999  val_acc=1.000  val_miss=0.998  score=0.999  (best=1.000)
+  epoch 450  loss=0.0064  train_acc=0.999  val_acc=0.997  val_miss=0.996  score=0.996  (best=1.000)
+  epoch 500  loss=0.0331  train_acc=0.994  val_acc=0.994  val_miss=0.992  score=0.993  (best=1.000)
+  [early stop] epoch 540: no improvement for 120
+[transformer] done 57.0s  val_clean=1.000  val_miss=1.000
+[transformer] test clean acc = 0.987
+[save] /Users/zhangyihan/FYP_Confidence_Pose/results/fyp_A2_20261217/a2_3/models/transformer_missing.pt
+[save] /Users/zhangyihan/FYP_Confidence_Pose/results/fyp_A2_20261217/a2_3/models/meta_transformer_missing.json
+[total] 146.0s
+===== SEED 43 =====
+[data] 300 clips; train=225 test=75; seed=43 tag=missing_seed43 missing=True device=mps
+[lstm_mask] train samples: base aug 3122 (fit=2497, val=625) params=64134 missing=True p_miss=0.75 seed=43 tag=missing_seed43 dev=mps
+  epoch   1  loss=1.7884  train_acc=0.243  val_acc=0.251  val_miss=0.214  score=0.233  (best=0.233)
+  epoch  50  loss=0.6494  train_acc=0.840  val_acc=0.869  val_miss=0.847  score=0.858  (best=0.858)
+  epoch 100  loss=0.1834  train_acc=0.965  val_acc=0.976  val_miss=0.967  score=0.971  (best=0.971)
+  epoch 150  loss=0.0949  train_acc=0.980  val_acc=0.989  val_miss=0.981  score=0.985  (best=0.985)
+  epoch 200  loss=0.0613  train_acc=0.988  val_acc=0.992  val_miss=0.987  score=0.990  (best=0.990)
+  epoch 250  loss=0.0421  train_acc=0.991  val_acc=0.992  val_miss=0.989  score=0.991  (best=0.991)
+  epoch 300  loss=0.0294  train_acc=0.996  val_acc=0.995  val_miss=0.991  score=0.993  (best=0.994)
+  epoch 350  loss=0.0253  train_acc=0.996  val_acc=0.997  val_miss=0.994  score=0.995  (best=0.995)
+  epoch 400  loss=0.0227  train_acc=0.996  val_acc=0.995  val_miss=0.991  score=0.993  (best=0.995)
+  epoch 450  loss=0.0270  train_acc=0.995  val_acc=0.992  val_miss=0.992  score=0.992  (best=0.996)
+  epoch 500  loss=0.0205  train_acc=0.997  val_acc=0.997  val_miss=0.994  score=0.995  (best=0.996)
+  [early stop] epoch 540: no improvement for 120
+[lstm_mask] done 43.5s  val_clean=0.998  val_miss=0.994
+[lstm_mask] test clean acc = 1.000
+[save] /Users/zhangyihan/FYP_Confidence_Pose/results/fyp_A2_20261217/a2_3/models/lstm_mask_missing_seed43.pt
+[save] /Users/zhangyihan/FYP_Confidence_Pose/results/fyp_A2_20261217/a2_3/models/meta_lstm_mask_missing_seed43.json
+[tcn] train samples: base aug 3122 (fit=2497, val=625) params=102662 missing=True p_miss=0.75 seed=43 tag=missing_seed43 dev=mps
+  epoch   1  loss=2.0340  train_acc=0.214  val_acc=0.210  val_miss=0.224  score=0.217  (best=0.217)
+  epoch  50  loss=0.3240  train_acc=0.904  val_acc=0.918  val_miss=0.911  score=0.915  (best=0.915)
+  epoch 100  loss=0.1354  train_acc=0.957  val_acc=0.966  val_miss=0.961  score=0.964  (best=0.964)
+  epoch 150  loss=0.0885  train_acc=0.978  val_acc=0.982  val_miss=0.979  score=0.981  (best=0.983)
+  epoch 200  loss=0.0532  train_acc=0.982  val_acc=0.989  val_miss=0.980  score=0.984  (best=0.985)
+  epoch 250  loss=0.0483  train_acc=0.989  val_acc=0.992  val_miss=0.987  score=0.989  (best=0.989)
+  epoch 300  loss=0.0384  train_acc=0.990  val_acc=0.992  val_miss=0.989  score=0.991  (best=0.991)
+  epoch 350  loss=0.0300  train_acc=0.991  val_acc=0.995  val_miss=0.991  score=0.993  (best=0.993)
+  epoch 400  loss=0.0273  train_acc=0.992  val_acc=0.994  val_miss=0.989  score=0.991  (best=0.993)
+  epoch 450  loss=0.0371  train_acc=0.986  val_acc=0.989  val_miss=0.979  score=0.984  (best=0.994)
+  epoch 500  loss=0.0212  train_acc=0.992  val_acc=0.995  val_miss=0.993  score=0.994  (best=0.994)
+  epoch 550  loss=0.1332  train_acc=0.959  val_acc=0.968  val_miss=0.953  score=0.961  (best=0.994)
+  epoch 600  loss=0.0402  train_acc=0.989  val_acc=0.990  val_miss=0.984  score=0.987  (best=0.994)
+[tcn] done 55.9s  val_clean=0.995  val_miss=0.993
+[tcn] test clean acc = 1.000
+[save] /Users/zhangyihan/FYP_Confidence_Pose/results/fyp_A2_20261217/a2_3/models/tcn_missing_seed43.pt
+[save] /Users/zhangyihan/FYP_Confidence_Pose/results/fyp_A2_20261217/a2_3/models/meta_tcn_missing_seed43.json
+[transformer] train samples: base aug 3122 (fit=2497, val=625) params=72454 missing=True p_miss=0.75 seed=43 tag=missing_seed43 dev=mps
+  epoch   1  loss=1.9304  train_acc=0.263  val_acc=0.218  val_miss=0.242  score=0.230  (best=0.230)
+  epoch  50  loss=0.2332  train_acc=0.950  val_acc=0.966  val_miss=0.955  score=0.961  (best=0.961)
+  epoch 100  loss=0.0806  train_acc=0.977  val_acc=0.981  val_miss=0.975  score=0.978  (best=0.985)
+  epoch 150  loss=0.0357  train_acc=0.990  val_acc=0.992  val_miss=0.988  score=0.990  (best=0.991)
+  epoch 200  loss=0.0213  train_acc=0.996  val_acc=0.992  val_miss=0.989  score=0.991  (best=0.992)
+  epoch 250  loss=0.0161  train_acc=0.996  val_acc=0.992  val_miss=0.988  score=0.990  (best=0.994)
+  epoch 300  loss=0.0125  train_acc=0.997  val_acc=0.997  val_miss=0.992  score=0.995  (best=0.995)
+  epoch 350  loss=0.0127  train_acc=0.998  val_acc=0.995  val_miss=0.993  score=0.994  (best=0.996)
+  epoch 400  loss=0.0119  train_acc=0.997  val_acc=0.994  val_miss=0.992  score=0.993  (best=0.996)
+  epoch 450  loss=0.0070  train_acc=0.999  val_acc=0.998  val_miss=0.996  score=0.997  (best=0.997)
+  epoch 500  loss=0.0073  train_acc=0.998  val_acc=0.995  val_miss=0.993  score=0.994  (best=0.997)
+  epoch 550  loss=0.0058  train_acc=0.999  val_acc=0.998  val_miss=0.996  score=0.997  (best=0.997)
+  epoch 600  loss=0.0070  train_acc=0.999  val_acc=0.997  val_miss=0.996  score=0.996  (best=0.998)
+[transformer] done 70.9s  val_clean=0.998  val_miss=0.997
+[transformer] test clean acc = 0.973
+[save] /Users/zhangyihan/FYP_Confidence_Pose/results/fyp_A2_20261217/a2_3/models/transformer_missing_seed43.pt
+[save] /Users/zhangyihan/FYP_Confidence_Pose/results/fyp_A2_20261217/a2_3/models/meta_transformer_missing_seed43.json
+[total] 170.9s
+===== SEED 44 =====
+[data] 300 clips; train=225 test=75; seed=44 tag=missing_seed44 missing=True device=mps
+[lstm_mask] train samples: base aug 3122 (fit=2497, val=625) params=64134 missing=True p_miss=0.75 seed=44 tag=missing_seed44 dev=mps
+  epoch   1  loss=1.7942  train_acc=0.413  val_acc=0.419  val_miss=0.389  score=0.404  (best=0.404)
+  epoch  50  loss=0.5757  train_acc=0.893  val_acc=0.918  val_miss=0.869  score=0.894  (best=0.894)
+  epoch 100  loss=0.1931  train_acc=0.965  val_acc=0.982  val_miss=0.963  score=0.973  (best=0.973)
+  epoch 150  loss=0.0986  train_acc=0.985  val_acc=0.990  val_miss=0.979  score=0.985  (best=0.985)
+  epoch 200  loss=0.0611  train_acc=0.988  val_acc=0.992  val_miss=0.985  score=0.989  (best=0.989)
+  epoch 250  loss=0.0519  train_acc=0.986  val_acc=0.990  val_miss=0.982  score=0.986  (best=0.991)
+  epoch 300  loss=0.0389  train_acc=0.992  val_acc=0.994  val_miss=0.988  score=0.991  (best=0.991)
+  epoch 350  loss=0.0282  train_acc=0.994  val_acc=0.992  val_miss=0.987  score=0.990  (best=0.993)
+  epoch 400  loss=0.0478  train_acc=0.988  val_acc=0.990  val_miss=0.986  score=0.988  (best=0.993)
+  epoch 450  loss=0.0228  train_acc=0.995  val_acc=0.995  val_miss=0.989  score=0.992  (best=0.994)
+  epoch 500  loss=0.0202  train_acc=0.997  val_acc=0.997  val_miss=0.995  score=0.996  (best=0.998)
+  epoch 550  loss=0.0194  train_acc=0.995  val_acc=0.997  val_miss=0.993  score=0.995  (best=0.998)
+  epoch 600  loss=0.0166  train_acc=0.997  val_acc=0.997  val_miss=0.994  score=0.995  (best=0.998)
+  [early stop] epoch 600: no improvement for 120
+[lstm_mask] done 46.9s  val_clean=1.000  val_miss=0.995
+[lstm_mask] test clean acc = 1.000
+[save] /Users/zhangyihan/FYP_Confidence_Pose/results/fyp_A2_20261217/a2_3/models/lstm_mask_missing_seed44.pt
+[save] /Users/zhangyihan/FYP_Confidence_Pose/results/fyp_A2_20261217/a2_3/models/meta_lstm_mask_missing_seed44.json
+[tcn] train samples: base aug 3122 (fit=2497, val=625) params=102662 missing=True p_miss=0.75 seed=44 tag=missing_seed44 dev=mps
+  epoch   1  loss=1.8588  train_acc=0.363  val_acc=0.376  val_miss=0.340  score=0.358  (best=0.358)
+  epoch  50  loss=0.2692  train_acc=0.924  val_acc=0.938  val_miss=0.913  score=0.925  (best=0.925)
+  epoch 100  loss=0.1192  train_acc=0.969  val_acc=0.979  val_miss=0.971  score=0.975  (best=0.975)
+  epoch 150  loss=0.0804  train_acc=0.978  val_acc=0.984  val_miss=0.981  score=0.982  (best=0.986)
+  epoch 200  loss=0.0866  train_acc=0.986  val_acc=0.987  val_miss=0.984  score=0.985  (best=0.988)
+  epoch 250  loss=0.0438  train_acc=0.989  val_acc=0.992  val_miss=0.986  score=0.989  (best=0.990)
+  epoch 300  loss=0.0349  train_acc=0.990  val_acc=0.990  val_miss=0.986  score=0.988  (best=0.992)
+  epoch 350  loss=0.0322  train_acc=0.992  val_acc=0.994  val_miss=0.989  score=0.991  (best=0.992)
+  epoch 400  loss=0.0239  train_acc=0.994  val_acc=0.994  val_miss=0.991  score=0.992  (best=0.993)
+  epoch 450  loss=0.0571  train_acc=0.986  val_acc=0.990  val_miss=0.986  score=0.988  (best=0.994)
+  epoch 500  loss=0.0246  train_acc=0.993  val_acc=0.992  val_miss=0.988  score=0.990  (best=0.994)
+  epoch 550  loss=0.0248  train_acc=0.994  val_acc=0.994  val_miss=0.990  score=0.992  (best=0.995)
+  epoch 600  loss=0.0182  train_acc=0.994  val_acc=0.989  val_miss=0.987  score=0.988  (best=0.995)
+[tcn] done 51.2s  val_clean=0.998  val_miss=0.993
+[tcn] test clean acc = 1.000
+[save] /Users/zhangyihan/FYP_Confidence_Pose/results/fyp_A2_20261217/a2_3/models/tcn_missing_seed44.pt
+[save] /Users/zhangyihan/FYP_Confidence_Pose/results/fyp_A2_20261217/a2_3/models/meta_tcn_missing_seed44.json
+[transformer] train samples: base aug 3122 (fit=2497, val=625) params=72454 missing=True p_miss=0.75 seed=44 tag=missing_seed44 dev=mps
+  epoch   1  loss=1.9396  train_acc=0.271  val_acc=0.262  val_miss=0.237  score=0.250  (best=0.250)
+  epoch  50  loss=0.1959  train_acc=0.954  val_acc=0.968  val_miss=0.953  score=0.960  (best=0.960)
+  epoch 100  loss=0.0722  train_acc=0.986  val_acc=0.990  val_miss=0.984  score=0.987  (best=0.987)
+  epoch 150  loss=0.0518  train_acc=0.990  val_acc=0.992  val_miss=0.988  score=0.990  (best=0.990)
+  epoch 200  loss=0.0278  train_acc=0.995  val_acc=0.995  val_miss=0.990  score=0.993  (best=0.993)
+  epoch 250  loss=0.0302  train_acc=0.993  val_acc=0.994  val_miss=0.990  score=0.992  (best=0.994)
+  epoch 300  loss=0.0123  train_acc=0.997  val_acc=0.995  val_miss=0.994  score=0.995  (best=0.995)
+  epoch 350  loss=0.0150  train_acc=0.996  val_acc=0.995  val_miss=0.994  score=0.995  (best=0.996)
+  epoch 400  loss=0.0118  train_acc=0.996  val_acc=0.995  val_miss=0.993  score=0.994  (best=0.996)
+  epoch 450  loss=0.0078  train_acc=0.998  val_acc=0.997  val_miss=0.996  score=0.996  (best=0.998)
+  epoch 500  loss=0.0140  train_acc=0.998  val_acc=0.997  val_miss=0.997  score=0.997  (best=0.998)
+  epoch 550  loss=0.0093  train_acc=0.998  val_acc=0.997  val_miss=0.997  score=0.997  (best=0.998)
+  [early stop] epoch 560: no improvement for 120
+[transformer] done 61.8s  val_clean=0.998  val_miss=0.998
+[transformer] test clean acc = 0.987
+[save] /Users/zhangyihan/FYP_Confidence_Pose/results/fyp_A2_20261217/a2_3/models/transformer_missing_seed44.pt
+[save] /Users/zhangyihan/FYP_Confidence_Pose/results/fyp_A2_20261217/a2_3/models/meta_transformer_missing_seed44.json
+[total] 160.5s

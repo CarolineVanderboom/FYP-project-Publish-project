@@ -1,0 +1,129 @@
+===== EVAL SEED 42 =====
+[eval A2.3] tag=missing
+  RF           results/fyp_A2_20261217/a2_2/models/rf_missing.joblib
+  LSTM         results/fyp_A2_20261217/a2_2/models/lstm_missing.pt
+  LSTM_mask    results/fyp_A2_20261217/a2_3/models/lstm_mask_missing.pt
+  TCN          results/fyp_A2_20261217/a2_3/models/tcn_missing.pt
+  Transformer  results/fyp_A2_20261217/a2_3/models/transformer_missing.pt
+[save] /Users/zhangyihan/FYP_Confidence_Pose/results/fyp_A2_20261217/a2_3/eval_missing.json
+[clean] {'RF': 0.9715, 'LSTM': 1.0, 'LSTM_mask': 1.0, 'TCN': 1.0, 'Transformer': 0.9885, 'RF+LSTM': 1.0, 'RF+LSTM_mask': 1.0, 'RF+TCN': 1.0, 'RF+Transformer': 0.9885, 'TCN+Transformer': 0.9885, 'RF+TCN+Transformer': 0.9885}
+[S1 dropout mean over 7 groups]
+  L=2: {'RF': 0.9738, 'LSTM': 0.9976, 'LSTM_mask': 0.9997, 'TCN': 1.0, 'Transformer': 0.9873, 'RF+LSTM': 0.9968, 'RF+LSTM_mask': 1.0, 'RF+TCN': 1.0, 'RF+Transformer': 0.9873, 'TCN+Transformer': 0.9885, 'RF+TCN+Transformer': 0.9885}
+  L=5: {'RF': 0.9741, 'LSTM': 0.9914, 'LSTM_mask': 0.9994, 'TCN': 1.0, 'Transformer': 0.9842, 'RF+LSTM': 0.99, 'RF+LSTM_mask': 0.9994, 'RF+TCN': 1.0, 'RF+Transformer': 0.9843, 'TCN+Transformer': 0.9879, 'RF+TCN+Transformer': 0.9882}
+  L=10: {'RF': 0.9774, 'LSTM': 0.9856, 'LSTM_mask': 0.9987, 'TCN': 0.9953, 'Transformer': 0.984, 'RF+LSTM': 0.9858, 'RF+LSTM_mask': 0.9983, 'RF+TCN': 0.9958, 'RF+Transformer': 0.984, 'TCN+Transformer': 0.9864, 'RF+TCN+Transformer': 0.9865}
+[S1 worst cell per gap]
+  L=2 LSTM         worst=right_side 0.993
+  L=2 LSTM_mask    worst=left_side  0.998
+  L=2 TCN          worst=head       1.000
+  L=2 Transformer  worst=left_arm   0.986
+  L=5 LSTM         worst=left_arm   0.984
+  L=5 LSTM_mask    worst=left_arm   0.998
+  L=5 TCN          worst=head       1.000
+  L=5 Transformer  worst=left_leg   0.980
+  L=10 LSTM         worst=left_side  0.975
+  L=10 LSTM_mask    worst=left_side  0.993
+  L=10 TCN          worst=left_arm   0.986
+  L=10 Transformer  worst=right_side 0.979
+[S1b noise sigma=0.3] {'RF': 0.8321, 'LSTM': 0.9632, 'LSTM_mask': 0.977, 'TCN': 0.9696, 'Transformer': 0.8098, 'RF+LSTM': 0.9632, 'RF+LSTM_mask': 0.977, 'RF+TCN': 0.9696, 'RF+Transformer': 0.8098, 'TCN+Transformer': 0.923, 'RF+TCN+Transformer': 0.9073}
+[S1b outlier p=0.2] {'RF': 0.9729, 'LSTM': 0.9607, 'LSTM_mask': 0.9773, 'TCN': 0.9746, 'Transformer': 0.8007, 'RF+LSTM': 0.9694, 'RF+LSTM_mask': 0.9833, 'RF+TCN': 0.9783, 'RF+Transformer': 0.8007, 'TCN+Transformer': 0.8919, 'RF+TCN+Transformer': 0.9584}
+[S3 random joint missing]
+  p=0.1: {'RF': 0.9768, 'LSTM': 0.9784, 'LSTM_mask': 0.9827, 'TCN': 0.9977, 'Transformer': 0.9831, 'RF+LSTM': 0.9817, 'RF+LSTM_mask': 0.9917, 'RF+TCN': 0.9977, 'RF+Transformer': 0.9831, 'TCN+Transformer': 0.9885, 'RF+TCN+Transformer': 0.9885}
+  p=0.25: {'RF': 0.9778, 'LSTM': 0.989, 'LSTM_mask': 0.9939, 'TCN': 0.997, 'Transformer': 0.9904, 'RF+LSTM': 0.989, 'RF+LSTM_mask': 0.9909, 'RF+TCN': 0.997, 'RF+Transformer': 0.9904, 'TCN+Transformer': 0.9931, 'RF+TCN+Transformer': 0.9931}
+  p=0.5: {'RF': 0.9868, 'LSTM': 0.9497, 'LSTM_mask': 0.9654, 'TCN': 0.9604, 'Transformer': 0.9777, 'RF+LSTM': 0.9608, 'RF+LSTM_mask': 0.9716, 'RF+TCN': 0.9777, 'RF+Transformer': 0.98, 'TCN+Transformer': 0.977, 'RF+TCN+Transformer': 0.98}
+[S2 image]
+  clean         {'LSTM': 1.0, 'LSTM_mask': 1.0, 'TCN': 1.0, 'Transformer': 0.9885}
+  bright_0.70   {'LSTM': 1.0, 'LSTM_mask': 1.0, 'TCN': 1.0, 'Transformer': 0.9885}
+  bright_0.40   {'LSTM': 1.0, 'LSTM_mask': 1.0, 'TCN': 1.0, 'Transformer': 0.9885}
+  bright_0.25   {'LSTM': 1.0, 'LSTM_mask': 1.0, 'TCN': 1.0, 'Transformer': 0.9885}
+  blur_1.5      {'LSTM': 0.9885, 'LSTM_mask': 1.0, 'TCN': 1.0, 'Transformer': 0.9885}
+  blur_3.0      {'LSTM': 0.9885, 'LSTM_mask': 1.0, 'TCN': 1.0, 'Transformer': 0.9885}
+  blur_5.0      {'LSTM': 0.9867, 'LSTM_mask': 1.0, 'TCN': 1.0, 'Transformer': 0.9885}
+  patch_torso   {'LSTM': 0.9867, 'LSTM_mask': 0.988, 'TCN': 0.9888, 'Transformer': 0.9641}
+  patch_lower   {'LSTM': 0.9885, 'LSTM_mask': 1.0, 'TCN': 1.0, 'Transformer': 0.9885}
+  jpeg_15       {'LSTM': 1.0, 'LSTM_mask': 1.0, 'TCN': 1.0, 'Transformer': 0.9885}
+===== EVAL SEED 43 =====
+[eval A2.3] tag=missing_seed43
+  RF           results/fyp_A2_20261217/a2_2/models/rf_missing_seed43.joblib
+  LSTM         results/fyp_A2_20261217/a2_2/models/lstm_missing_seed43.pt
+  LSTM_mask    results/fyp_A2_20261217/a2_3/models/lstm_mask_missing_seed43.pt
+  TCN          results/fyp_A2_20261217/a2_3/models/tcn_missing_seed43.pt
+  Transformer  results/fyp_A2_20261217/a2_3/models/transformer_missing_seed43.pt
+[save] /Users/zhangyihan/FYP_Confidence_Pose/results/fyp_A2_20261217/a2_3/eval_missing_seed43.json
+[clean] {'RF': 0.9715, 'LSTM': 1.0, 'LSTM_mask': 1.0, 'TCN': 1.0, 'Transformer': 0.9751, 'RF+LSTM': 1.0, 'RF+LSTM_mask': 1.0, 'RF+TCN': 1.0, 'RF+Transformer': 0.9751, 'TCN+Transformer': 1.0, 'RF+TCN+Transformer': 1.0}
+[S1 dropout mean over 7 groups]
+  L=2: {'RF': 0.9724, 'LSTM': 0.9972, 'LSTM_mask': 1.0, 'TCN': 1.0, 'Transformer': 0.9816, 'RF+LSTM': 1.0, 'RF+LSTM_mask': 1.0, 'RF+TCN': 1.0, 'RF+Transformer': 0.9808, 'TCN+Transformer': 0.9984, 'RF+TCN+Transformer': 0.9984}
+  L=5: {'RF': 0.9741, 'LSTM': 0.9957, 'LSTM_mask': 1.0, 'TCN': 1.0, 'Transformer': 0.9825, 'RF+LSTM': 0.9967, 'RF+LSTM_mask': 1.0, 'RF+TCN': 1.0, 'RF+Transformer': 0.9822, 'TCN+Transformer': 0.9956, 'RF+TCN+Transformer': 0.9941}
+  L=10: {'RF': 0.9783, 'LSTM': 0.9864, 'LSTM_mask': 0.9987, 'TCN': 0.9974, 'Transformer': 0.9872, 'RF+LSTM': 0.9884, 'RF+LSTM_mask': 0.9984, 'RF+TCN': 0.9977, 'RF+Transformer': 0.9872, 'TCN+Transformer': 0.9928, 'RF+TCN+Transformer': 0.9924}
+[S1 worst cell per gap]
+  L=2 LSTM         worst=left_arm   0.990
+  L=2 LSTM_mask    worst=head       1.000
+  L=2 TCN          worst=head       1.000
+  L=2 Transformer  worst=left_arm   0.975
+  L=5 LSTM         worst=left_arm   0.991
+  L=5 LSTM_mask    worst=head       1.000
+  L=5 TCN          worst=head       1.000
+  L=5 Transformer  worst=left_leg   0.978
+  L=10 LSTM         worst=left_side  0.973
+  L=10 LSTM_mask    worst=left_side  0.993
+  L=10 TCN          worst=left_arm   0.991
+  L=10 Transformer  worst=left_leg   0.978
+[S1b noise sigma=0.3] {'RF': 0.816, 'LSTM': 0.9621, 'LSTM_mask': 0.9709, 'TCN': 0.9664, 'Transformer': 0.8212, 'RF+LSTM': 0.9567, 'RF+LSTM_mask': 0.9685, 'RF+TCN': 0.9664, 'RF+Transformer': 0.8244, 'TCN+Transformer': 0.9137, 'RF+TCN+Transformer': 0.8984}
+[S1b outlier p=0.2] {'RF': 0.9729, 'LSTM': 0.9528, 'LSTM_mask': 0.9719, 'TCN': 0.959, 'Transformer': 0.8108, 'RF+LSTM': 0.9685, 'RF+LSTM_mask': 0.9829, 'RF+TCN': 0.9667, 'RF+Transformer': 0.8245, 'TCN+Transformer': 0.8839, 'RF+TCN+Transformer': 0.9254}
+[S3 random joint missing]
+  p=0.1: {'RF': 0.9775, 'LSTM': 0.9872, 'LSTM_mask': 0.991, 'TCN': 0.992, 'Transformer': 0.9772, 'RF+LSTM': 0.9907, 'RF+LSTM_mask': 0.9977, 'RF+TCN': 0.9954, 'RF+Transformer': 0.9805, 'TCN+Transformer': 0.9885, 'RF+TCN+Transformer': 0.9885}
+  p=0.25: {'RF': 0.9893, 'LSTM': 0.984, 'LSTM_mask': 0.9954, 'TCN': 0.9942, 'Transformer': 0.9881, 'RF+LSTM': 0.987, 'RF+LSTM_mask': 0.9954, 'RF+TCN': 0.9977, 'RF+Transformer': 0.9904, 'TCN+Transformer': 0.9954, 'RF+TCN+Transformer': 0.9954}
+  p=0.5: {'RF': 0.9868, 'LSTM': 0.9685, 'LSTM_mask': 0.9687, 'TCN': 0.9693, 'Transformer': 0.9849, 'RF+LSTM': 0.9767, 'RF+LSTM_mask': 0.9687, 'RF+TCN': 0.9855, 'RF+Transformer': 0.9876, 'TCN+Transformer': 0.9892, 'RF+TCN+Transformer': 0.9892}
+[S2 image]
+  clean         {'LSTM': 1.0, 'LSTM_mask': 1.0, 'TCN': 1.0, 'Transformer': 0.9751}
+  bright_0.70   {'LSTM': 1.0, 'LSTM_mask': 1.0, 'TCN': 1.0, 'Transformer': 1.0}
+  bright_0.40   {'LSTM': 0.9838, 'LSTM_mask': 1.0, 'TCN': 1.0, 'Transformer': 1.0}
+  bright_0.25   {'LSTM': 0.9838, 'LSTM_mask': 1.0, 'TCN': 1.0, 'Transformer': 1.0}
+  blur_1.5      {'LSTM': 1.0, 'LSTM_mask': 1.0, 'TCN': 1.0, 'Transformer': 0.9885}
+  blur_3.0      {'LSTM': 0.9838, 'LSTM_mask': 1.0, 'TCN': 1.0, 'Transformer': 0.9885}
+  blur_5.0      {'LSTM': 0.9838, 'LSTM_mask': 1.0, 'TCN': 1.0, 'Transformer': 0.9885}
+  patch_torso   {'LSTM': 0.9867, 'LSTM_mask': 1.0, 'TCN': 1.0, 'Transformer': 0.9897}
+  patch_lower   {'LSTM': 1.0, 'LSTM_mask': 1.0, 'TCN': 0.9885, 'Transformer': 0.9751}
+  jpeg_15       {'LSTM': 1.0, 'LSTM_mask': 1.0, 'TCN': 1.0, 'Transformer': 0.9885}
+===== EVAL SEED 44 =====
+[eval A2.3] tag=missing_seed44
+  RF           results/fyp_A2_20261217/a2_2/models/rf_missing_seed44.joblib
+  LSTM         results/fyp_A2_20261217/a2_2/models/lstm_missing_seed44.pt
+  LSTM_mask    results/fyp_A2_20261217/a2_3/models/lstm_mask_missing_seed44.pt
+  TCN          results/fyp_A2_20261217/a2_3/models/tcn_missing_seed44.pt
+  Transformer  results/fyp_A2_20261217/a2_3/models/transformer_missing_seed44.pt
+[save] /Users/zhangyihan/FYP_Confidence_Pose/results/fyp_A2_20261217/a2_3/eval_missing_seed44.json
+[clean] {'RF': 0.9715, 'LSTM': 1.0, 'LSTM_mask': 1.0, 'TCN': 1.0, 'Transformer': 0.9885, 'RF+LSTM': 1.0, 'RF+LSTM_mask': 1.0, 'RF+TCN': 1.0, 'RF+Transformer': 0.9885, 'TCN+Transformer': 0.9885, 'RF+TCN+Transformer': 0.9885}
+[S1 dropout mean over 7 groups]
+  L=2: {'RF': 0.9719, 'LSTM': 0.9992, 'LSTM_mask': 0.9997, 'TCN': 1.0, 'Transformer': 0.9885, 'RF+LSTM': 0.9973, 'RF+LSTM_mask': 0.9997, 'RF+TCN': 1.0, 'RF+Transformer': 0.9885, 'TCN+Transformer': 0.9885, 'RF+TCN+Transformer': 0.9885}
+  L=5: {'RF': 0.9737, 'LSTM': 0.9962, 'LSTM_mask': 0.9986, 'TCN': 1.0, 'Transformer': 0.9881, 'RF+LSTM': 0.9958, 'RF+LSTM_mask': 0.9986, 'RF+TCN': 1.0, 'RF+Transformer': 0.9881, 'TCN+Transformer': 0.9885, 'RF+TCN+Transformer': 0.9885}
+  L=10: {'RF': 0.9751, 'LSTM': 0.9925, 'LSTM_mask': 0.9969, 'TCN': 0.9957, 'Transformer': 0.9862, 'RF+LSTM': 0.9921, 'RF+LSTM_mask': 0.9954, 'RF+TCN': 0.996, 'RF+Transformer': 0.9862, 'TCN+Transformer': 0.9873, 'RF+TCN+Transformer': 0.9871}
+[S1 worst cell per gap]
+  L=2 LSTM         worst=left_arm   0.997
+  L=2 LSTM_mask    worst=left_side  0.998
+  L=2 TCN          worst=head       1.000
+  L=2 Transformer  worst=head       0.988
+  L=5 LSTM         worst=right_side 0.992
+  L=5 LSTM_mask    worst=left_arm   0.995
+  L=5 TCN          worst=head       1.000
+  L=5 Transformer  worst=left_arm   0.986
+  L=10 LSTM         worst=left_side  0.984
+  L=10 LSTM_mask    worst=left_side  0.991
+  L=10 TCN          worst=left_arm   0.988
+  L=10 Transformer  worst=left_side  0.983
+[S1b noise sigma=0.3] {'RF': 0.8377, 'LSTM': 0.9731, 'LSTM_mask': 0.9693, 'TCN': 0.9545, 'Transformer': 0.8959, 'RF+LSTM': 0.9731, 'RF+LSTM_mask': 0.9693, 'RF+TCN': 0.9505, 'RF+Transformer': 0.8959, 'TCN+Transformer': 0.9259, 'RF+TCN+Transformer': 0.9108}
+[S1b outlier p=0.2] {'RF': 0.9729, 'LSTM': 0.9496, 'LSTM_mask': 0.974, 'TCN': 0.9293, 'Transformer': 0.8438, 'RF+LSTM': 0.9648, 'RF+LSTM_mask': 0.9807, 'RF+TCN': 0.963, 'RF+Transformer': 0.8578, 'TCN+Transformer': 0.8891, 'RF+TCN+Transformer': 0.925}
+[S3 random joint missing]
+  p=0.1: {'RF': 0.9742, 'LSTM': 0.985, 'LSTM_mask': 0.9924, 'TCN': 0.9977, 'Transformer': 0.9885, 'RF+LSTM': 0.9882, 'RF+LSTM_mask': 0.9924, 'RF+TCN': 0.9977, 'RF+Transformer': 0.9885, 'TCN+Transformer': 0.9885, 'RF+TCN+Transformer': 0.9885}
+  p=0.25: {'RF': 0.9813, 'LSTM': 0.9886, 'LSTM_mask': 0.9939, 'TCN': 1.0, 'Transformer': 0.9908, 'RF+LSTM': 0.9859, 'RF+LSTM_mask': 0.9939, 'RF+TCN': 1.0, 'RF+Transformer': 0.9908, 'TCN+Transformer': 0.9908, 'RF+TCN+Transformer': 0.9908}
+  p=0.5: {'RF': 0.9842, 'LSTM': 0.9727, 'LSTM_mask': 0.9688, 'TCN': 0.9814, 'Transformer': 0.9777, 'RF+LSTM': 0.9727, 'RF+LSTM_mask': 0.9752, 'RF+TCN': 0.9838, 'RF+Transformer': 0.9777, 'TCN+Transformer': 0.9822, 'RF+TCN+Transformer': 0.9822}
+[S2 image]
+  clean         {'LSTM': 1.0, 'LSTM_mask': 1.0, 'TCN': 1.0, 'Transformer': 0.9885}
+  bright_0.70   {'LSTM': 1.0, 'LSTM_mask': 1.0, 'TCN': 1.0, 'Transformer': 0.9885}
+  bright_0.40   {'LSTM': 1.0, 'LSTM_mask': 1.0, 'TCN': 1.0, 'Transformer': 0.9885}
+  bright_0.25   {'LSTM': 1.0, 'LSTM_mask': 1.0, 'TCN': 1.0, 'Transformer': 0.9885}
+  blur_1.5      {'LSTM': 1.0, 'LSTM_mask': 1.0, 'TCN': 1.0, 'Transformer': 0.9885}
+  blur_3.0      {'LSTM': 0.9867, 'LSTM_mask': 1.0, 'TCN': 1.0, 'Transformer': 0.9885}
+  blur_5.0      {'LSTM': 0.9867, 'LSTM_mask': 0.9838, 'TCN': 1.0, 'Transformer': 0.9885}
+  patch_torso   {'LSTM': 1.0, 'LSTM_mask': 1.0, 'TCN': 1.0, 'Transformer': 0.9881}
+  patch_lower   {'LSTM': 1.0, 'LSTM_mask': 1.0, 'TCN': 0.9885, 'Transformer': 0.9885}
+  jpeg_15       {'LSTM': 1.0, 'LSTM_mask': 1.0, 'TCN': 1.0, 'Transformer': 0.9885}
