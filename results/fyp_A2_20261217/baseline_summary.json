@@ -1,0 +1,915 @@
+{
+  "meta": {
+    "corruption_src": "results/meeting_pack_20261216/data/corruption_eval.json",
+    "image_src": "results/image_degradation_20261216/data/image_degradation_eval.json",
+    "n_clips": 300,
+    "n_train": 225,
+    "n_test": 75,
+    "classes": [
+      "standing",
+      "arms_raised",
+      "squat",
+      "biceps_curl",
+      "shoulder_press",
+      "jumping_jack"
+    ],
+    "test_per_class": {
+      "standing": 8,
+      "arms_raised": 12,
+      "squat": 13,
+      "biceps_curl": 16,
+      "shoulder_press": 18,
+      "jumping_jack": 8
+    },
+    "gap_frames": [
+      2,
+      5,
+      10
+    ],
+    "gap_seconds_note": "clips ~30 fps -> 15 fps; cropped action segment median 38 frames (~2.5 s; p10/p90 = 22/44) resampled to 24 frames -> 1 frame ~ 0.106 s; 2/5/10 frames ~ 0.21/0.53/1.06 s",
+    "n_gap_positions": 5,
+    "sigmas": [
+      0.02,
+      0.05,
+      0.1,
+      0.2,
+      0.3
+    ],
+    "outlier_rates": [
+      0.02,
+      0.05,
+      0.1,
+      0.2
+    ],
+    "image_clean_note": {
+      "n_clips_differ_gt_1e-3": 14,
+      "n_clips_compared": 75,
+      "max_abs_diff": 0.43397998809814453,
+      "explanation": "clean_paired re-runs YOLO on the 75 test clips only (one shared tracker backend, filename order). The original pose_keypoints.csv was extracted over all 300 clips with a persistent BoT-SORT tracker, so tracker state carried across clip boundaries makes a subset of clips differ slightly (resampling window shifts by 1-2 frames). Official clean macro-F1 on the stored split (eval_corruption.py): RF 1.000 / LSTM 0.973 / ENS 0.989; clean_paired here: RF 0.988 / LSTM 0.977 / ENS 0.989. All clean-vs-degraded contrasts below are paired against clean_paired (same traversal), not against the stored CSV."
+    },
+    "image_caveats": [
+      "no ground-truth joint coordinates: shift is vs clean YOLO output on the same frame, not true error",
+      "same subject, same room, same clothing; synthetic pixel degradation is not real environmental shift",
+      "unanswered clips (fewer than MIN_FRAMES=6 valid frames) are reported separately and also counted as errors in *_unanswered_as_error"
+    ],
+    "image_conditions_desc": {
+      "clean": "identity (paired baseline, re-run with same 75-clip traversal)",
+      "brightness": {
+        "gain": [
+          0.7,
+          0.4,
+          0.25
+        ],
+        "op": "clip(pixel * gain, 0, 255)"
+      },
+      "blur": {
+        "sigma_px": [
+          1.5,
+          3.0,
+          5.0
+        ],
+        "op": "cv2.GaussianBlur(frame, (0,0), sigma)"
+      },
+      "patch": {
+        "patch_torso": "square side 0.28*H at (0.53W, 0.48H), fill gray 128 (~15% of person bbox area)",
+        "patch_lower": "square side 0.30*H at (0.55W, 0.82H), fill gray 128 (knees/ankles region)"
+      },
+      "jpeg": {
+        "quality": 15
+      }
+    }
+  },
+  "clean": {
+    "feature_space": {
+      "accuracy": {
+        "RF": 1.0,
+        "LSTM": 0.9733,
+        "RF+LSTM": 0.9867
+      },
+      "macro_f1": {
+        "RF": 1.0,
+        "LSTM": 0.9766,
+        "RF+LSTM": 0.9888
+      }
+    },
+    "image_clean_paired": {
+      "accuracy": {
+        "RF": 0.9867,
+        "LSTM": 0.9733,
+        "RF+LSTM": 0.9867
+      },
+      "macro_f1": {
+        "RF": 0.9885,
+        "LSTM": 0.9766,
+        "RF+LSTM": 0.9888
+      },
+      "answer_rate": 1.0,
+      "frame_coverage": 0.9605,
+      "n_verdict": 75
+    }
+  },
+  "dropout": {
+    "groups": [
+      "head",
+      "left_arm",
+      "right_arm",
+      "left_leg",
+      "right_leg",
+      "left_side",
+      "right_side"
+    ],
+    "L": [
+      "2",
+      "5",
+      "10"
+    ],
+    "cell": {
+      "head|2": {
+        "RF": {
+          "macro_f1": 1.0,
+          "accuracy": 1.0,
+          "min_macro_f1": 1.0
+        },
+        "LSTM": {
+          "macro_f1": 0.9766,
+          "accuracy": 0.9733,
+          "min_macro_f1": 0.9766
+        },
+        "RF+LSTM": {
+          "macro_f1": 0.9888,
+          "accuracy": 0.9867,
+          "min_macro_f1": 0.9888
+        }
+      },
+      "head|5": {
+        "RF": {
+          "macro_f1": 1.0,
+          "accuracy": 1.0,
+          "min_macro_f1": 1.0
+        },
+        "LSTM": {
+          "macro_f1": 0.979,
+          "accuracy": 0.976,
+          "min_macro_f1": 0.9766
+        },
+        "RF+LSTM": {
+          "macro_f1": 0.9888,
+          "accuracy": 0.9867,
+          "min_macro_f1": 0.9888
+        }
+      },
+      "head|10": {
+        "RF": {
+          "macro_f1": 0.9885,
+          "accuracy": 0.9867,
+          "min_macro_f1": 0.9885
+        },
+        "LSTM": {
+          "macro_f1": 0.9766,
+          "accuracy": 0.9733,
+          "min_macro_f1": 0.9766
+        },
+        "RF+LSTM": {
+          "macro_f1": 0.9888,
+          "accuracy": 0.9867,
+          "min_macro_f1": 0.9888
+        }
+      },
+      "left_arm|2": {
+        "RF": {
+          "macro_f1": 1.0,
+          "accuracy": 1.0,
+          "min_macro_f1": 1.0
+        },
+        "LSTM": {
+          "macro_f1": 0.9331,
+          "accuracy": 0.9413,
+          "min_macro_f1": 0.8363
+        },
+        "RF+LSTM": {
+          "macro_f1": 0.9797,
+          "accuracy": 0.9787,
+          "min_macro_f1": 0.9605
+        }
+      },
+      "left_arm|5": {
+        "RF": {
+          "macro_f1": 0.9977,
+          "accuracy": 0.9973,
+          "min_macro_f1": 0.9885
+        },
+        "LSTM": {
+          "macro_f1": 0.7513,
+          "accuracy": 0.8293,
+          "min_macro_f1": 0.3752
+        },
+        "RF+LSTM": {
+          "macro_f1": 0.7998,
+          "accuracy": 0.8613,
+          "min_macro_f1": 0.3816
+        }
+      },
+      "left_arm|10": {
+        "RF": {
+          "macro_f1": 0.9107,
+          "accuracy": 0.936,
+          "min_macro_f1": 0.6544
+        },
+        "LSTM": {
+          "macro_f1": 0.7744,
+          "accuracy": 0.824,
+          "min_macro_f1": 0.2986
+        },
+        "RF+LSTM": {
+          "macro_f1": 0.7924,
+          "accuracy": 0.84,
+          "min_macro_f1": 0.2986
+        }
+      },
+      "right_arm|2": {
+        "RF": {
+          "macro_f1": 1.0,
+          "accuracy": 1.0,
+          "min_macro_f1": 1.0
+        },
+        "LSTM": {
+          "macro_f1": 0.9465,
+          "accuracy": 0.9467,
+          "min_macro_f1": 0.9314
+        },
+        "RF+LSTM": {
+          "macro_f1": 0.969,
+          "accuracy": 0.9653,
+          "min_macro_f1": 0.964
+        }
+      },
+      "right_arm|5": {
+        "RF": {
+          "macro_f1": 0.99,
+          "accuracy": 0.9893,
+          "min_macro_f1": 0.9749
+        },
+        "LSTM": {
+          "macro_f1": 0.6852,
+          "accuracy": 0.784,
+          "min_macro_f1": 0.3761
+        },
+        "RF+LSTM": {
+          "macro_f1": 0.7729,
+          "accuracy": 0.8613,
+          "min_macro_f1": 0.5727
+        }
+      },
+      "right_arm|10": {
+        "RF": {
+          "macro_f1": 0.9569,
+          "accuracy": 0.9573,
+          "min_macro_f1": 0.9246
+        },
+        "LSTM": {
+          "macro_f1": 0.5472,
+          "accuracy": 0.6853,
+          "min_macro_f1": 0.3657
+        },
+        "RF+LSTM": {
+          "macro_f1": 0.5931,
+          "accuracy": 0.72,
+          "min_macro_f1": 0.4286
+        }
+      },
+      "left_leg|2": {
+        "RF": {
+          "macro_f1": 1.0,
+          "accuracy": 1.0,
+          "min_macro_f1": 1.0
+        },
+        "LSTM": {
+          "macro_f1": 0.967,
+          "accuracy": 0.9653,
+          "min_macro_f1": 0.9593
+        },
+        "RF+LSTM": {
+          "macro_f1": 0.9888,
+          "accuracy": 0.9867,
+          "min_macro_f1": 0.9888
+        }
+      },
+      "left_leg|5": {
+        "RF": {
+          "macro_f1": 1.0,
+          "accuracy": 1.0,
+          "min_macro_f1": 1.0
+        },
+        "LSTM": {
+          "macro_f1": 0.8881,
+          "accuracy": 0.9147,
+          "min_macro_f1": 0.7629
+        },
+        "RF+LSTM": {
+          "macro_f1": 0.9785,
+          "accuracy": 0.976,
+          "min_macro_f1": 0.9605
+        }
+      },
+      "left_leg|10": {
+        "RF": {
+          "macro_f1": 1.0,
+          "accuracy": 1.0,
+          "min_macro_f1": 1.0
+        },
+        "LSTM": {
+          "macro_f1": 0.8081,
+          "accuracy": 0.8827,
+          "min_macro_f1": 0.7706
+        },
+        "RF+LSTM": {
+          "macro_f1": 0.9864,
+          "accuracy": 0.984,
+          "min_macro_f1": 0.9766
+        }
+      },
+      "right_leg|2": {
+        "RF": {
+          "macro_f1": 1.0,
+          "accuracy": 1.0,
+          "min_macro_f1": 1.0
+        },
+        "LSTM": {
+          "macro_f1": 0.9815,
+          "accuracy": 0.9787,
+          "min_macro_f1": 0.9766
+        },
+        "RF+LSTM": {
+          "macro_f1": 0.9864,
+          "accuracy": 0.984,
+          "min_macro_f1": 0.9766
+        }
+      },
+      "right_leg|5": {
+        "RF": {
+          "macro_f1": 1.0,
+          "accuracy": 1.0,
+          "min_macro_f1": 1.0
+        },
+        "LSTM": {
+          "macro_f1": 0.9705,
+          "accuracy": 0.968,
+          "min_macro_f1": 0.9614
+        },
+        "RF+LSTM": {
+          "macro_f1": 0.9839,
+          "accuracy": 0.9813,
+          "min_macro_f1": 0.9766
+        }
+      },
+      "right_leg|10": {
+        "RF": {
+          "macro_f1": 1.0,
+          "accuracy": 1.0,
+          "min_macro_f1": 1.0
+        },
+        "LSTM": {
+          "macro_f1": 0.9761,
+          "accuracy": 0.9733,
+          "min_macro_f1": 0.964
+        },
+        "RF+LSTM": {
+          "macro_f1": 0.9839,
+          "accuracy": 0.9813,
+          "min_macro_f1": 0.9766
+        }
+      },
+      "left_side|2": {
+        "RF": {
+          "macro_f1": 1.0,
+          "accuracy": 1.0,
+          "min_macro_f1": 1.0
+        },
+        "LSTM": {
+          "macro_f1": 0.9043,
+          "accuracy": 0.9227,
+          "min_macro_f1": 0.6657
+        },
+        "RF+LSTM": {
+          "macro_f1": 0.9796,
+          "accuracy": 0.9787,
+          "min_macro_f1": 0.9425
+        }
+      },
+      "left_side|5": {
+        "RF": {
+          "macro_f1": 1.0,
+          "accuracy": 1.0,
+          "min_macro_f1": 1.0
+        },
+        "LSTM": {
+          "macro_f1": 0.8631,
+          "accuracy": 0.8987,
+          "min_macro_f1": 0.5117
+        },
+        "RF+LSTM": {
+          "macro_f1": 0.9178,
+          "accuracy": 0.9387,
+          "min_macro_f1": 0.6337
+        }
+      },
+      "left_side|10": {
+        "RF": {
+          "macro_f1": 0.7994,
+          "accuracy": 0.864,
+          "min_macro_f1": 0.6218
+        },
+        "LSTM": {
+          "macro_f1": 0.5171,
+          "accuracy": 0.6747,
+          "min_macro_f1": 0.3657
+        },
+        "RF+LSTM": {
+          "macro_f1": 0.5655,
+          "accuracy": 0.7013,
+          "min_macro_f1": 0.4141
+        }
+      },
+      "right_side|2": {
+        "RF": {
+          "macro_f1": 0.9954,
+          "accuracy": 0.9947,
+          "min_macro_f1": 0.9885
+        },
+        "LSTM": {
+          "macro_f1": 0.974,
+          "accuracy": 0.9707,
+          "min_macro_f1": 0.964
+        },
+        "RF+LSTM": {
+          "macro_f1": 0.9814,
+          "accuracy": 0.9787,
+          "min_macro_f1": 0.964
+        }
+      },
+      "right_side|5": {
+        "RF": {
+          "macro_f1": 0.99,
+          "accuracy": 0.9893,
+          "min_macro_f1": 0.9749
+        },
+        "LSTM": {
+          "macro_f1": 0.763,
+          "accuracy": 0.8347,
+          "min_macro_f1": 0.4244
+        },
+        "RF+LSTM": {
+          "macro_f1": 0.8465,
+          "accuracy": 0.8933,
+          "min_macro_f1": 0.568
+        }
+      },
+      "right_side|10": {
+        "RF": {
+          "macro_f1": 0.9489,
+          "accuracy": 0.9573,
+          "min_macro_f1": 0.8791
+        },
+        "LSTM": {
+          "macro_f1": 0.6202,
+          "accuracy": 0.736,
+          "min_macro_f1": 0.3328
+        },
+        "RF+LSTM": {
+          "macro_f1": 0.6897,
+          "accuracy": 0.7893,
+          "min_macro_f1": 0.4949
+        }
+      }
+    },
+    "agg": {
+      "2|RF": {
+        "mean": 0.9993,
+        "min": 0.9954,
+        "worst_group": "right_side"
+      },
+      "2|LSTM": {
+        "mean": 0.9547,
+        "min": 0.9043,
+        "worst_group": "left_side"
+      },
+      "2|RF+LSTM": {
+        "mean": 0.982,
+        "min": 0.969,
+        "worst_group": "right_arm"
+      },
+      "5|RF": {
+        "mean": 0.9968,
+        "min": 0.99,
+        "worst_group": "right_arm"
+      },
+      "5|LSTM": {
+        "mean": 0.8429,
+        "min": 0.6852,
+        "worst_group": "right_arm"
+      },
+      "5|RF+LSTM": {
+        "mean": 0.8983,
+        "min": 0.7729,
+        "worst_group": "right_arm"
+      },
+      "10|RF": {
+        "mean": 0.9435,
+        "min": 0.7994,
+        "worst_group": "left_side"
+      },
+      "10|LSTM": {
+        "mean": 0.7457,
+        "min": 0.5171,
+        "worst_group": "left_side"
+      },
+      "10|RF+LSTM": {
+        "mean": 0.8,
+        "min": 0.5655,
+        "worst_group": "left_side"
+      }
+    }
+  },
+  "noise": {
+    "0.02": {
+      "RF": {
+        "macro_f1": 0.9977,
+        "accuracy": 0.9973
+      },
+      "LSTM": {
+        "macro_f1": 0.9735,
+        "accuracy": 0.9707
+      },
+      "RF+LSTM": {
+        "macro_f1": 0.9888,
+        "accuracy": 0.9867
+      }
+    },
+    "0.05": {
+      "RF": {
+        "macro_f1": 0.995,
+        "accuracy": 0.9947
+      },
+      "LSTM": {
+        "macro_f1": 0.9729,
+        "accuracy": 0.9707
+      },
+      "RF+LSTM": {
+        "macro_f1": 0.9888,
+        "accuracy": 0.9867
+      }
+    },
+    "0.1": {
+      "RF": {
+        "macro_f1": 0.9851,
+        "accuracy": 0.984
+      },
+      "LSTM": {
+        "macro_f1": 0.9695,
+        "accuracy": 0.968
+      },
+      "RF+LSTM": {
+        "macro_f1": 0.9809,
+        "accuracy": 0.9787
+      }
+    },
+    "0.2": {
+      "RF": {
+        "macro_f1": 0.9264,
+        "accuracy": 0.9413
+      },
+      "LSTM": {
+        "macro_f1": 0.9726,
+        "accuracy": 0.9707
+      },
+      "RF+LSTM": {
+        "macro_f1": 0.9775,
+        "accuracy": 0.976
+      }
+    },
+    "0.3": {
+      "RF": {
+        "macro_f1": 0.7979,
+        "accuracy": 0.8827
+      },
+      "LSTM": {
+        "macro_f1": 0.9524,
+        "accuracy": 0.9547
+      },
+      "RF+LSTM": {
+        "macro_f1": 0.9534,
+        "accuracy": 0.9547
+      }
+    }
+  },
+  "outlier": {
+    "0.02": {
+      "RF": {
+        "macro_f1": 1.0,
+        "accuracy": 1.0
+      },
+      "LSTM": {
+        "macro_f1": 0.9729,
+        "accuracy": 0.9707
+      },
+      "RF+LSTM": {
+        "macro_f1": 0.9888,
+        "accuracy": 0.9867
+      }
+    },
+    "0.05": {
+      "RF": {
+        "macro_f1": 1.0,
+        "accuracy": 1.0
+      },
+      "LSTM": {
+        "macro_f1": 0.9674,
+        "accuracy": 0.9653
+      },
+      "RF+LSTM": {
+        "macro_f1": 0.9772,
+        "accuracy": 0.976
+      }
+    },
+    "0.1": {
+      "RF": {
+        "macro_f1": 0.9931,
+        "accuracy": 0.992
+      },
+      "LSTM": {
+        "macro_f1": 0.9567,
+        "accuracy": 0.9573
+      },
+      "RF+LSTM": {
+        "macro_f1": 0.9692,
+        "accuracy": 0.968
+      }
+    },
+    "0.2": {
+      "RF": {
+        "macro_f1": 0.9881,
+        "accuracy": 0.9867
+      },
+      "LSTM": {
+        "macro_f1": 0.9557,
+        "accuracy": 0.9573
+      },
+      "RF+LSTM": {
+        "macro_f1": 0.9592,
+        "accuracy": 0.96
+      }
+    }
+  },
+  "image": {
+    "clean": {
+      "macro_f1": {
+        "RF": 0.9885,
+        "LSTM": 0.9766,
+        "RF+LSTM": 0.9888
+      },
+      "accuracy": {
+        "RF": 0.9867,
+        "LSTM": 0.9733,
+        "RF+LSTM": 0.9867
+      },
+      "unanswered_as_error_macro_f1": {
+        "RF": 0.9885,
+        "LSTM": 0.9766,
+        "RF+LSTM": 0.9888
+      },
+      "answer_rate": 1.0,
+      "frame_coverage": 0.9605,
+      "n_verdict": 75,
+      "kp_conf_mean": 0.9251,
+      "shift_median_sw": 0.0,
+      "shift_p90_sw": 0.0,
+      "frac_gt_0.5sw": 0.0,
+      "high_conf_frac_gt_0.5sw": 0.0
+    },
+    "bright_0.70": {
+      "macro_f1": {
+        "RF": 1.0,
+        "LSTM": 0.9766,
+        "RF+LSTM": 0.9888
+      },
+      "accuracy": {
+        "RF": 1.0,
+        "LSTM": 0.9733,
+        "RF+LSTM": 0.9867
+      },
+      "unanswered_as_error_macro_f1": {
+        "RF": 1.0,
+        "LSTM": 0.9766,
+        "RF+LSTM": 0.9888
+      },
+      "answer_rate": 1.0,
+      "frame_coverage": 0.9611,
+      "n_verdict": 75,
+      "kp_conf_mean": 0.9232,
+      "shift_median_sw": 0.009,
+      "shift_p90_sw": 0.0608,
+      "frac_gt_0.5sw": 0.0095,
+      "high_conf_frac_gt_0.5sw": 0.0087
+    },
+    "bright_0.40": {
+      "macro_f1": {
+        "RF": 1.0,
+        "LSTM": 0.9888,
+        "RF+LSTM": 0.9888
+      },
+      "accuracy": {
+        "RF": 1.0,
+        "LSTM": 0.9867,
+        "RF+LSTM": 0.9867
+      },
+      "unanswered_as_error_macro_f1": {
+        "RF": 1.0,
+        "LSTM": 0.9888,
+        "RF+LSTM": 0.9888
+      },
+      "answer_rate": 1.0,
+      "frame_coverage": 0.9605,
+      "n_verdict": 75,
+      "kp_conf_mean": 0.9206,
+      "shift_median_sw": 0.0229,
+      "shift_p90_sw": 0.148,
+      "frac_gt_0.5sw": 0.0252,
+      "high_conf_frac_gt_0.5sw": 0.0212
+    },
+    "bright_0.25": {
+      "macro_f1": {
+        "RF": 1.0,
+        "LSTM": 0.9888,
+        "RF+LSTM": 0.9888
+      },
+      "accuracy": {
+        "RF": 1.0,
+        "LSTM": 0.9867,
+        "RF+LSTM": 0.9867
+      },
+      "unanswered_as_error_macro_f1": {
+        "RF": 1.0,
+        "LSTM": 0.9888,
+        "RF+LSTM": 0.9888
+      },
+      "answer_rate": 1.0,
+      "frame_coverage": 0.9599,
+      "n_verdict": 75,
+      "kp_conf_mean": 0.9183,
+      "shift_median_sw": 0.0335,
+      "shift_p90_sw": 0.2109,
+      "frac_gt_0.5sw": 0.0385,
+      "high_conf_frac_gt_0.5sw": 0.0295
+    },
+    "blur_1.5": {
+      "macro_f1": {
+        "RF": 0.9822,
+        "LSTM": 0.9888,
+        "RF+LSTM": 0.9888
+      },
+      "accuracy": {
+        "RF": 0.9867,
+        "LSTM": 0.9867,
+        "RF+LSTM": 0.9867
+      },
+      "unanswered_as_error_macro_f1": {
+        "RF": 0.9822,
+        "LSTM": 0.9888,
+        "RF+LSTM": 0.9888
+      },
+      "answer_rate": 1.0,
+      "frame_coverage": 0.9599,
+      "n_verdict": 75,
+      "kp_conf_mean": 0.9221,
+      "shift_median_sw": 0.0208,
+      "shift_p90_sw": 0.1637,
+      "frac_gt_0.5sw": 0.0287,
+      "high_conf_frac_gt_0.5sw": 0.0271
+    },
+    "blur_3.0": {
+      "macro_f1": {
+        "RF": 0.9694,
+        "LSTM": 0.9736,
+        "RF+LSTM": 0.9888
+      },
+      "accuracy": {
+        "RF": 0.9733,
+        "LSTM": 0.9733,
+        "RF+LSTM": 0.9867
+      },
+      "unanswered_as_error_macro_f1": {
+        "RF": 0.9694,
+        "LSTM": 0.9736,
+        "RF+LSTM": 0.9888
+      },
+      "answer_rate": 1.0,
+      "frame_coverage": 0.9596,
+      "n_verdict": 75,
+      "kp_conf_mean": 0.9156,
+      "shift_median_sw": 0.0445,
+      "shift_p90_sw": 0.2612,
+      "frac_gt_0.5sw": 0.0482,
+      "high_conf_frac_gt_0.5sw": 0.0367
+    },
+    "blur_5.0": {
+      "macro_f1": {
+        "RF": 0.9751,
+        "LSTM": 0.9736,
+        "RF+LSTM": 0.9736
+      },
+      "accuracy": {
+        "RF": 0.9733,
+        "LSTM": 0.9733,
+        "RF+LSTM": 0.9733
+      },
+      "unanswered_as_error_macro_f1": {
+        "RF": 0.9751,
+        "LSTM": 0.9736,
+        "RF+LSTM": 0.9736
+      },
+      "answer_rate": 1.0,
+      "frame_coverage": 0.9605,
+      "n_verdict": 75,
+      "kp_conf_mean": 0.9083,
+      "shift_median_sw": 0.0738,
+      "shift_p90_sw": 0.3843,
+      "frac_gt_0.5sw": 0.0731,
+      "high_conf_frac_gt_0.5sw": 0.0436
+    },
+    "patch_torso": {
+      "macro_f1": {
+        "RF": 0.9473,
+        "LSTM": 0.9023,
+        "RF+LSTM": 0.9341
+      },
+      "accuracy": {
+        "RF": 0.9459,
+        "LSTM": 0.9054,
+        "RF+LSTM": 0.9324
+      },
+      "unanswered_as_error_macro_f1": {
+        "RF": 0.942,
+        "LSTM": 0.897,
+        "RF+LSTM": 0.9287
+      },
+      "answer_rate": 0.9867,
+      "frame_coverage": 0.8998,
+      "n_verdict": 74,
+      "kp_conf_mean": 0.882,
+      "shift_median_sw": 0.0249,
+      "shift_p90_sw": 0.4557,
+      "frac_gt_0.5sw": 0.0934,
+      "high_conf_frac_gt_0.5sw": 0.0558
+    },
+    "patch_lower": {
+      "macro_f1": {
+        "RF": 0.9707,
+        "LSTM": 0.9736,
+        "RF+LSTM": 0.9888
+      },
+      "accuracy": {
+        "RF": 0.9733,
+        "LSTM": 0.9733,
+        "RF+LSTM": 0.9867
+      },
+      "unanswered_as_error_macro_f1": {
+        "RF": 0.9707,
+        "LSTM": 0.9736,
+        "RF+LSTM": 0.9888
+      },
+      "answer_rate": 1.0,
+      "frame_coverage": 0.9593,
+      "n_verdict": 75,
+      "kp_conf_mean": 0.8908,
+      "shift_median_sw": 0.0199,
+      "shift_p90_sw": 0.3494,
+      "frac_gt_0.5sw": 0.0745,
+      "high_conf_frac_gt_0.5sw": 0.0464
+    },
+    "jpeg_15": {
+      "macro_f1": {
+        "RF": 0.9822,
+        "LSTM": 0.9614,
+        "RF+LSTM": 0.9736
+      },
+      "accuracy": {
+        "RF": 0.9867,
+        "LSTM": 0.96,
+        "RF+LSTM": 0.9733
+      },
+      "unanswered_as_error_macro_f1": {
+        "RF": 0.9822,
+        "LSTM": 0.9614,
+        "RF+LSTM": 0.9736
+      },
+      "answer_rate": 1.0,
+      "frame_coverage": 0.9599,
+      "n_verdict": 75,
+      "kp_conf_mean": 0.926,
+      "shift_median_sw": 0.0445,
+      "shift_p90_sw": 0.3281,
+      "frac_gt_0.5sw": 0.0619,
+      "high_conf_frac_gt_0.5sw": 0.0542
+    }
+  }
+}
