@@ -1,0 +1,44 @@
+{
+  "tag": "missing_seed44",
+  "missing_aug": true,
+  "seed": 44,
+  "data": "activity_demo/data/sequences/activity_data.npz",
+  "n_train": 225,
+  "n_test": 75,
+  "classes": [
+    "standing",
+    "arms_raised",
+    "squat",
+    "biceps_curl",
+    "shoulder_press",
+    "jumping_jack"
+  ],
+  "rf": {
+    "path": "results/fyp_A2_20261217/a2_2/models/rf_missing_seed44.joblib",
+    "n_aug_base": 3122,
+    "n_aug_missing": 1350,
+    "n_aug_total": 4472,
+    "train_seconds": 0.5
+  },
+  "lstm": {
+    "path": "results/fyp_A2_20261217/a2_2/models/lstm_missing_seed44.pt",
+    "n_aug_base": 3122,
+    "p_miss": 0.75,
+    "val_clean_acc": 1.0,
+    "val_miss_acc": 0.9965,
+    "val_score": 0.9983,
+    "train_seconds": 127.9
+  },
+  "config": {
+    "n_missing_copies_rf": 6,
+    "p_miss_lstm": 0.75,
+    "ref_epochs": 600,
+    "ref_hidden": 64,
+    "ref_layers": 2,
+    "ref_lr": 0.001,
+    "ref_dropout": 0.3,
+    "ref_seed_split": 42,
+    "val_selection": "0.5*clean + 0.5*mean(6 fixed missing views)"
+  },
+  "total_seconds": 128.9
+}

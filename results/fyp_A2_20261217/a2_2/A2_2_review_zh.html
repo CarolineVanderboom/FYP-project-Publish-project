@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>A2.2 缺失增广重训 — 结果审核页</title><style>
+:root{--bg:#f7f8fa;--card:#fff;--ink:#1c2430;--muted:#5b6b7f;--line:#dfe5ec;
+      --accent:#1f5fbf;--good:#e9f7ee;--warn:#fff4d6;--bad:#ffe1e1;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+     font:14px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 34px 60px}
+h1{font-size:22px;margin:0 0 4px}
+h2{font-size:16px;margin:28px 0 8px;padding-bottom:5px;border-bottom:1px solid var(--line)}
+.sub{color:var(--muted);font-size:12.5px;margin:0 0 14px}
+.callout{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);
+         padding:12px 16px;border-radius:8px;margin:10px 0 16px;font-size:13px}
+.callout b{color:#0b4f9c}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+table{border-collapse:collapse;width:100%;background:var(--card);font-size:12.6px;
+      border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:8px 0 10px}
+th{background:#eef2f7;text-align:right;font-weight:600;padding:7px 9px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+td{padding:6px 9px;border-bottom:1px solid #eef1f5;text-align:right;font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:none}
+td.good{background:var(--good);color:#0b6b3a;font-weight:600}
+td.warn{background:var(--warn)}
+td.bad{background:var(--bad);font-weight:600}
+.note{color:var(--muted);font-size:12px;margin:2px 0 10px}
+ul{margin:6px 0 10px;padding-left:20px}
+li{margin:4px 0}
+.tag{display:inline-block;background:#e8f1fd;color:#13468b;border-radius:999px;
+     padding:1px 9px;font-size:11.5px;margin-right:6px}
+img{max-width:100%;border:1px solid var(--line);border-radius:8px;background:#fff}
+.ok{color:#0b6b3a;font-weight:600}
+.bad-t{color:#b3261e;font-weight:600}
+</style></head><body>
+<div class="wrap">
+<h1>A2.2 · 缺失关键点增广重训（RF + LSTM）— 结果审核页</h1>
+<p class="sub">FYP Track A · 2026-12-17 · 同一 75 条测试片段、同一划分(seed 42, 225/75)、同一 36 维特征、同一模型结构与超参；唯一变化 = 训练时新增「时序关键点缺失」增强</p>
+
+<div class="callout"><b>一句话结论：</b>只给训练集加了「模拟关键点缺失」这一件事，所有缺失场景都从「崩」变成「基本不掉」：
+最惨的<b>整侧（同侧手+腿）连续缺 1 秒</b>从 <b>0.566 → 0.975</b>（目标 ≥0.80）；<b>随机每关节帧缺 50%</b> 从 <b>0.357 → 0.961</b>；
+集合模型干净输入 <b>0.989 → 1.000</b>。代价：RF 单独在 clean 上 1.000 → 0.971（2 条边界片段翻转，见第 6 节）。</div>
+
+<h2>1 · 到底改了什么（人话版）</h2>
+<div class="grid2">
+<div class="card"><b>没动的东西（对照公平性）</b>
+<ul>
+<li>训练 225 条 / 测试 75 条：原样，seed 42</li>
+<li>36 维特征、24 帧、6 类：原样</li>
+<li>RF 300 树 balanced；LSTM hidden 64×2 层、lr 1e-3、dropout 0.3、600 epoch：原样</li>
+<li>原有的一堆增强（镜像、比例抖动、腿/头缺失整段置零…）：原样保留</li>
+<li>冻结 baseline 模型文件：没动；新模型另存</li>
+</ul></div>
+<div class="card"><b>唯一新增：训练时「随机缺关键点」</b>
+<ul>
+<li>4 种缺失家族（只作用于训练折）：① 单个/两个部位连续缺 2–24 帧、随机起点；② 整侧/单臂/单腿连续缺 8–24 帧；③ 每关节-帧独立缺失 10%/25%/50%；④ ①+25% 随机缺失叠加</li>
+<li>RF：每条训练 clip 加 <b>6 份</b>不同缺失副本（3122 → 4472 条）</li>
+<li>LSTM：每个 epoch 对 75% 的训练样本叠一次随机缺失；早停看「干净验证 + 固定缺失验证」平均分</li>
+<li><b>实现等价性检查</b>：关掉新增强重训 → 与冻结 baseline 逐条预测完全一致（RF 概率差 0.0；LSTM 0/75 条不同）</li>
+</ul></div>
+</div>
+
+<h2>2 · 总表：基线 vs 新方法（seed 42，macro-F1，75 条 test）</h2>
+<table><thead><tr><th>条件</th><th>基线 RF</th><th>新 RF</th><th>基线 LSTM</th><th>新 LSTM</th><th>基线 ENS</th><th>新 ENS</th></tr></thead><tbody>
+<tr><td>干净输入 (clean)</td><td>1.000</td><td>0.971</td><td>0.977</td><td>1.000</td><td>0.989</td><td>1.000</td></tr>
+<tr><td>S1 连续缺失 · 7 部位平均 · 缺 2 帧 (0.21 s)</td><td>0.999</td><td>0.974</td><td>0.955</td><td>0.998</td><td>0.982</td><td>0.997</td></tr>
+<tr><td>S1 连续缺失 · 7 部位平均 · 缺 5 帧 (0.53 s)</td><td>0.997</td><td>0.974</td><td>0.843</td><td>0.991</td><td>0.898</td><td>0.990</td></tr>
+<tr><td>S1 连续缺失 · 7 部位平均 · 缺 10 帧 (1.06 s)</td><td>0.943</td><td>0.977</td><td>0.746</td><td>0.986</td><td>0.800</td><td>0.986</td></tr>
+<tr><td>S1 最差格子 · 缺 10 帧（部位）</td><td>0.799<span style='color:#7a8798;font-size:11px'> (left_side)</span></td><td>0.971<span style='color:#7a8798;font-size:11px'> (left_leg)</span></td><td>0.517<span style='color:#7a8798;font-size:11px'> (left_side)</span></td><td>0.975<span style='color:#7a8798;font-size:11px'> (left_side)</span></td><td>0.565<span style='color:#7a8798;font-size:11px'> (left_side)</span></td><td>0.975<span style='color:#7a8798;font-size:11px'> (left_side)</span></td></tr>
+<tr><td>S3 随机关节-帧缺失 p=0.10</td><td>0.998</td><td>0.977</td><td>0.819</td><td>0.978</td><td>0.871</td><td>0.982</td></tr>
+<tr><td>S3 随机关节-帧缺失 p=0.25</td><td>0.945</td><td>0.978</td><td>0.538</td><td>0.989</td><td>0.570</td><td>0.989</td></tr>
+<tr><td>S3 随机关节-帧缺失 p=0.50</td><td>0.585</td><td>0.987</td><td>0.349</td><td>0.950</td><td>0.357</td><td>0.961</td></tr>
+<tr><td>S1b 坐标噪声 σ=0.30</td><td>0.798</td><td>0.832</td><td>0.952</td><td>0.963</td><td>0.953</td><td>0.963</td></tr>
+<tr><td>S1b 偶发跳飞 p=0.20</td><td>0.988</td><td>0.973</td><td>0.956</td><td>0.961</td><td>0.959</td><td>0.969</td></tr>
+<tr><td>S2 图像级 clean_paired</td><td>0.988</td><td>0.971</td><td>0.977</td><td>1.000</td><td>0.989</td><td>1.000</td></tr>
+<tr><td>S2 图像级 patch_torso（最差图退化）</td><td>0.947</td><td>0.946</td><td>0.902</td><td>0.987</td><td>0.934</td><td>0.987</td></tr>
+</tbody></table>
+<p class="note">ENS = RF 与 LSTM 概率平均（live 默认 <code>both</code>）。S1 网格 = 7 个部位组 × 缺口 2/5/10 帧 × 5 个固定起点；
+「最差格子」= 缺口 10 帧时 7 个部位平均分里的最低值（括号内是部位名）。S1b 是「坐标错了/跳飞」而不是缺失，作为「不得变差」的回归护栏。</p>
+
+<h2>3 · 图：三个关键视角</h2>
+<img src="figures/fig_A2_2_missing_robustness.png" alt="A2.2 figure">
+<p class="note">(a) S1 连续缺失随缺口长度的均值（误差棒 = 7 个部位间标准差），灰虚线 = 基线、绿实线 = 新方法；
+(b) 缺口 10 帧（1.06 s）逐部位对比；(c) S3 随机每关节-帧缺失对比。</p>
+
+<h2>4 · S1 连续缺失 · 缺口 10 帧（≈1.06 s）逐部位</h2>
+<table><thead><tr><th>部位</th><th>基线 RF</th><th>新 RF</th><th>基线 LSTM</th><th>新 LSTM</th><th>基线 ENS</th><th>新 ENS</th></tr></thead><tbody>
+<tr><td>head</td><td>0.988</td><td>0.975</td><td>0.977</td><td>1.000</td><td>0.989</td><td>1.000</td></tr>
+<tr><td>left_arm</td><td>0.911</td><td>0.982</td><td>0.774</td><td>0.980</td><td>0.792</td><td>0.980</td></tr>
+<tr><td>right_arm</td><td>0.957</td><td>0.977</td><td>0.547</td><td>0.985</td><td>0.593</td><td>0.986</td></tr>
+<tr><td>left_leg</td><td>1.000</td><td>0.971</td><td>0.808</td><td>0.988</td><td>0.986</td><td>0.988</td></tr>
+<tr><td>right_leg</td><td>1.000</td><td>0.971</td><td>0.976</td><td>0.988</td><td>0.984</td><td>0.988</td></tr>
+<tr><td>left_side</td><td>0.799</td><td>0.982</td><td>0.517</td><td>0.975</td><td>0.565</td><td>0.975</td></tr>
+<tr><td>right_side</td><td>0.949</td><td>0.982</td><td>0.620</td><td>0.983</td><td>0.690</td><td>0.983</td></tr>
+<tr><td><b>7 部位平均</b></td><td><b>0.943</b></td><td><b>0.977</b></td><td><b>0.746</b></td><td><b>0.986</b></td><td><b>0.800</b></td><td><b>0.986</b></td></tr>
+</tbody></table>
+<p class="note">基线软肋全在 <code>left_side</code> / <code>right_side</code>（整侧缺失）：ENS 0.566 / 0.690，甚至低于 RF 单独。新方法把整侧缺 1 秒拉到 0.975。</p>
+
+<h2>5 · S3 随机缺失 &amp; S1b 坐标错误</h2>
+<h3 style="font-size:13.5px;margin:14px 0 2px">S3：每个关节-帧独立缺失（A2.2 新增评测）</h3>
+<table><thead><tr><th>条件</th><th>基线 RF</th><th>新 RF</th><th>基线 LSTM</th><th>新 LSTM</th><th>基线 ENS</th><th>新 ENS</th></tr></thead><tbody>
+<tr><td>p = 0.10</td><td>0.998</td><td>0.977</td><td>0.819</td><td>0.978</td><td>0.871</td><td>0.982</td></tr>
+<tr><td>p = 0.25</td><td>0.945</td><td>0.978</td><td>0.538</td><td>0.989</td><td>0.570</td><td>0.989</td></tr>
+<tr><td>p = 0.50</td><td>0.585</td><td>0.987</td><td>0.349</td><td>0.950</td><td>0.357</td><td>0.961</td></tr>
+</tbody></table>
+<p class="note">基线在 p=0.25 / 0.50 直接崩到 0.570 / 0.357（旧训练从没见过「随机稀疏缺失」）；新方法 0.989 / 0.961。</p>
+<h3 style="font-size:13.5px;margin:14px 0 2px">S1b：坐标噪声 / 偶发跳飞（回归护栏，不应变差）</h3>
+<table><thead><tr><th>条件</th><th>基线 RF</th><th>新 RF</th><th>基线 LSTM</th><th>新 LSTM</th><th>基线 ENS</th><th>新 ENS</th></tr></thead><tbody>
+<tr><td>噪声 σ=0.02</td><td>0.998</td><td>0.974</td><td>0.974</td><td>0.998</td><td>0.989</td><td>0.998</td></tr>
+<tr><td>噪声 σ=0.05</td><td>0.995</td><td>0.976</td><td>0.973</td><td>0.998</td><td>0.989</td><td>0.995</td></tr>
+<tr><td>噪声 σ=0.10</td><td>0.985</td><td>0.974</td><td>0.970</td><td>0.992</td><td>0.981</td><td>0.992</td></tr>
+<tr><td>噪声 σ=0.20</td><td>0.926</td><td>0.932</td><td>0.973</td><td>0.978</td><td>0.978</td><td>0.978</td></tr>
+<tr><td>噪声 σ=0.30</td><td>0.798</td><td>0.832</td><td>0.952</td><td>0.963</td><td>0.953</td><td>0.963</td></tr>
+<tr><td>跳飞 p=0.02</td><td>1.000</td><td>0.971</td><td>0.973</td><td>0.989</td><td>0.989</td><td>0.989</td></tr>
+<tr><td>跳飞 p=0.05</td><td>1.000</td><td>0.971</td><td>0.967</td><td>0.972</td><td>0.977</td><td>0.982</td></tr>
+<tr><td>跳飞 p=0.10</td><td>0.993</td><td>0.975</td><td>0.957</td><td>0.967</td><td>0.969</td><td>0.978</td></tr>
+<tr><td>跳飞 p=0.20</td><td>0.988</td><td>0.973</td><td>0.956</td><td>0.961</td><td>0.959</td><td>0.969</td></tr>
+</tbody></table>
+<p class="note">噪声 σ=0.30：ENS 0.953 → 0.963，RF 0.798 → 0.832（反而更好）；其余档位持平或更好。</p>
+
+<h2>6 · 诚实的问题 / 仍然存在的不足</h2>
+<ul>
+<li><b>RF 单独在 clean 上掉了：1.000 → 0.971。</b> 两条边界片段翻转（<code>biceps_curl_047</code>：基线概率仅 0.41，翻成 standing；<code>squat_028</code>：0.50，翻成 arms_raised）。
+任何缺失增强量（4/6/8/10/14 份）都会翻这两条；<b>ENS clean = 1.000、LSTM clean = 1.000</b>，所以部署用的「both」没掉，但不能说 RF 单独不掉。</li>
+<li><b>S2 高斯模糊略降</b>：blur_3.0 ENS 0.989 → 0.975，blur_5.0 0.974 → 0.971（1–2 条 clip 波动）；<code>patch_torso</code> 反而 0.934 → 0.987；亮度 / JPEG 持平或更好。</li>
+<li>S3 p=0.50 的 LSTM 仍只有 0.950（ENS 0.961 靠 RF 0.987 撑住）。</li>
+<li>仍是同一人/同一房间/自录、合成置零（没有 GT 关键点）；测试集只有 75 条且偏易。真实环境鲁棒性未测（按约定等审核完再做）。</li>
+<li>多 seed（42/43/44）稳定性见下表：结论不是某一次训练的运气。</li>
+</ul>
+
+<h2>7 · 多 seed 稳定性（新方法，seed 42 / 43 / 44）</h2>
+<table><thead><tr><th>指标</th><th>均值 [最小, 最大]</th><th>seed 42 / 43 / 44</th></tr></thead><tbody>
+<tr><td>Clean (ENS)</td><td>1.000 [1.000, 1.000]</td><td>1.000 / 1.000 / 1.000</td></tr>
+<tr><td>Clean (LSTM)</td><td>1.000 [1.000, 1.000]</td><td>1.000 / 1.000 / 1.000</td></tr>
+<tr><td>Clean (RF)</td><td>0.972 [0.972, 0.972]</td><td>0.972 / 0.972 / 0.972</td></tr>
+<tr><td>S1 缺 10 帧 · 均值 (ENS)</td><td>0.989 [0.986, 0.992]</td><td>0.986 / 0.988 / 0.992</td></tr>
+<tr><td>S1 缺 10 帧 · 最差 (ENS)</td><td>0.975 [0.970, 0.981]</td><td>0.975 / 0.970 / 0.981</td></tr>
+<tr><td>S3 p=0.50 (ENS)</td><td>0.970 [0.961, 0.977]</td><td>0.961 / 0.977 / 0.973</td></tr>
+<tr><td>S3 p=0.50 (LSTM)</td><td>0.964 [0.950, 0.973]</td><td>0.950 / 0.969 / 0.973</td></tr>
+<tr><td>噪声 σ=0.30 (ENS)</td><td>0.964 [0.957, 0.973]</td><td>0.963 / 0.957 / 0.973</td></tr>
+<tr><td>图像 patch_torso (ENS)</td><td>0.991 [0.987, 1.000]</td><td>0.987 / 0.987 / 1.000</td></tr>
+</tbody></table>
+
+<h2>8 · S2 图像级退化全表（10 条件，baseline vs 新方法）</h2>
+<table><thead><tr><th>条件</th><th>回答率</th><th>帧覆盖</th><th>基线 RF</th><th>新 RF</th><th>基线 LSTM</th><th>新 LSTM</th><th>基线 ENS</th><th>新 ENS</th></tr></thead><tbody>
+<tr><td>clean</td><td>1.00</td><td>0.961</td><td>0.988</td><td>0.971</td><td>0.977</td><td>1.000</td><td>0.989</td><td>1.000</td></tr>
+<tr><td>bright_0.70</td><td>1.00</td><td>0.961</td><td>1.000</td><td>0.971</td><td>0.977</td><td>1.000</td><td>0.989</td><td>1.000</td></tr>
+<tr><td>bright_0.40</td><td>1.00</td><td>0.961</td><td>1.000</td><td>0.971</td><td>0.989</td><td>1.000</td><td>0.989</td><td>1.000</td></tr>
+<tr><td>bright_0.25</td><td>1.00</td><td>0.960</td><td>1.000</td><td>0.971</td><td>0.989</td><td>1.000</td><td>0.989</td><td>1.000</td></tr>
+<tr><td>blur_1.5</td><td>1.00</td><td>0.960</td><td>0.982</td><td>0.954</td><td>0.989</td><td>0.988</td><td>0.989</td><td>0.988</td></tr>
+<tr><td>blur_3.0</td><td>1.00</td><td>0.960</td><td>0.969</td><td>0.954</td><td>0.974</td><td>0.988</td><td>0.989</td><td>0.988</td></tr>
+<tr><td>blur_5.0</td><td>1.00</td><td>0.961</td><td>0.975</td><td>0.971</td><td>0.974</td><td>0.987</td><td>0.974</td><td>0.971</td></tr>
+<tr><td>patch_torso</td><td>0.99</td><td>0.900</td><td>0.947</td><td>0.946</td><td>0.902</td><td>0.987</td><td>0.934</td><td>0.987</td></tr>
+<tr><td>patch_lower</td><td>1.00</td><td>0.959</td><td>0.971</td><td>0.958</td><td>0.974</td><td>0.988</td><td>0.989</td><td>0.988</td></tr>
+<tr><td>jpeg_15</td><td>1.00</td><td>0.960</td><td>0.982</td><td>0.967</td><td>0.961</td><td>1.000</td><td>0.974</td><td>1.000</td></tr>
+</tbody></table>
+<p class="note">回答率 / 帧覆盖来自冻结的检测+跟踪缓存，与分类器无关，与 A2.1 完全一致；<code>patch_torso</code> 有 1/75 条 clip 无有效帧，故回答率 0.99、覆盖 0.90。</p>
+
+<h2>9 · 对照 A2.1 定下的目标</h2>
+<table><thead><tr><th>目标</th><th>基线</th><th>新方法 (seed 42)</th><th>结论</th></tr></thead><tbody>
+<tr><td>最差缺失格子 ≥ 0.80</td><td>0.566 (left_side, 缺 10 帧, ENS)</td><td>0.975</td><td><span class='ok'>达成</span></td></tr>
+<tr><td>clean 不降（ENS）</td><td>0.989</td><td>1.000</td><td><span class='ok'>达成</span>（RF 单独有 0.971 的小账，§6）</td></tr>
+<tr><td>S1b 不回退</td><td>噪声 σ=0.3 ENS 0.953；RF 0.798</td><td>ENS 0.963；RF 0.832</td><td><span class='ok'>达成</span></td></tr>
+<tr><td>S3 新评测（无基线目标）</td><td>p=0.5: 0.357</td><td>p=0.5: 0.961</td><td><span class='ok'>大幅改善</span></td></tr>
+</tbody></table>
+
+<h2>10 · 下一步</h2>
+<ul>
+<li><b>A2.3</b>：换非 LSTM 时序模型（TCN 或小 Transformer）+ 可见性掩码 + 置信度加权池化，在同一套 S1/S3/S1b/S2 上跟本页结果对比，再决定整合进 live 管线的内容。</li>
+<li><b>环境鲁棒性</b>：按你的要求，等这轮审核完再做（先做轻量组合退化还是真实补录，届时再定）。</li>
+</ul>
+</div></body></html>
