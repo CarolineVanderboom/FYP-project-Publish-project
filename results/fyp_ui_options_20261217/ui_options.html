@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>FYP UI 选型 — 两个方案对比（2026-12-17）</title>
+<style>
+  :root { --bg:#0f1216; --card:#1a1f26; --line:#2c333d; --txt:#e8edf3; --dim:#9aa5b1; --acc:#2dd4bf; --warn:#f59e0b; }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:28px 32px 40px; background:#f4f6f8; color:#1b2430; font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif; }
+  h1 { font-size:22px; margin:0 0 6px; }
+  .sub { color:#5b6775; font-size:13px; margin-bottom:22px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-bottom:22px; }
+  .opt { background:#fff; border:1px solid #dbe1e8; border-radius:12px; padding:16px 16px 14px; box-shadow:0 1px 2px rgba(16,24,40,.04); }
+  .opt h2 { font-size:16px; margin:0 0 4px; }
+  .tag { display:inline-block; font-size:11px; padding:2px 7px; border-radius:99px; margin-left:6px; vertical-align:2px; }
+  .tag.rec { background:#d1fae5; color:#065f46; }
+  .tag.alt { background:#e5e7eb; color:#374151; }
+  .meta { font-size:12px; color:#5b6775; margin-bottom:12px; line-height:1.5; }
+  .frame { border-radius:10px; overflow:hidden; border:1px solid #2c333d; background:var(--bg); color:var(--txt); }
+  .titlebar { height:28px; background:#20262e; display:flex; align-items:center; gap:6px; padding:0 10px; font-size:11px; color:#9aa5b1; }
+  .dot { width:9px; height:9px; border-radius:50%; display:inline-block; }
+  .d1{background:#ff5f57}.d2{background:#febc2e}.d3{background:#28c840}
+  .screen { position:relative; aspect-ratio:16/9; background:radial-gradient(120% 90% at 50% 40%, #2b3440 0%, #141a21 62%, #0c1015 100%); overflow:hidden; }
+  .skeleton { position:absolute; width:210px; height:300px; }
+  .skel-l { left:24%; top:26%; }
+  .skel-r { left:58%; top:30%; transform:scale(.88); }
+  .hud-top { position:absolute; left:0; right:0; top:0; height:36px; background:linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,.25)); display:flex; align-items:center; justify-content:space-between; padding:0 12px; font-size:12px; }
+  .hud-top .l { color:#7ef29a; font-weight:600; }
+  .hud-top .r { color:#c7d0d9; }
+  .ptag { position:absolute; background:rgba(0,0,0,.62); padding:3px 8px; border-radius:5px; font-size:11px; font-weight:600; border-left:3px solid #22c55e; }
+  .p1tag { left:23%; top:21%; color:#d7ffe2; }
+  .p2tag { left:57%; top:25%; color:#ffe8c2; border-left-color:#f59e0b; }
+  .hud-bot { position:absolute; left:0; right:0; bottom:0; height:30px; background:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.78)); display:flex; align-items:center; justify-content:space-between; padding:0 12px; font-size:10.5px; color:#b9c4cf; }
+  /* Option B */
+  .browserbar { height:30px; background:#e9edf2; display:flex; align-items:center; gap:8px; padding:0 10px; font-size:11px; color:#4b5563; }
+  .url { background:#fff; border:1px solid #d5dbe3; border-radius:6px; padding:2px 8px; flex:1; color:#64748b; }
+  .app { display:grid; grid-template-columns:1fr 178px; gap:9px; padding:10px; background:#f7f9fb; }
+  .pane { border-radius:8px; overflow:hidden; border:1px solid #dbe1e8; background:#10151b; }
+  .side { display:flex; flex-direction:column; gap:8px; font-size:11px; }
+  .ctrl { background:#fff; border:1px solid #dbe1e8; border-radius:8px; padding:8px; }
+  .ctrl label { display:block; font-size:10px; color:#6b7280; margin:0 0 3px; }
+  .ctrl select, .ctrl input { width:100%; font-size:10.5px; padding:3px 4px; border:1px solid #cbd5e1; border-radius:5px; margin-bottom:5px; }
+  .btnrow { display:flex; gap:5px; }
+  .btn { flex:1; text-align:center; padding:4px 0; border-radius:5px; font-size:10.5px; font-weight:600; background:#e2e8f0; color:#1e293b; }
+  .btn.primary { background:#0f766e; color:#fff; }
+  .btn.danger { background:#fee2e2; color:#991b1b; }
+  .card { background:#fff; border:1px solid #dbe1e8; border-radius:8px; padding:7px 8px; }
+  .who { display:flex; justify-content:space-between; align-items:center; font-size:10.5px; color:#64748b; margin-bottom:2px; }
+  .who b { color:#111827; font-size:11px; }
+  .act { font-size:12px; font-weight:700; color:#0f172a; margin-bottom:3px; }
+  .bar { height:5px; border-radius:99px; background:#e5e7eb; overflow:hidden; margin-bottom:4px; }
+  .bar > i { display:block; height:100%; background:#0f766e; }
+  .kv { display:grid; grid-template-columns:1fr 1fr; gap:3px 6px; font-size:10px; color:#6b7280; }
+  .kv b { color:#111827; }
+  .legend { font-size:10px; color:#5b6775; margin-top:8px; line-height:1.5; }
+  .legend b { color:#111827; }
+  table { border-collapse:collapse; width:100%; background:#fff; border:1px solid #dbe1e8; border-radius:10px; overflow:hidden; font-size:12.5px; }
+  th, td { padding:9px 12px; border-bottom:1px solid #e5e9ef; text-align:left; vertical-align:top; line-height:1.55; }
+  th { background:#eef2f6; font-size:12px; color:#334155; }
+  tr:last-child td { border-bottom:none; }
+  td.k { width:118px; font-weight:600; color:#334155; background:#fafbfc; }
+  .rec { background:#ecfdf5; }
+  .foot { font-size:12px; color:#5b6775; margin-top:16px; line-height:1.7; }
+  .pill { display:inline-block; background:#eef2ff; color:#3730a3; padding:1px 7px; border-radius:99px; font-size:11px; }
+</style>
+</head>
+<body>
+  <h1>FYP 简单 UI — 两个最省事方案（请你选一个）</h1>
+  <div class="sub">2026-12-17 · 复用现有 <code>live_demo</code> 管线（v8.11），只做显示/控制层，不改检测、特征、模型、阈值。下面两张是界面示意（mockup，不是实拍画面）。</div>
+
+  <div class="grid">
+    <!-- Option A -->
+    <div class="opt">
+      <h2>方案 A：OpenCV 原生窗口（HUD 增强）<span class="tag rec">推荐：最快最稳</span></h2>
+      <div class="meta"><b>技术：</b>Python + OpenCV 窗口 + 键盘快捷键（现管线已有）<br><b>工期：</b>约 1.5–2 天 · <b>新增依赖：</b>无</div>
+      <div class="frame">
+        <div class="titlebar"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span>Live demo [both] — 多人实时识别</div>
+        <div class="screen">
+          <svg class="skeleton skel-l" viewBox="0 0 200 300" fill="none">
+            <g stroke="#22c55e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="100" y1="40" x2="100" y2="55"/>
+              <line x1="100" y1="55" x2="100" y2="150"/>
+              <line x1="100" y1="72" x2="55" y2="92"/><line x1="55" y1="92" x2="38" y2="62"/>
+              <line x1="100" y1="72" x2="145" y2="92"/><line x1="145" y1="92" x2="162" y2="62"/>
+              <line x1="100" y1="150" x2="78" y2="205"/><line x1="78" y1="205" x2="74" y2="265"/>
+              <line x1="100" y1="150" x2="122" y2="205"/><line x1="122" y1="205" x2="126" y2="265"/>
+            </g>
+            <circle cx="100" cy="36" r="12" fill="#22c55e"/>
+            <g fill="#ef4444"><circle cx="38" cy="62" r="6"/><circle cx="162" cy="62" r="6"/></g>
+          </svg>
+          <svg class="skeleton skel-r" viewBox="0 0 200 300" fill="none">
+            <g stroke="#22c55e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="100" y1="40" x2="100" y2="55"/>
+              <line x1="100" y1="55" x2="100" y2="150"/>
+              <line x1="100" y1="72" x2="60" y2="105"/><line x1="60" y1="105" x2="78" y2="52"/>
+              <line x1="100" y1="72" x2="140" y2="105"/><line x1="140" y1="105" x2="122" y2="52"/>
+              <line x1="100" y1="150" x2="82" y2="205"/><line x1="82" y1="205" x2="78" y2="268"/>
+              <line x1="100" y1="150" x2="118" y2="205"/><line x1="118" y1="205" x2="122" y2="268"/>
+            </g>
+            <circle cx="100" cy="36" r="12" fill="#22c55e"/>
+            <g fill="#ef4444"><circle cx="78" cy="52" r="6"/><circle cx="122" cy="52" r="6"/></g>
+          </svg>
+          <div class="hud-top"><span class="l">persons: 2</span><span class="r">(15 fps) RF+LSTM &nbsp;·&nbsp; latency 42 ms</span></div>
+          <div class="ptag p1tag">P1 biceps_curl 86%</div>
+          <div class="ptag p2tag">P2 shoulder_press 74%</div>
+          <div class="hud-bot"><span>SPACE 暂停 &nbsp;·&nbsp; 1 摄像头 &nbsp;·&nbsp; 2 视频 &nbsp;·&nbsp; R 录制 &nbsp;·&nbsp; Q 退出</span><span>frame 0382</span></div>
+        </div>
+      </div>
+      <div class="legend"><b>长这样：</b>仍是当前的黑底骨架窗口，只加顶部状态条（人数 / FPS / 延迟 / 模型）、每人的动作+概率标签（已有）、底部快捷键提示条。摄像头/视频文件用命令行参数或按 <b>1 / 2</b> 切换。</div>
+    </div>
+
+    <!-- Option B -->
+    <div class="opt">
+      <h2>方案 B：本地网页面板（Gradio / Streamlit）<span class="tag alt">更好看，多 2–3 天</span></h2>
+      <div class="meta"><b>技术：</b>Python 起一个本地网页（localhost），OpenCV 取帧推给浏览器<br><b>工期：</b>约 3–5 天 · <b>新增依赖：</b>gradio 或 streamlit（需安装）</div>
+      <div class="frame">
+        <div class="titlebar" style="background:#e9edf2;color:#4b5563"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span><span class="url">http://localhost:7860</span></div>
+        <div class="app">
+          <div class="pane">
+            <div class="screen" style="aspect-ratio:16/10">
+              <svg class="skeleton skel-l" viewBox="0 0 200 300" fill="none" style="left:20%;top:22%;width:150px;height:230px">
+                <g stroke="#22c55e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="100" y1="40" x2="100" y2="55"/><line x1="100" y1="55" x2="100" y2="150"/>
+                  <line x1="100" y1="72" x2="55" y2="92"/><line x1="55" y1="92" x2="38" y2="62"/>
+                  <line x1="100" y1="72" x2="145" y2="92"/><line x1="145" y1="92" x2="162" y2="62"/>
+                  <line x1="100" y1="150" x2="78" y2="205"/><line x1="78" y1="205" x2="74" y2="265"/>
+                  <line x1="100" y1="150" x2="122" y2="205"/><line x1="122" y1="205" x2="126" y2="265"/>
+                </g>
+                <circle cx="100" cy="36" r="12" fill="#22c55e"/>
+                <g fill="#ef4444"><circle cx="38" cy="62" r="6"/><circle cx="162" cy="62" r="6"/></g>
+              </svg>
+              <svg class="skeleton skel-r" viewBox="0 0 200 300" fill="none" style="left:56%;top:26%;width:150px;height:230px">
+                <g stroke="#22c55e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="100" y1="40" x2="100" y2="55"/><line x1="100" y1="55" x2="100" y2="150"/>
+                  <line x1="100" y1="72" x2="60" y2="105"/><line x1="60" y1="105" x2="78" y2="52"/>
+                  <line x1="100" y1="72" x2="140" y2="105"/><line x1="140" y1="105" x2="122" y2="52"/>
+                  <line x1="100" y1="150" x2="82" y2="205"/><line x1="82" y1="205" x2="78" y2="268"/>
+                  <line x1="100" y1="150" x2="118" y2="205"/><line x1="118" y1="205" x2="122" y2="268"/>
+                </g>
+                <circle cx="100" cy="36" r="12" fill="#22c55e"/>
+                <g fill="#ef4444"><circle cx="78" cy="52" r="6"/><circle cx="122" cy="52" r="6"/></g>
+              </svg>
+              <div class="hud-top"><span class="l">Live · 2 persons</span><span class="r">15 fps · 42 ms</span></div>
+            </div>
+          </div>
+          <div class="side">
+            <div class="ctrl">
+              <label>输入源</label>
+              <select><option>摄像头 0</option><option>上传视频…</option></select>
+              <label>模型</label>
+              <select><option>RF + LSTM（集成）</option><option>RF</option><option>LSTM</option></select>
+              <div class="btnrow"><span class="btn primary">开始</span><span class="btn">暂停</span><span class="btn danger">停止</span></div>
+            </div>
+            <div class="card">
+              <div class="who"><b>P1</b><span>● live</span></div>
+              <div class="act">biceps_curl</div>
+              <div class="bar"><i style="width:86%"></i></div>
+              <div class="kv"><span>prob <b>0.86</b></span><span>legs <b>yes</b></span><span>state <b>seg</b></span><span>frame <b>382</b></span></div>
+            </div>
+            <div class="card">
+              <div class="who"><b>P2</b><span>● live</span></div>
+              <div class="act">shoulder_press</div>
+              <div class="bar"><i style="width:74%;background:#b45309"></i></div>
+              <div class="kv"><span>prob <b>0.74</b></span><span>legs <b>off</b></span><span>state <b>seg</b></span><span>frame <b>382</b></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="legend"><b>长这样：</b>浏览器里左边视频 + 骨架，右边下拉框选输入源/模型，按钮开始/暂停/停止，每人一张状态卡（动作、概率条、是否腿出画、帧号）。截图/录屏更适合放进报告。</div>
+    </div>
+  </div>
+
+  <table>
+    <tr><th style="width:118px">对比项</th><th>方案 A：OpenCV 窗口增强</th><th>方案 B：本地网页面板</th></tr>
+    <tr><td class="k">实现方式</td><td>在现有 <code>live_demo.py</code> 上加输入源参数、暂停/录制、顶部/底部信息条；键盘快捷键控制</td><td>新增 <code>ui_app.py</code>，用 Gradio/Streamlit 起 localhost 页面，后台线程跑现有管线并推帧</td></tr>
+    <tr><td class="k">新增依赖</td><td>无（cv2 / numpy 已有）</td><td>需 <code>pip install gradio</code> 或 streamlit</td></tr>
+    <tr><td class="k">工作量</td><td>约 1.5–2 天（含录制演示）</td><td>约 3–5 天（含流式刷新调试、安装依赖、录制）</td></tr>
+    <tr><td class="k">优点</td><td>零风险、与现有实时性能一致（~15 fps 特征帧）；改完立刻能跑；录屏简单</td><td>界面更像“产品”；按钮/下拉框/卡片清晰；多人状态卡适合报告截图；以后加图表方便</td></tr>
+    <tr><td class="k">缺点</td><td>观感偏工程/朴素；没有真正按钮，靠快捷键；不能拖时间轴</td><td>浏览器推流有延迟/掉帧风险；多一个依赖与线程模型；截止前调试成本更高</td></tr>
+    <tr><td class="k">适合</td><td>先把 FYP 交付物做出来、稳定演示、时间优先</td><td>如果你/Asad 希望界面“看起来像个 App”，且愿意多花 2–3 天</td></tr>
+  </table>
+
+  <div class="foot">
+    <b>我的建议：</b>选 <b>A</b> 先把 FYP 的 UI 交付物稳稳拿到（A1.2 + A1.3 一共 3–4 天搞定）；如果之后时间允许、或 Asad 明确想要更像“软件界面”的展示，再在 A 的基础上套一层 B 的网页皮，管线完全不用改。<br>
+    你回复 <b>A</b> 或 <b>B</b>（或“A + 以后再说 B”），我就开始 A1.2 的实现。
+  </div>
+</body>
+</html>
