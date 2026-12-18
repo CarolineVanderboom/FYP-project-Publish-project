@@ -1,0 +1,11192 @@
+{
+ "clean": {
+  "RF": {
+   "accuracy": 0.9733333333333334,
+   "macro_f1": 0.9714864010120178,
+   "per_class_recall": [
+    1.0,
+    1.0,
+    0.9230769230769231,
+    0.9375,
+    1.0,
+    1.0
+   ]
+  },
+  "LSTM_mask": {
+   "accuracy": 1.0,
+   "macro_f1": 1.0,
+   "per_class_recall": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "RF+LSTM_mask_fix": {
+   "accuracy": 1.0,
+   "macro_f1": 1.0,
+   "per_class_recall": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "RF+LSTM_mask_w": {
+   "accuracy": 1.0,
+   "macro_f1": 1.0,
+   "per_class_recall": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "RF+TCN_w": {
+   "accuracy": 1.0,
+   "macro_f1": 1.0,
+   "per_class_recall": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  }
+ },
+ "dropout": {
+  "head": {
+   "2": [
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.9714864010120178,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.9714864010120178,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.9714864010120178,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.9714864010120178,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.9714864010120178,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    }
+   ],
+   "5": [
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.9714864010120178,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.9714864010120178,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.9714864010120178,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.975136476426799,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.9714864010120178,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    }
+   ],
+   "10": [
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.975136476426799,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.975136476426799,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.975136476426799,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.975136476426799,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.975136476426799,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    }
+   ]
+  },
+  "left_arm": {
+   "2": [
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.9714864010120178,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.9714864010120178,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.9714864010120178,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.9714864010120178,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.9714864010120178,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    }
+   ],
+   "5": [
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.9714864010120178,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.9714864010120178,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.9714864010120178,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 0.9866666666666667,
+      "macro_f1": 0.9888288288288288,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 0.9866666666666667,
+      "macro_f1": 0.9888288288288288,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 0.9866666666666667,
+      "macro_f1": 0.9888288288288288,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9866666666666667,
+      "macro_f1": 0.9848197343453511,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9866666666666667,
+      "macro_f1": 0.9848197343453511,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    }
+   ],
+   "10": [
+    {
+     "RF": {
+      "accuracy": 0.9866666666666667,
+      "macro_f1": 0.9848197343453511,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9866666666666667,
+      "macro_f1": 0.9848197343453511,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 0.9866666666666667,
+      "macro_f1": 0.9848197343453511,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9866666666666667,
+      "macro_f1": 0.9848197343453511,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 0.9866666666666667,
+      "macro_f1": 0.9848197343453511,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.9714864010120178,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 0.9866666666666667,
+      "macro_f1": 0.9888288288288288,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 0.9866666666666667,
+      "macro_f1": 0.9888288288288288,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 0.9866666666666667,
+      "macro_f1": 0.9888288288288288,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9866666666666667,
+      "macro_f1": 0.9848197343453511,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 0.9866666666666667,
+      "macro_f1": 0.9848197343453511,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     }
+    }
+   ]
+  },
+  "right_arm": {
+   "2": [
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.9714864010120178,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.9714864010120178,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.9714864010120178,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.9714864010120178,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.9714864010120178,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    }
+   ],
+   "5": [
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.9714864010120178,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.9714864010120178,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.9714864010120178,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.975136476426799,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.9714864010120178,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    }
+   ],
+   "10": [
+    {
+     "RF": {
+      "accuracy": 0.9866666666666667,
+      "macro_f1": 0.9884508164078056,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9866666666666667,
+      "macro_f1": 0.9884508164078056,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9866666666666667,
+      "macro_f1": 0.9884508164078056,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9866666666666667,
+      "macro_f1": 0.9884508164078056,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.975136476426799,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    }
+   ]
+  },
+  "left_leg": {
+   "2": [
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.9714864010120178,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.9714864010120178,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.9714864010120178,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.9714864010120178,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.9714864010120178,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    }
+   ],
+   "5": [
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.9714864010120178,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.9714864010120178,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.9714864010120178,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.9714864010120178,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.9714864010120178,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    }
+   ],
+   "10": [
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.9714864010120178,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.9714864010120178,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.9714864010120178,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.9714864010120178,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.9714864010120178,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    }
+   ]
+  },
+  "right_leg": {
+   "2": [
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.9714864010120178,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.9714864010120178,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.9714864010120178,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.9714864010120178,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.9714864010120178,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    }
+   ],
+   "5": [
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.9714864010120178,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.9714864010120178,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.9714864010120178,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.9714864010120178,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.9714864010120178,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    }
+   ],
+   "10": [
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.9714864010120178,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.9714864010120178,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.9714864010120178,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.9714864010120178,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.9714864010120178,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    }
+   ]
+  },
+  "left_side": {
+   "2": [
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.9714864010120178,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.9714864010120178,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.9714864010120178,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 0.9866666666666667,
+      "macro_f1": 0.9888288288288288,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9866666666666667,
+      "macro_f1": 0.9848197343453511,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.9714864010120178,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    }
+   ],
+   "5": [
+    {
+     "RF": {
+      "accuracy": 0.9866666666666667,
+      "macro_f1": 0.9848197343453511,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.9714864010120178,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.9714864010120178,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.9714864010120178,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 0.9866666666666667,
+      "macro_f1": 0.9888288288288288,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 0.9866666666666667,
+      "macro_f1": 0.9888288288288288,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 0.9866666666666667,
+      "macro_f1": 0.9888288288288288,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9866666666666667,
+      "macro_f1": 0.9848197343453511,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    }
+   ],
+   "10": [
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.9714864010120178,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 0.9866666666666667,
+      "macro_f1": 0.9888288288288288,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 0.9866666666666667,
+      "macro_f1": 0.9888288288288288,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 0.9866666666666667,
+      "macro_f1": 0.9888288288288288,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9866666666666667,
+      "macro_f1": 0.9848197343453511,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9866666666666667,
+      "macro_f1": 0.9848197343453511,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9866666666666667,
+      "macro_f1": 0.9848197343453511,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 0.9866666666666667,
+      "macro_f1": 0.9888288288288288,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 0.9866666666666667,
+      "macro_f1": 0.9888288288288288,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 0.9866666666666667,
+      "macro_f1": 0.9888288288288288,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.9714864010120178,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 0.9866666666666667,
+      "macro_f1": 0.9888288288288288,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 0.9866666666666667,
+      "macro_f1": 0.9888288288288288,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 0.9866666666666667,
+      "macro_f1": 0.9888288288288288,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    }
+   ]
+  },
+  "right_side": {
+   "2": [
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.9714864010120178,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.9714864010120178,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.9714864010120178,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.9714864010120178,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.9714864010120178,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    }
+   ],
+   "5": [
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.975136476426799,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.975136476426799,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.9714864010120178,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.9714864010120178,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9866666666666667,
+      "macro_f1": 0.9848197343453511,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    }
+   ],
+   "10": [
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.975136476426799,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9866666666666667,
+      "macro_f1": 0.9884508164078056,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9733333333333334,
+      "macro_f1": 0.975136476426799,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       0.9230769230769231,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9866666666666667,
+      "macro_f1": 0.9884508164078056,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    },
+    {
+     "RF": {
+      "accuracy": 0.9866666666666667,
+      "macro_f1": 0.9848197343453511,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       0.9375,
+       1.0,
+       1.0
+      ]
+     },
+     "LSTM_mask": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_fix": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+LSTM_mask_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     },
+     "RF+TCN_w": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "per_class_recall": [
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0,
+       1.0
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "noise": {
+  "0.02": [
+   {
+    "RF": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9714864010120178,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "LSTM_mask": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_fix": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+TCN_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   {
+    "RF": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9714864010120178,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "LSTM_mask": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_fix": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+TCN_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   {
+    "RF": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9714864010120178,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "LSTM_mask": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_fix": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+TCN_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   {
+    "RF": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9714864010120178,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "LSTM_mask": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_fix": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+TCN_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   {
+    "RF": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9714864010120178,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "LSTM_mask": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_fix": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+TCN_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   }
+  ],
+  "0.05": [
+   {
+    "RF": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9714864010120178,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "LSTM_mask": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_fix": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+TCN_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   {
+    "RF": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.975136476426799,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "LSTM_mask": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_fix": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+TCN_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   {
+    "RF": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9714864010120178,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "LSTM_mask": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_fix": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+TCN_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   {
+    "RF": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.975136476426799,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "LSTM_mask": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_fix": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+TCN_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   {
+    "RF": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9714864010120178,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "LSTM_mask": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_fix": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+TCN_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   }
+  ],
+  "0.1": [
+   {
+    "RF": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.975136476426799,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "LSTM_mask": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_fix": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+TCN_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   {
+    "RF": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9714864010120178,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "LSTM_mask": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_fix": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+TCN_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   {
+    "RF": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9714864010120178,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "LSTM_mask": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_fix": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+TCN_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   {
+    "RF": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.975136476426799,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "LSTM_mask": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_fix": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+TCN_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   {
+    "RF": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.975136476426799,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "LSTM_mask": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_fix": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+TCN_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   }
+  ],
+  "0.2": [
+   {
+    "RF": {
+     "accuracy": 0.9333333333333333,
+     "macro_f1": 0.9206456043956045,
+     "per_class_recall": [
+      0.625,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "LSTM_mask": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9884508164078056,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_fix": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9884508164078056,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_w": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9884508164078056,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+TCN_w": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9827160493827161,
+     "per_class_recall": [
+      0.875,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   {
+    "RF": {
+     "accuracy": 0.96,
+     "macro_f1": 0.9583273596176821,
+     "per_class_recall": [
+      0.875,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "LSTM_mask": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_fix": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+TCN_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   {
+    "RF": {
+     "accuracy": 0.9333333333333333,
+     "macro_f1": 0.9212017612017611,
+     "per_class_recall": [
+      0.625,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "LSTM_mask": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9838383838383838,
+     "per_class_recall": [
+      0.875,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_fix": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+TCN_w": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9716077828981055,
+     "per_class_recall": [
+      0.875,
+      1.0,
+      1.0,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   {
+    "RF": {
+     "accuracy": 0.96,
+     "macro_f1": 0.9535727527941099,
+     "per_class_recall": [
+      0.75,
+      1.0,
+      1.0,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "LSTM_mask": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9722993827160494,
+     "per_class_recall": [
+      0.875,
+      1.0,
+      1.0,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_fix": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9722993827160494,
+     "per_class_recall": [
+      0.875,
+      1.0,
+      1.0,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_w": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9722993827160494,
+     "per_class_recall": [
+      0.875,
+      1.0,
+      1.0,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+TCN_w": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9884508164078056,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   {
+    "RF": {
+     "accuracy": 0.96,
+     "macro_f1": 0.9589850427350427,
+     "per_class_recall": [
+      0.875,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "LSTM_mask": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9838383838383838,
+     "per_class_recall": [
+      0.875,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_fix": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9838383838383838,
+     "per_class_recall": [
+      0.875,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_w": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9838383838383838,
+     "per_class_recall": [
+      0.875,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+TCN_w": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9716077828981055,
+     "per_class_recall": [
+      0.875,
+      1.0,
+      1.0,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    }
+   }
+  ],
+  "0.3": [
+   {
+    "RF": {
+     "accuracy": 0.8933333333333333,
+     "macro_f1": 0.8462903225806452,
+     "per_class_recall": [
+      0.25,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "LSTM_mask": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9838383838383838,
+     "per_class_recall": [
+      0.875,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_fix": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9838383838383838,
+     "per_class_recall": [
+      0.875,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_w": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9838383838383838,
+     "per_class_recall": [
+      0.875,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+TCN_w": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9884508164078056,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   {
+    "RF": {
+     "accuracy": 0.88,
+     "macro_f1": 0.8128728141631368,
+     "per_class_recall": [
+      0.125,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "LSTM_mask": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9663865546218487,
+     "per_class_recall": [
+      0.75,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_fix": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9649671316337983,
+     "per_class_recall": [
+      0.75,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_w": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9649671316337983,
+     "per_class_recall": [
+      0.75,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+TCN_w": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9642857142857143,
+     "per_class_recall": [
+      0.75,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   {
+    "RF": {
+     "accuracy": 0.8666666666666667,
+     "macro_f1": 0.7707954545454546,
+     "per_class_recall": [
+      0.0,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "LSTM_mask": {
+     "accuracy": 0.96,
+     "macro_f1": 0.9455617004636613,
+     "per_class_recall": [
+      0.625,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_fix": {
+     "accuracy": 0.96,
+     "macro_f1": 0.9455617004636613,
+     "per_class_recall": [
+      0.625,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_w": {
+     "accuracy": 0.96,
+     "macro_f1": 0.9455617004636613,
+     "per_class_recall": [
+      0.625,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+TCN_w": {
+     "accuracy": 0.96,
+     "macro_f1": 0.9442970822281168,
+     "per_class_recall": [
+      0.625,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   {
+    "RF": {
+     "accuracy": 0.9066666666666666,
+     "macro_f1": 0.8736886102403343,
+     "per_class_recall": [
+      0.375,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "LSTM_mask": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9884508164078056,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_fix": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9884508164078056,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_w": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9884508164078056,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+TCN_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   {
+    "RF": {
+     "accuracy": 0.8666666666666667,
+     "macro_f1": 0.772270714737508,
+     "per_class_recall": [
+      0.0,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "LSTM_mask": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9716077828981055,
+     "per_class_recall": [
+      0.875,
+      1.0,
+      1.0,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_fix": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9716077828981055,
+     "per_class_recall": [
+      0.875,
+      1.0,
+      1.0,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_w": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9716077828981055,
+     "per_class_recall": [
+      0.875,
+      1.0,
+      1.0,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+TCN_w": {
+     "accuracy": 0.9466666666666667,
+     "macro_f1": 0.9338804155614501,
+     "per_class_recall": [
+      0.625,
+      1.0,
+      1.0,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    }
+   }
+  ]
+ },
+ "outlier": {
+  "0.02": [
+   {
+    "RF": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9714864010120178,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "LSTM_mask": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_fix": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+TCN_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   {
+    "RF": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9714864010120178,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "LSTM_mask": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_fix": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+TCN_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   {
+    "RF": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9714864010120178,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "LSTM_mask": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9838383838383838,
+     "per_class_recall": [
+      0.875,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_fix": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+TCN_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   {
+    "RF": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9714864010120178,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "LSTM_mask": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_fix": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+TCN_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   {
+    "RF": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9714864010120178,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "LSTM_mask": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_fix": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+TCN_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   }
+  ],
+  "0.05": [
+   {
+    "RF": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9714864010120178,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "LSTM_mask": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9838383838383838,
+     "per_class_recall": [
+      0.875,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_fix": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9838383838383838,
+     "per_class_recall": [
+      0.875,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_w": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9838383838383838,
+     "per_class_recall": [
+      0.875,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+TCN_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   {
+    "RF": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9714864010120178,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "LSTM_mask": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_fix": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+TCN_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   {
+    "RF": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9714864010120178,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "LSTM_mask": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.96875,
+     "per_class_recall": [
+      0.875,
+      1.0,
+      1.0,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_fix": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9848197343453511,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_w": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9848197343453511,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+TCN_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   {
+    "RF": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9714864010120178,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "LSTM_mask": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9838383838383838,
+     "per_class_recall": [
+      0.875,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_fix": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+TCN_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   {
+    "RF": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9714864010120178,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "LSTM_mask": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9663865546218487,
+     "per_class_recall": [
+      0.75,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_fix": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+TCN_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   }
+  ],
+  "0.1": [
+   {
+    "RF": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9714864010120178,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "LSTM_mask": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9722993827160494,
+     "per_class_recall": [
+      0.875,
+      1.0,
+      1.0,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_fix": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9884508164078056,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_w": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9884508164078056,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+TCN_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   {
+    "RF": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9714864010120178,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "LSTM_mask": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9838383838383838,
+     "per_class_recall": [
+      0.875,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_fix": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+TCN_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   {
+    "RF": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9714864010120178,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "LSTM_mask": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9663865546218487,
+     "per_class_recall": [
+      0.75,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_fix": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9838383838383838,
+     "per_class_recall": [
+      0.875,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_w": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9838383838383838,
+     "per_class_recall": [
+      0.875,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+TCN_w": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9642857142857143,
+     "per_class_recall": [
+      0.75,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   {
+    "RF": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9714864010120178,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "LSTM_mask": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9838383838383838,
+     "per_class_recall": [
+      0.875,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_fix": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+TCN_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   {
+    "RF": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9714864010120178,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "LSTM_mask": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9663865546218487,
+     "per_class_recall": [
+      0.75,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_fix": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+TCN_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   }
+  ],
+  "0.2": [
+   {
+    "RF": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9714864010120178,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "LSTM_mask": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9663865546218487,
+     "per_class_recall": [
+      0.75,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_fix": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9838383838383838,
+     "per_class_recall": [
+      0.875,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_w": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9838383838383838,
+     "per_class_recall": [
+      0.875,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+TCN_w": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9642857142857143,
+     "per_class_recall": [
+      0.75,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   {
+    "RF": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9714864010120178,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "LSTM_mask": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_fix": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+TCN_w": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9642857142857143,
+     "per_class_recall": [
+      0.75,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   {
+    "RF": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.975136476426799,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "LSTM_mask": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9649671316337983,
+     "per_class_recall": [
+      0.75,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_fix": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9827160493827161,
+     "per_class_recall": [
+      0.875,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_w": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9827160493827161,
+     "per_class_recall": [
+      0.875,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+TCN_w": {
+     "accuracy": 0.96,
+     "macro_f1": 0.9535727527941099,
+     "per_class_recall": [
+      0.75,
+      1.0,
+      1.0,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   {
+    "RF": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9714864010120178,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "LSTM_mask": {
+     "accuracy": 0.96,
+     "macro_f1": 0.9472527472527471,
+     "per_class_recall": [
+      0.625,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_fix": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9663865546218487,
+     "per_class_recall": [
+      0.75,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_w": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9663865546218487,
+     "per_class_recall": [
+      0.75,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+TCN_w": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9827160493827161,
+     "per_class_recall": [
+      0.875,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   {
+    "RF": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.975136476426799,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "LSTM_mask": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_fix": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+TCN_w": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9884508164078056,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    }
+   }
+  ]
+ },
+ "random_joint": {
+  "0.1": [
+   {
+    "RF": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9848197343453511,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "LSTM_mask": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_fix": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+TCN_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   {
+    "RF": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9848197343453511,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "LSTM_mask": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_fix": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+TCN_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   {
+    "RF": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9714864010120178,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "LSTM_mask": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9848197343453511,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_fix": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9848197343453511,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_w": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9848197343453511,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+TCN_w": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9884508164078056,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   {
+    "RF": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9714864010120178,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "LSTM_mask": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_fix": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+TCN_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   {
+    "RF": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9714864010120178,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "LSTM_mask": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9838383838383838,
+     "per_class_recall": [
+      0.875,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_fix": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+TCN_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   }
+  ],
+  "0.25": [
+   {
+    "RF": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "LSTM_mask": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_fix": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+TCN_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   {
+    "RF": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9714864010120178,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "LSTM_mask": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9884508164078056,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_fix": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9848197343453511,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_w": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9848197343453511,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+TCN_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   {
+    "RF": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9884508164078056,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "LSTM_mask": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_fix": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+TCN_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   {
+    "RF": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9884508164078056,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "LSTM_mask": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9884508164078056,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_fix": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9884508164078056,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_w": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9884508164078056,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+TCN_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   {
+    "RF": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9714864010120178,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "LSTM_mask": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_fix": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+TCN_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   }
+  ],
+  "0.5": [
+   {
+    "RF": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9884508164078056,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "LSTM_mask": {
+     "accuracy": 0.96,
+     "macro_f1": 0.9575788288288288,
+     "per_class_recall": [
+      0.875,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_fix": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9736485631741799,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_w": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9884508164078056,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+TCN_w": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9884508164078056,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   {
+    "RF": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9884508164078056,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "LSTM_mask": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9848197343453511,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_fix": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9848197343453511,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_w": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9884508164078056,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+TCN_w": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9884508164078056,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   {
+    "RF": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9884508164078056,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "LSTM_mask": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9722993827160494,
+     "per_class_recall": [
+      0.875,
+      1.0,
+      1.0,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_fix": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9722993827160494,
+     "per_class_recall": [
+      0.875,
+      1.0,
+      1.0,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_w": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9884508164078056,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+TCN_w": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9884508164078056,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   {
+    "RF": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9884508164078056,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "LSTM_mask": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.96875,
+     "per_class_recall": [
+      0.875,
+      1.0,
+      1.0,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_fix": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9848197343453511,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_w": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9884508164078056,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+TCN_w": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9884508164078056,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   {
+    "RF": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9884508164078056,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "LSTM_mask": {
+     "accuracy": 0.96,
+     "macro_f1": 0.9603152298408465,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.8461538461538461,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_fix": {
+     "accuracy": 0.96,
+     "macro_f1": 0.9603152298408465,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.8461538461538461,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+LSTM_mask_w": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9884508164078056,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    },
+    "RF+TCN_w": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9884508164078056,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      0.9375,
+      1.0,
+      1.0
+     ]
+    }
+   }
+  ]
+ },
+ "image": {
+  "clean": {
+   "n_clips": 75,
+   "n_verdict": 75,
+   "answer_rate": 1.0,
+   "frame_coverage": 0.9605103280680437,
+   "models": {
+    "RF": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9714864010120178,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.9733333333333334,
+     "macro_f1_unanswered_as_error": 0.9714864010120178
+    },
+    "LSTM_mask": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0
+    },
+    "RF+LSTM_mask_fix": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0
+    },
+    "RF+LSTM_mask_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0
+    },
+    "RF+TCN_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0
+    }
+   }
+  },
+  "bright_0.70": {
+   "n_clips": 75,
+   "n_verdict": 75,
+   "answer_rate": 1.0,
+   "frame_coverage": 0.9611178614823815,
+   "models": {
+    "RF": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9714864010120178,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.9733333333333334,
+     "macro_f1_unanswered_as_error": 0.9714864010120178
+    },
+    "LSTM_mask": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0
+    },
+    "RF+LSTM_mask_fix": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0
+    },
+    "RF+LSTM_mask_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0
+    },
+    "RF+TCN_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0
+    }
+   }
+  },
+  "bright_0.40": {
+   "n_clips": 75,
+   "n_verdict": 75,
+   "answer_rate": 1.0,
+   "frame_coverage": 0.9605103280680437,
+   "models": {
+    "RF": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9714864010120178,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.9733333333333334,
+     "macro_f1_unanswered_as_error": 0.9714864010120178
+    },
+    "LSTM_mask": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0
+    },
+    "RF+LSTM_mask_fix": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0
+    },
+    "RF+LSTM_mask_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0
+    },
+    "RF+TCN_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0
+    }
+   }
+  },
+  "bright_0.25": {
+   "n_clips": 75,
+   "n_verdict": 75,
+   "answer_rate": 1.0,
+   "frame_coverage": 0.959902794653706,
+   "models": {
+    "RF": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9714864010120178,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.9733333333333334,
+     "macro_f1_unanswered_as_error": 0.9714864010120178
+    },
+    "LSTM_mask": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0
+    },
+    "RF+LSTM_mask_fix": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0
+    },
+    "RF+LSTM_mask_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0
+    },
+    "RF+TCN_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0
+    }
+   }
+  },
+  "blur_1.5": {
+   "n_clips": 75,
+   "n_verdict": 75,
+   "answer_rate": 1.0,
+   "frame_coverage": 0.959902794653706,
+   "models": {
+    "RF": {
+     "accuracy": 0.96,
+     "macro_f1": 0.9542214437470605,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      1.0,
+      0.875
+     ],
+     "accuracy_unanswered_as_error": 0.96,
+     "macro_f1_unanswered_as_error": 0.9542214437470605
+    },
+    "LSTM_mask": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0
+    },
+    "RF+LSTM_mask_fix": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0
+    },
+    "RF+LSTM_mask_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0
+    },
+    "RF+TCN_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0
+    }
+   }
+  },
+  "blur_3.0": {
+   "n_clips": 75,
+   "n_verdict": 75,
+   "answer_rate": 1.0,
+   "frame_coverage": 0.9595990279465371,
+   "models": {
+    "RF": {
+     "accuracy": 0.96,
+     "macro_f1": 0.9542214437470605,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      1.0,
+      0.875
+     ],
+     "accuracy_unanswered_as_error": 0.96,
+     "macro_f1_unanswered_as_error": 0.9542214437470605
+    },
+    "LSTM_mask": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0
+    },
+    "RF+LSTM_mask_fix": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0
+    },
+    "RF+LSTM_mask_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0
+    },
+    "RF+TCN_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0
+    }
+   }
+  },
+  "blur_5.0": {
+   "n_clips": 75,
+   "n_verdict": 75,
+   "answer_rate": 1.0,
+   "frame_coverage": 0.9605103280680437,
+   "models": {
+    "RF": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9714864010120178,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.9733333333333334,
+     "macro_f1_unanswered_as_error": 0.9714864010120178
+    },
+    "LSTM_mask": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0
+    },
+    "RF+LSTM_mask_fix": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0
+    },
+    "RF+LSTM_mask_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0
+    },
+    "RF+TCN_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0
+    }
+   }
+  },
+  "patch_torso": {
+   "n_clips": 75,
+   "n_verdict": 74,
+   "answer_rate": 0.9866666666666667,
+   "frame_coverage": 0.8997569866342648,
+   "models": {
+    "RF": {
+     "accuracy": 0.9459459459459459,
+     "macro_f1": 0.9472944372944373,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      0.8666666666666667,
+      1.0,
+      0.875
+     ],
+     "accuracy_unanswered_as_error": 0.9333333333333333,
+     "macro_f1_unanswered_as_error": 0.9419578198888544
+    },
+    "LSTM_mask": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.9866666666666667,
+     "macro_f1_unanswered_as_error": 0.9946236559139785
+    },
+    "RF+LSTM_mask_fix": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.9866666666666667,
+     "macro_f1_unanswered_as_error": 0.9946236559139785
+    },
+    "RF+LSTM_mask_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.9866666666666667,
+     "macro_f1_unanswered_as_error": 0.9946236559139785
+    },
+    "RF+TCN_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.9866666666666667,
+     "macro_f1_unanswered_as_error": 0.9946236559139785
+    }
+   }
+  },
+  "patch_lower": {
+   "n_clips": 75,
+   "n_verdict": 75,
+   "answer_rate": 1.0,
+   "frame_coverage": 0.9592952612393681,
+   "models": {
+    "RF": {
+     "accuracy": 0.96,
+     "macro_f1": 0.9578715191618418,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      1.0,
+      0.875
+     ],
+     "accuracy_unanswered_as_error": 0.96,
+     "macro_f1_unanswered_as_error": 0.9578715191618418
+    },
+    "LSTM_mask": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0
+    },
+    "RF+LSTM_mask_fix": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0
+    },
+    "RF+LSTM_mask_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0
+    },
+    "RF+TCN_w": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9884508164078056,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      0.9375,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.9866666666666667,
+     "macro_f1_unanswered_as_error": 0.9884508164078056
+    }
+   }
+  },
+  "jpeg_15": {
+   "n_clips": 75,
+   "n_verdict": 75,
+   "answer_rate": 1.0,
+   "frame_coverage": 0.959902794653706,
+   "models": {
+    "RF": {
+     "accuracy": 0.96,
+     "macro_f1": 0.9542214437470605,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      1.0,
+      0.875
+     ],
+     "accuracy_unanswered_as_error": 0.96,
+     "macro_f1_unanswered_as_error": 0.9542214437470605
+    },
+    "LSTM_mask": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0
+    },
+    "RF+LSTM_mask_fix": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0
+    },
+    "RF+LSTM_mask_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0
+    },
+    "RF+TCN_w": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0
+    }
+   }
+  }
+ },
+ "meta": {
+  "tag": "seedavg",
+  "seed": "seed42+43+44",
+  "n_test": 75,
+  "n_train": 225,
+  "classes": [
+   "standing",
+   "arms_raised",
+   "squat",
+   "biceps_curl",
+   "shoulder_press",
+   "jumping_jack"
+  ],
+  "schemes": [
+   "RF",
+   "LSTM_mask",
+   "RF+LSTM_mask_fix",
+   "RF+LSTM_mask_w",
+   "RF+TCN_w"
+  ],
+  "protocol": "same 75 test clips & suite as A2.1/A2.2/A2.3; eval_A2_2.evaluate_bundle",
+  "seeds": [
+   42,
+   43,
+   44
+  ],
+  "fusion": "w_rf(m)=0.5+0.5*clip((m-0.30)/0.20)"
+ }
+}

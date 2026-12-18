@@ -1,0 +1,36 @@
+{
+ "latency_ms": {
+  "rf_seed42": 14.5,
+  "lstm_mask_seed42": 0.3,
+  "fusion_seed42": 16.0,
+  "fusion_3seed": 46.4
+ },
+ "ui_smoke": {
+  "source": "results/ui_recordings/review_reel.mp4",
+  "model_name": "RF+LSTM_mask(missing-adaptive,seed42)",
+  "command": ".venv/bin/python activity_demo/ui_demo.py --model missing --source results/ui_recordings/review_reel.mp4 --no-window --debug",
+  "segments": [
+   {
+    "verdict": "standing",
+    "prob": 0.607,
+    "T": 23,
+    "raw": "standing"
+   },
+   {
+    "verdict": "arms_raised",
+    "prob": 0.988,
+    "T": 21,
+    "raw": "arms_raised"
+   },
+   {
+    "verdict": "jumping_jack",
+    "prob": 0.936,
+    "T": 29,
+    "raw": "jumping_jack"
+   }
+  ],
+  "note": "review_reel (6 clips concatenated): cut-reset drops 3 boundary segments (same with --model both: 3 segments). Both model: standing .617 / arms_raised .792 / jumping_jack .896; missing-adaptive: .607 / .988 / .936."
+ },
+ "benchmark": "median ms/window, batch=1, CPU, torch threads=5; fusion_seed42 = RF(seed42)+LSTM_mask(seed42); fusion_3seed = planted 3-seed averaged; measured 2026-12-18",
+ "date": "2026-12-18"
+}

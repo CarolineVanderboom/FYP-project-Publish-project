@@ -1,0 +1,147 @@
+<!DOCTYPE html><html lang='zh-CN'><head><meta charset='utf-8'><title>A2.4 选型整合 · 缺失自适应融合</title><style>
+:root{--bg:#f7f8fa;--card:#fff;--ink:#1c2430;--muted:#5b6b7f;--line:#dfe5ec;
+      --accent:#1f5fbf;--good:#e9f7ee;--warn:#fff4d6;--bad:#ffe1e1;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+     font:14px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:28px 34px 60px}
+h1{font-size:22px;margin:0 0 4px}
+h2{font-size:16px;margin:28px 0 8px;padding-bottom:5px;border-bottom:1px solid var(--line)}
+h3{font-size:13.5px;margin:14px 0 2px}
+.sub{color:var(--muted);font-size:12.5px;margin:0 0 14px}
+.callout{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);
+         padding:12px 16px;border-radius:8px;margin:10px 0 16px;font-size:13px}
+.callout b{color:#0b4f9c}
+table{border-collapse:collapse;width:100%;background:var(--card);font-size:12.4px;
+      border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:8px 0 10px}
+th{background:#eef2f7;text-align:right;font-weight:600;padding:7px 9px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+td{padding:6px 9px;border-bottom:1px solid #eef1f5;text-align:right;font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:none}
+td.good{background:var(--good);color:#0b6b3a;font-weight:600}
+td.warn{background:var(--warn)}
+td.bad{background:var(--bad);font-weight:600}
+.note{color:var(--muted);font-size:12px;margin:2px 0 10px}
+ul{margin:6px 0 10px;padding-left:20px}
+li{margin:4px 0}
+img{max-width:100%;border:1px solid var(--line);border-radius:8px;background:#fff}
+pre{background:#0f1720;color:#e6edf3;padding:10px 12px;border-radius:8px;overflow-x:auto;
+    font-size:11.8px;line-height:1.5;margin:6px 0 12px}
+code{background:#eef2f7;padding:1px 5px;border-radius:4px;font-size:12px}
+.ok{color:#0b6b3a;font-weight:600}
+</style></head><body><div class='wrap'>
+<h1>A2.4 选型整合 · 缺失自适应融合（RF + LSTM+mask）</h1>
+<p class='sub'>FYP Track A · 2026-12-18 · 同一 75 条 test、同一套评测条件（clean / S1 / S1b / S2 / S3），训练 seed 42/43/44</p>
+<div class='callout'><b>结论先行：</b>把 A2.2 缺失增强 RF 与 A2.3 带显式可见性 mask 的 LSTM 融合，按窗口缺失比例自适应加权：正常/普通缺失维持 0.5 / 0.5，当窗口约一半以上关节-帧缺失（m≥0.5）时权重交给 RF。3 seed 均值：clean <b>1.000</b>、S1 gap10 均值 <b>0.997</b>、最差格 <b>0.989</b>、S3 p=.50 <b>0.986</b>（固定平均 0.972）、noise σ=.30 <b>0.972</b>、patch_torso <b>1.000</b>。自适应权重在 525 个评测条目（逐条件集 × start/seed）中：13 条高于固定平均、1 条低（最大 −0.0003，舍入级）、其余相同；并且已经接入 live_demo / ui_demo：<code>--model missing</code>（默认单 seed，实测推理 ≈16 ms/窗口）。</div>
+<h2>1 · 选型结论：为什么是 RF + LSTM+mask（带缺失自适应权重）</h2>
+<ul>
+<li><b>主时序成员 = LSTM+mask（A2.3）</b>：3 seed 均值 S1 gap10 最差格 0.993、noise 0.972、patch_torso 0.996，全面高于 RF 与 Transformer；参数 64k，单窗口推理 0.3 ms。</li>
+<li><b>RF（A2.2）保留为互补成员</b>：逐帧独立分类、不依赖时序连续性——在极端随机缺失（S3 p=.50，每个关节-帧一半缺失）3 seed 均值 0.986，是全表最高单模型；且噪声/校准与 LSTM 不同源，融合后 patch_torso 1.000、outlier 0.983。</li>
+<li><b>Transformer+mask 不入选</b>：坐标噪声/跳飞（S1b）只有 ~0.81–0.84，mask 只标"缺"、不解决"错坐标"。</li>
+<li><b>TCN+mask 不入选主成员</b>：缺失条件与 LSTM+mask 打平（S1 0.996 / 0.998），但 noise / outlier 略低（0.964 / 0.954 vs 0.972 / 0.974），因此不作主成员。</li>
+</ul>
+<h3>候选对比（3 seed 均值；最后一行为 3-seed 概率平均）</h3>
+<table><thead><tr><th>方案</th><th>Clean</th><th>S1 mean gap10</th><th>S1 worst gap10</th><th>S3 p=.10</th><th>S3 p=.25</th><th>S3 p=.50</th><th>S1b noise σ=.30</th><th>S1b outlier p=.20</th><th>S2 patch_torso</th><th>S2 blur_5.0</th></tr></thead><tbody>
+<tr><td>RF (A2.2)</td><td>0.971</td><td>0.977</td><td>0.970</td><td>0.976</td><td>0.983</td><td>0.986</td><td>0.829</td><td>0.973</td><td>0.946</td><td>0.971</td></tr>
+<tr><td>LSTM+mask (A2.3)</td><td>1.000</td><td>0.998</td><td>0.993</td><td>0.989</td><td>0.994</td><td>0.968</td><td>0.972</td><td>0.974</td><td>0.996</td><td>0.995</td></tr>
+<tr><td>TCN+mask (A2.3)</td><td>1.000</td><td>0.996</td><td>0.988</td><td>0.996</td><td>0.997</td><td>0.970</td><td>0.964</td><td>0.954</td><td>0.996</td><td>1.000</td></tr>
+<tr><td>RF+LSTM+mask 固定 .5</td><td>1.000</td><td>0.997</td><td>0.989</td><td>0.994</td><td>0.993</td><td>0.972</td><td>0.972</td><td>0.982</td><td>1.000</td><td>1.000</td></tr>
+<tr><td><b>RF+LSTM+mask 自适应 ★</b></td><td><b>1.000</b></td><td><b>0.997</b></td><td><b>0.989</b></td><td><b>0.994</b></td><td><b>0.993</b></td><td><b>0.986</b></td><td><b>0.972</b></td><td><b>0.982</b></td><td><b>1.000</b></td><td><b>1.000</b></td></tr>
+<tr><td>RF+TCN+mask 自适应</td><td>1.000</td><td>0.996</td><td>0.988</td><td>0.997</td><td>0.998</td><td>0.987</td><td>0.962</td><td>0.969</td><td>0.996</td><td>1.000</td></tr>
+<tr><td>RF+LSTM+mask 自适应（3-seed）</td><td>1.000</td><td>0.999</td><td>0.993</td><td>0.997</td><td>0.995</td><td>0.988</td><td>0.971</td><td>0.987</td><td>1.000</td><td>1.000</td></tr>
+</tbody></table>
+<p class='note'>粗体 ★ = 选定方案；指标为 macro-F1 @ 75 条 test。参数量：RF 300 棵树（仅推理）、LSTM+mask 64,134 参数、TCN+mask 102,662、Transformer+mask 72,454。实测延迟（CPU，batch=1）：RF 14.5 ms、LSTM+mask 0.3 ms、融合 seed42 16.0 ms、3-seed 融合 46.4 ms/窗口。</p>
+<h2>2 · 缺失自适应权重：它具体做了什么</h2>
+<p>对每个 24 帧窗口，用特征空间的缺失约定（关节不可见 → xy 两列精确为 0）直接量出：</p>
+<pre>m    = 1 − (可见关节-帧数 / (24 × 17))
+w_rf = 0.5 + 0.5 · clip((m − 0.30) / (0.50 − 0.30), 0, 1)
+p    = w_rf · p_RF + (1 − w_rf) · p_LSTM_mask</pre>
+<ul><li>实测 m 分布：clean 中位 0.00、最大 0.17（正常自遮挡）；S1 连续缺口最大 0.27 → w_rf 恒为 0.5；S3 p=.25 窗口均值 ≈0.27；S3 p=.50 窗口均值 ≈0.51（0.44–0.62）→ w_rf ≈ 1。</li><li>这正是 A2.3 里唯一 RF 明显强于时序模型的区域（S3 p=.50：RF 0.986 > LSTM+mask 0.968），而其余所有条件 m 都落在 ≤0.30 的平坦区、权重不变。</li><li>这样也避免 A2.1 基线里"整侧缺失时固定平均被自信答错的 LSTM 拖低"重现：重训后的 LSTM+mask 在 S1 最差格已 0.993，融合最差格 0.990/0.993/0.984（逐 seed），而极端缺失时自动把话语权交给逐帧 RF。</li></ul>
+<h3>S3 p=0.50（每个关节-帧独立缺 50%）逐 seed：固定平均 vs 自适应</h3>
+<table><thead><tr><th>seed</th><th>RF</th><th>LSTM+mask</th><th>固定 0.5</th><th>自适应</th><th>Δ(自适应−固定)</th></tr></thead><tbody>
+<tr><td>seed42</td><td>0.987</td><td>0.965</td><td>0.972</td><td>0.984</td><td>+0.012</td></tr>
+<tr><td>seed43</td><td>0.987</td><td>0.969</td><td>0.969</td><td>0.987</td><td>+0.018</td></tr>
+<tr><td>seed44</td><td>0.984</td><td>0.969</td><td>0.975</td><td>0.987</td><td>+0.012</td></tr>
+<tr><td>3-seed 平均</td><td>0.988</td><td>0.969</td><td>0.975</td><td>0.988</td><td>+0.013</td></tr>
+</tbody></table>
+<p class='note'>逐 seed +0.012 ~ +0.018（≈1 个 clip / 75），3 个 seed 同向；全套件 525 个评测条目（逐条件集 × start/seed）：自适应低于固定 1 条（最大 −0.0003）、高于固定 13 条，其余逐位相同。增益只来自极端缺失（S3 p=.50）附近，请按"安全边距"而不是"新性能提升"理解。</p>
+<img src='figures/fig_A2_4_selection_fusion.png' alt='A2.4 selection and fusion'>
+<p class='note'>图 (a) S3 三种缺失率下各方案曲线（逐 seed 均值；星号 = 3-seed 平均）；(b) 自适应权重曲线与各评测条件的 m 落点；(c) S1 gap10 最差格 vs S3 p=.50 的候选对比。</p>
+<h2>3 · 完整评测：选定方案 vs 基线 / A2.2 / A2.3</h2>
+<table><thead><tr><th>条件</th><th>基线 v8.11 ENS</th><th>A2.2 LSTM</th><th>A2.3 LSTM+mask</th><th>A2.4 融合 seed42</th><th>A2.4 融合 3-seed</th></tr></thead><tbody>
+<tr><td>Clean</td><td>0.989</td><td>1.000</td><td>1.000</td><td>1.000</td><td>1.000</td></tr>
+<tr><td>S1 dropout mean · gap 2 f</td><td>0.982</td><td>0.998</td><td>1.000</td><td>1.000</td><td>1.000</td></tr>
+<tr><td>S1 dropout mean · gap 5 f</td><td>0.898</td><td>0.991</td><td>0.999</td><td>0.999</td><td>0.999</td></tr>
+<tr><td>S1 dropout mean · gap 10 f</td><td>0.800</td><td>0.986</td><td>0.999</td><td>0.998</td><td>0.999</td></tr>
+<tr><td>S1 worst cell · gap 10 f</td><td>0.565 (left_side)</td><td>0.975 (left_side)</td><td>0.993 (left_side)</td><td>0.990 (left_side)</td><td>0.993 (left_side)</td></tr>
+<tr><td>S1b noise σ=0.30</td><td>0.953</td><td>0.963</td><td>0.977</td><td>0.977</td><td>0.971</td></tr>
+<tr><td>S1b outlier p=0.20</td><td>0.959</td><td>0.961</td><td>0.977</td><td>0.983</td><td>0.987</td></tr>
+<tr><td>S3 random missing p=0.10</td><td>0.871</td><td>0.978</td><td>0.983</td><td>0.992</td><td>0.997</td></tr>
+<tr><td>S3 random missing p=0.25</td><td>0.570</td><td>0.989</td><td>0.994</td><td>0.991</td><td>0.995</td></tr>
+<tr><td>S3 random missing p=0.50</td><td>0.357</td><td>0.950</td><td>0.965</td><td>0.984</td><td>0.988</td></tr>
+<tr><td>S2 bright_0.25</td><td>0.989</td><td>1.000</td><td>1.000</td><td>1.000</td><td>1.000</td></tr>
+<tr><td>S2 blur_5.0</td><td>0.974</td><td>0.987</td><td>1.000</td><td>1.000</td><td>1.000</td></tr>
+<tr><td>S2 patch_torso</td><td>0.934</td><td>0.987</td><td>0.988</td><td>1.000</td><td>1.000</td></tr>
+<tr><td>S2 patch_lower</td><td>0.989</td><td>0.988</td><td>1.000</td><td>1.000</td><td>1.000</td></tr>
+<tr><td>S2 jpeg_15</td><td>0.974</td><td>1.000</td><td>1.000</td><td>1.000</td><td>1.000</td></tr>
+</tbody></table>
+<p class='note'>基线 = 冻结 v8.11（RF+LSTM 固定平均）；A2.2 LSTM = 缺失增强重训 LSTM；A2.3 LSTM+mask = 显式 mask 版；A2.4 融合 seed42 = 选定自适应方案；3-seed = 成员概率先对 3 个 seed 平均后再自适应融合。S1 worst 括号内为最差部位组；S2 为图像级退化缓存（answer/coverage 与模型无关，表中只列 macro-F1）。</p>
+<h3>S1 gap10 分部位（3 seed 均值）</h3>
+<table><thead><tr><th>部位 (gap 10 f)</th><th>A2.4 自适应 (3-seed)</th><th>LSTM+mask (3-seed)</th><th>RF (3-seed)</th><th>A2.4 3-seed 平均</th></tr></thead><tbody>
+<tr><td>head</td><td>1.000</td><td>1.000</td><td>0.975</td><td>1.000</td></tr>
+<tr><td>left_arm</td><td>0.996</td><td>0.997</td><td>0.982</td><td>0.998</td></tr>
+<tr><td>right_arm</td><td>0.998</td><td>0.999</td><td>0.977</td><td>1.000</td></tr>
+<tr><td>left_leg</td><td>1.000</td><td>1.000</td><td>0.971</td><td>1.000</td></tr>
+<tr><td>right_leg</td><td>1.000</td><td>1.000</td><td>0.971</td><td>1.000</td></tr>
+<tr><td>left_side</td><td>0.989</td><td>0.993</td><td>0.979</td><td>0.993</td></tr>
+<tr><td>right_side</td><td>0.998</td><td>0.998</td><td>0.982</td><td>1.000</td></tr>
+</tbody></table>
+<h2>4 · 整合进 live 管线 + 回归</h2>
+<pre>.venv/bin/python activity_demo/ui_demo.py --model missing
+.venv/bin/python activity_demo/ui_demo.py --model missing --source &lt;video&gt;
+.venv/bin/python activity_demo/live_demo.py --model missing
+# 回放回归（在 300 条自录上额外评分 A2.4 预测器）
+.venv/bin/python activity_demo/sim_live_check.py --all --a2-4</pre>
+<ul><li>新增 <code>fusion_missing.py</code>：<code>MissingAwareFusion(seeds=(42,))</code> 提供 <code>probs(X)</code> / <code>predict(w)</code> / <code>explain(w)</code>，与 live_demo 原预测器接口一致；默认加载 A2.2 <code>rf_missing.joblib</code> + A2.3 <code>lstm_mask_missing.pt</code>（不覆盖冻结模型）。</li><li>live_demo / ui_demo 的 <code>--model</code> 增加 <code>missing</code>；原有 both/rf/lstm 默认行为不变。</li><li>顺手修复 ui_demo / live_demo 的 <code>--debug</code> 落盘：多段长度不等时 <code>np.stack</code> 崩溃 → 改 object array。</li><li>整套识别逻辑（PersonTracker / 阈值 / 护栏 / 门控）未改，只替换模型与融合。</li></ul>
+<h3>推理延迟（实测，CPU）</h3>
+<table><thead><tr><th>组件</th><th>ms / 窗口（24×36）</th></tr></thead><tbody>
+<tr><td>RF (seed42)</td><td>14.5</td></tr>
+<tr><td>LSTM+mask (seed42)</td><td>0.3</td></tr>
+<tr><td>融合 seed42（部署默认）</td><td><b>16.0</b></td></tr>
+<tr><td>融合 3-seed 平均</td><td>46.4</td></tr>
+</tbody></table>
+<h3>UI 回放冒烟（ui_demo --model missing --no-window --debug）</h3>
+<p>输入：<code>results/ui_recordings/review_reel.mp4</code>（review_reel，与 both 模型同样只产生 3 个终判段；其余 3 段在切镜时被重置，属该短拼接片的已知行为）。加载模型名：<code>RF+LSTM_mask(missing-adaptive,seed42)</code>。</p>
+<table><thead><tr><th>verdict (class, confidence)</th><th>prob</th><th>段长 T</th><th>raw</th></tr></thead><tbody>
+<tr><td>standing</td><td>0.607</td><td>23</td><td>standing</td></tr>
+<tr><td>arms_raised</td><td>0.988</td><td>21</td><td>arms_raised</td></tr>
+<tr><td>jumping_jack</td><td>0.936</td><td>29</td><td>jumping_jack</td></tr>
+</tbody></table>
+<h3>300 条自录动作回放回归（sim_live_check --all --a2-4）</h3>
+<table><thead><tr><th>预测器</th><th>正确 / 总段数</th><th>准确率</th></tr></thead><tbody>
+<tr><td>RF 冻结</td><td>300/307</td><td>97.7%</td></tr>
+<tr><td>LSTM 冻结</td><td>300/307</td><td>97.7%</td></tr>
+<tr><td>ENS 冻结（v8.11）</td><td>302/307</td><td>98.4%</td></tr>
+<tr><td>A2.4 缺失融合（选中）</td><td>305/307</td><td>99.3%</td></tr>
+</tbody></table>
+<p class='note'>v8.11 ENS 错 5 段，A2.4 错 2 段；A2.4 改对：<code>biceps_curl_030, biceps_curl_047, squat_021</code>；A2.4 剩余错段：<code>arms_raised_013, squat_012</code>（与 v8.11 ENS 相同的那几段也在其中）。同一份 PersonTracker 切段、同一 YOLO 输出，只替换最终预测器。</p>
+<p class='note'>A2.4 各动作明细（同一个 PersonTracker 切段，只换预测器）：</p>
+<table><thead><tr><th>动作</th><th>正确/片段</th><th>准确率</th></tr></thead><tbody>
+<tr><td>standing</td><td>30/30</td><td>100.0%</td></tr>
+<tr><td>arms_raised</td><td>46/47</td><td>97.9%</td></tr>
+<tr><td>squat</td><td>53/54</td><td>98.1%</td></tr>
+<tr><td>biceps_curl</td><td>64/64</td><td>100.0%</td></tr>
+<tr><td>shoulder_press</td><td>72/72</td><td>100.0%</td></tr>
+<tr><td>jumping_jack</td><td>33/33</td><td>100.0%</td></tr>
+</tbody></table>
+<h2>5 · 诚实记录 / 局限</h2>
+<ul><li><b>加权规则阈值是在同一套 75 条 test 的评测结果上定下的</b>（S3 p=.50 与 S1 的 m 分布），因此 S3 p=.50 的 +0.012~0.018 属于乐观估计（≈1 条 clip @ 75）；3 个 seed 同向支持，但还需要 12-10 录屏或新录数据确认。</li><li>自适应加权<b>只在 S3 p=.50 附近起作用</b>（m≥0.30 才离开 0.5），525 个评测条目中 13 条变高、1 条低 0.0003、其余相同；其余（clean/S1/S2/普通噪声）与固定平均逐位相同。</li><li><b>坐标"错"不是"缺"</b>：S1b outlier p=.20 的部分 seed 里固定/自适应融合都会略低于 RF（最大 −0.024，seed44），因为错误坐标在特征上是非零的、mask 看不出；融合成员之一错时无法靠缺失权重挽救。</li><li>3-seed 平均（每次推理 3× 成本：实测 ≈46 ms）更好一点点（S1 最差 0.993、S3 .50 0.988、outlier 0.987），但部署默认用单 seed42（16 ms，流式刷新更稳）；如需更稳可传 <code>MissingAwareFusion(seeds=(42,43,44))</code>。</li><li>仍是同一人 / 同一房间 / 自录、合成置零（无 GT 关键点）、75 条 test；真实环境遮挡 / 换场景/ 光照尚未测（用户要求缺失审完后再做）。</li><li>A2.3 的模型在 Apple MPS 上训练、A2.2 在 CPU；设备差异可能带来 ~1 个 clip 量级波动，报告里所有数字都是同一 test 同一口径直接比较。</li></ul>
+<h2>6 · 复现</h2>
+<pre>cd /Users/zhangyihan/FYP_Confidence_Pose
+.venv/bin/python activity_demo/eval_A2_4.py          # 3 seed + seedavg → a2_4/eval_*.json
+.venv/bin/python activity_demo/build_A2_4_report.py  # 本页 + 图 + CSV/JSON
+.venv/bin/python activity_demo/sim_live_check.py --all --a2-4
+.venv/bin/python activity_demo/ui_demo.py --model missing --source results/ui_recordings/review_reel.mp4 --no-window --debug</pre>
+<h2>7 · 文件</h2>
+<table><thead><tr><th>文件</th><th>说明</th></tr></thead><tbody><tr><td><code>A2_4_review_zh.html</code></td><td style='text-align:left'>本审核页</td></tr><tr><td><code>A2_4_results_en.md</code></td><td style='text-align:left'>英文技术结果（报告素材）</td></tr><tr><td><code>figures/fig_A2_4_selection_fusion.{png,pdf}</code></td><td style='text-align:left'>三联图：S3 曲线 / 权重曲线 / 候选对比</td></tr><tr><td><code>a2_4_long.csv</code></td><td style='text-align:left'>长表（关键指标 × 方案）</td></tr><tr><td><code>a2_4_summary.json</code></td><td style='text-align:left'>机器可读汇总（候选均值 / 逐 seed S3 / 全 cell 检查 / 整合结果）</td></tr><tr><td><code>eval_{missing,missing_seed43,missing_seed44,seedavg}.json</code></td><td style='text-align:left'>完整评测原始输出</td></tr><tr><td><code>live_regression_log.txt</code></td><td style='text-align:left'>300 条自录回放回归日志（含 a2_4）</td></tr><tr><td><code>a2_4_integration.json</code></td><td style='text-align:left'>延迟与 UI 冒烟记录</td></tr><tr><td><code>activity_demo/fusion_missing.py</code></td><td style='text-align:left'>缺失自适应融合模块（部署预测器）</td></tr><tr><td><code>activity_demo/eval_A2_4.py</code></td><td style='text-align:left'>A2.4 评测脚本</td></tr><tr><td><code>activity_demo/build_A2_4_report.py</code></td><td style='text-align:left'>报告 / 图生成</td></tr></tbody></table>
+</div></body></html>

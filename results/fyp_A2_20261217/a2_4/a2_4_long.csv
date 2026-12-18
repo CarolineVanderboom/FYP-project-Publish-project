@@ -1,0 +1,43 @@
+model,tag,metric,value
+baseline ENS,baseline,clean,0.9888
+baseline ENS,baseline,S1_mean_L10,0.8
+baseline ENS,baseline,S1_worst_L10,0.5655
+baseline ENS,baseline,S3_p050,0.3571
+baseline ENS,baseline,noise_0.3,0.9534
+baseline ENS,baseline,outlier_0.2,0.9592
+baseline ENS,baseline,patch_torso,0.9341
+A2.2 LSTM,a2_2,clean,1.0
+A2.2 LSTM,a2_2,S1_mean_L10,0.9856
+A2.2 LSTM,a2_2,S1_worst_L10,0.9749
+A2.2 LSTM,a2_2,S3_p050,0.9497
+A2.2 LSTM,a2_2,noise_0.3,0.9632
+A2.2 LSTM,a2_2,outlier_0.2,0.9607
+A2.2 LSTM,a2_2,patch_torso,0.9867
+A2.3 LSTM_mask,a2_3,clean,1.0
+A2.3 LSTM_mask,a2_3,S1_mean_L10,0.9987
+A2.3 LSTM_mask,a2_3,S1_worst_L10,0.9933
+A2.3 LSTM_mask,a2_3,S3_p050,0.9654
+A2.3 LSTM_mask,a2_3,noise_0.3,0.977
+A2.3 LSTM_mask,a2_3,outlier_0.2,0.9773
+A2.3 LSTM_mask,a2_3,patch_torso,0.988
+A2.4 RF+LSTM_mask_w seed42,a2_4_seed42,clean,1.0
+A2.4 RF+LSTM_mask_w seed42,a2_4_seed42,S1_mean_L10,0.9983
+A2.4 RF+LSTM_mask_w seed42,a2_4_seed42,S1_worst_L10,0.9903
+A2.4 RF+LSTM_mask_w seed42,a2_4_seed42,S3_p050,0.9838
+A2.4 RF+LSTM_mask_w seed42,a2_4_seed42,noise_0.3,0.977
+A2.4 RF+LSTM_mask_w seed42,a2_4_seed42,outlier_0.2,0.9833
+A2.4 RF+LSTM_mask_w seed42,a2_4_seed42,patch_torso,1.0
+A2.4 RF+LSTM_mask_fix seed42,a2_4_seed42,clean,1.0
+A2.4 RF+LSTM_mask_fix seed42,a2_4_seed42,S1_mean_L10,0.9983
+A2.4 RF+LSTM_mask_fix seed42,a2_4_seed42,S1_worst_L10,0.9903
+A2.4 RF+LSTM_mask_fix seed42,a2_4_seed42,S3_p050,0.9716
+A2.4 RF+LSTM_mask_fix seed42,a2_4_seed42,noise_0.3,0.977
+A2.4 RF+LSTM_mask_fix seed42,a2_4_seed42,outlier_0.2,0.9833
+A2.4 RF+LSTM_mask_fix seed42,a2_4_seed42,patch_torso,1.0
+A2.4 RF+LSTM_mask_w seedavg,a2_4_seedavg,clean,1.0
+A2.4 RF+LSTM_mask_w seedavg,a2_4_seedavg,S1_mean_L10,0.9987
+A2.4 RF+LSTM_mask_w seedavg,a2_4_seedavg,S1_worst_L10,0.9933
+A2.4 RF+LSTM_mask_w seedavg,a2_4_seedavg,S3_p050,0.9885
+A2.4 RF+LSTM_mask_w seedavg,a2_4_seedavg,noise_0.3,0.9709
+A2.4 RF+LSTM_mask_w seedavg,a2_4_seedavg,outlier_0.2,0.9866
+A2.4 RF+LSTM_mask_w seedavg,a2_4_seedavg,patch_torso,1.0

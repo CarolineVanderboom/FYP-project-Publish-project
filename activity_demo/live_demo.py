@@ -12,6 +12,7 @@ live_demo.py —— 实时多动作识别（给导师现场演示，多人版）
 .venv/bin/python activity_demo/live_demo.py               # RF+LSTM 融合（默认，最稳）
 .venv/bin/python activity_demo/live_demo.py --model rf     # 单 RF（保底）
 .venv/bin/python activity_demo/live_demo.py --model lstm   # 单 LSTM（导师要的时序模型）
+.venv/bin/python activity_demo/live_demo.py --model missing # A2.4：RF+LSTM+mask 缺失自适应融合
 .venv/bin/python activity_demo/live_demo.py --debug        # 终判段落盘 npz（分析误判用）
 
 == 多人设计（2026-12-03 导师钦定的下一个任务）==
@@ -1199,6 +1200,10 @@ def load_predictor(which, n_cls):
         net.load_state_dict(ckpt["state_dict"])
         net.eval()
 
+    if which == "missing":
+        # A2.4：RF(A2.2) + LSTM+mask(A2.3)，按窗口缺失比例自适应加权
+        from fusion_missing import load_missing_aware_predictor
+        return load_missing_aware_predictor()
     if which == "lstm":
         def predict(w):
             with torch.no_grad():
@@ -1349,7 +1354,8 @@ class KeypointGuard:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model", choices=["both", "rf", "lstm"], default="both")
+    ap.add_argument("--model", choices=["both", "rf", "lstm", "missing"],
+                    default="both")
     ap.add_argument("--debug", action="store_true",
                     help="把每个终判段的特征/判定落盘 npz（离线分析 live 误判用）")
     args = ap.parse_args()
@@ -1360,6 +1366,11 @@ def main():
     if args.model in ("rf", "both") and not os.path.exists(MODEL_PATH):
         print("[错误] 没有 RF 模型，先跑 train.py")
         return
+    if args.model == "missing":
+        from fusion_missing import models_available
+        if not models_available():
+            print("[错误] 没有 A2.4 缺失融合模型（先跑 train_missing_aware.py + train_A2_3.py）")
+            return
 
     classes, seq_len = load_classes(args.model)
     predict, model_name = load_predictor(args.model, len(classes))
@@ -1505,7 +1516,8 @@ def main():
         out = os.path.join(HERE, "results",
                            f"live_debug_{time.strftime('%Y%m%d_%H%M%S')}.npz")
         np.savez_compressed(out,
-                            F=np.stack([d["F"] for d in debug_log]),
+                            F=np.array([d["F"].astype(np.float32) for d in debug_log],
+                                       dtype=object),
                             pid=np.array([d["pid"] for d in debug_log]),
                             verdict=np.array([str(d["verdict"]) for d in debug_log]),
                             prob=np.array([d["prob"] for d in debug_log]),

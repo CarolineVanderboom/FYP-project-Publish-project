@@ -184,7 +184,8 @@ def open_source(src):
 # ----------------------------------------------------------------------------
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model", choices=["both", "rf", "lstm"], default="both")
+    ap.add_argument("--model", choices=["both", "rf", "lstm", "missing"],
+                    default="both")
     ap.add_argument("--source", default="0",
                     help="摄像头索引（如 0）或视频文件路径")
     ap.add_argument("--video", default="", help="快捷键 2 用的视频路径（可选）")
@@ -206,6 +207,11 @@ def main():
             os.path.join(HERE, "models", "rf_model.joblib")):
         print("[错误] 没有 RF 模型，先跑 train.py")
         return
+    if args.model == "missing":
+        from fusion_missing import models_available
+        if not models_available():
+            print("[错误] 没有 A2.4 缺失融合模型（先跑 train_missing_aware.py + train_A2_3.py）")
+            return
 
     classes, seq_len = load_classes(args.model)
     predict, model_name = load_predictor(args.model, len(classes))
@@ -519,7 +525,8 @@ def main():
         out = os.path.join(HERE, "results",
                            f"ui_debug_{time.strftime('%Y%m%d_%H%M%S')}.npz")
         np.savez_compressed(out,
-                            F=np.stack([d["F"] for d in debug_log]),
+                            F=np.array([d["F"].astype(np.float32) for d in debug_log],
+                                       dtype=object),
                             pid=np.array([d["pid"] for d in debug_log]),
                             verdict=np.array([str(d["verdict"]) for d in debug_log]),
                             prob=np.array([d["prob"] for d in debug_log]),

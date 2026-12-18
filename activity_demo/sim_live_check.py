@@ -10,6 +10,7 @@ PersonTracker 类（2026-12-03 多人重构后，状态机本体只此一份，
 用法：
   .venv/bin/python activity_demo/sim_live_check.py squat shoulder_press
   .venv/bin/python activity_demo/sim_live_check.py --all
+  .venv/bin/python activity_demo/sim_live_check.py --all --a2-4   # 额外评测 A2.4 缺失融合
 """
 import glob
 import os
@@ -39,7 +40,7 @@ RAW = os.path.join(HERE, "data", "raw_actions")
 MERGE_GATE = True
 
 
-def load_predictors():
+def load_predictors(include_a2_4=False):
     import joblib
     import torch
     from train_lstm import LSTMClassifier
@@ -71,7 +72,13 @@ def load_predictors():
         p = (p1 + p2) / 2.0
         return int(p.argmax()), float(p.max())
 
-    return {"rf": rf, "lstm": lstm, "ens": ens}
+    preds = {"rf": rf, "lstm": lstm, "ens": ens}
+    if include_a2_4:
+        # A2.4：RF(A2.2) + LSTM+mask(A2.3) 缺失自适应加权（--a2-4 可选）
+        from fusion_missing import load_missing_aware_predictor
+        pred, _ = load_missing_aware_predictor()
+        preds["a2_4"] = pred
+    return preds
 
 
 def _noop_predict(w):
@@ -125,11 +132,14 @@ def main():
         if i + 1 < len(argv_rest):
             raw_dir = os.path.join(HERE, argv_rest[i + 1])
         del argv_rest[i:i + 2]
+    include_a2_4 = "--a2-4" in argv_rest
+    if include_a2_4:
+        argv_rest.remove("--a2-4")
     if "--all" in argv_rest or not argv_rest:
         labels = NAMES
     else:
         labels = [a for a in argv_rest if a in NAMES] or ["squat", "shoulder_press"]
-    preds = load_predictors()
+    preds = load_predictors(include_a2_4=include_a2_4)
     backend = make_backend("yolo", model_path=YOLO_PATH)
     print(f"[配置] 状态机 = live_demo.PersonTracker（同一份代码）；数据目录 = {raw_dir}",
           flush=True)

@@ -1,0 +1,318 @@
+{
+ "meta": {
+  "n_test": 75,
+  "n_train": 225,
+  "seeds": [
+   42,
+   43,
+   44
+  ],
+  "fusion": "w_rf(m)=0.5+0.5*clip((m-0.30)/(0.50-0.30),0,1)",
+  "members": [
+   "RF(A2.2,seed42)",
+   "LSTM+mask(A2.3,seed42)"
+  ]
+ },
+ "candidates_3seed_mean": {
+  "RF (A2.2)": {
+   "Clean": 0.9714864010120178,
+   "S1 mean gap10": 0.976921720233601,
+   "S1 worst gap10": 0.9702294879903987,
+   "S3 p=.10": 0.9761729175939592,
+   "S3 p=.25": 0.9827934890403792,
+   "S3 p=.50": 0.9859480914580535,
+   "S1b noise σ=.30": 0.8286124042679747,
+   "S1b outlier p=.20": 0.9729464311779304,
+   "S2 patch_torso": 0.9461948761948763,
+   "S2 blur_5.0": 0.9714864010120178
+  },
+  "LSTM+mask (A2.3)": {
+   "Clean": 1.0,
+   "S1 mean gap10": 0.9981045319101401,
+   "S1 worst gap10": 0.9925286179479729,
+   "S3 p=.10": 0.9887040903101941,
+   "S3 p=.25": 0.9944120380131344,
+   "S3 p=.50": 0.967642760384854,
+   "S1b noise σ=.30": 0.9723883347149304,
+   "S1b outlier p=.20": 0.9744172170391862,
+   "S2 patch_torso": 0.9959856630824372,
+   "S2 blur_5.0": 0.9946127946127946
+  },
+  "TCN+mask (A2.3)": {
+   "Clean": 1.0,
+   "S1 mean gap10": 0.9961239929872124,
+   "S1 worst gap10": 0.9882091522262301,
+   "S3 p=.10": 0.9957973488081016,
+   "S3 p=.25": 0.9970657733423915,
+   "S3 p=.50": 0.9703837668136636,
+   "S1b noise σ=.30": 0.9635073629328503,
+   "S1b outlier p=.20": 0.9542981647913052,
+   "S2 patch_torso": 0.9962762762762764,
+   "S2 blur_5.0": 1.0
+  },
+  "RF+LSTM+mask 固定 .5": {
+   "Clean": 1.0,
+   "S1 mean gap10": 0.997346718604994,
+   "S1 worst gap10": 0.9892492264560576,
+   "S3 p=.10": 0.9939345662339548,
+   "S3 p=.25": 0.9934000203028245,
+   "S3 p=.50": 0.9718462473949506,
+   "S1b noise σ=.30": 0.9716183891421174,
+   "S1b outlier p=.20": 0.9823271589491283,
+   "S2 patch_torso": 1.0,
+   "S2 blur_5.0": 1.0
+  },
+  "RF+LSTM+mask 自适应 ★": {
+   "Clean": 1.0,
+   "S1 mean gap10": 0.997346718604994,
+   "S1 worst gap10": 0.9892492264560576,
+   "S3 p=.10": 0.9939345662339548,
+   "S3 p=.25": 0.9934000203028245,
+   "S3 p=.50": 0.9860141936565086,
+   "S1b noise σ=.30": 0.9716183891421174,
+   "S1b outlier p=.20": 0.9823271589491283,
+   "S2 patch_torso": 1.0,
+   "S2 blur_5.0": 1.0
+  },
+  "RF+TCN+mask 自适应": {
+   "Clean": 1.0,
+   "S1 mean gap10": 0.9964998999156404,
+   "S1 worst gap10": 0.9882091522262301,
+   "S3 p=.10": 0.9969202177087482,
+   "S3 p=.25": 0.9982180367168771,
+   "S3 p=.50": 0.9870262113668186,
+   "S1b noise σ=.30": 0.9621484337961433,
+   "S1b outlier p=.20": 0.9693005697937104,
+   "S2 patch_torso": 0.9962762762762764,
+   "S2 blur_5.0": 1.0
+  },
+  "RF+LSTM+mask 自适应（3-seed）": {
+   "Clean": 1.0,
+   "S1 mean gap10": 0.9987232947232947,
+   "S1 worst gap10": 0.9932972972972973,
+   "S3 p=.10": 0.9969639468690701,
+   "S3 p=.25": 0.9946541101506312,
+   "S3 p=.50": 0.9884508164078056,
+   "S1b noise σ=.30": 0.9708851630483508,
+   "S1b outlier p=.20": 0.9865881975685898,
+   "S2 patch_torso": 1.0,
+   "S2 blur_5.0": 1.0
+  }
+ },
+ "s3_p050_per_seed": {
+  "missing": {
+   "fixed": 0.9716376578530278,
+   "adaptive": 0.9837680968444726
+  },
+  "missing_seed43": {
+   "fixed": 0.9687205554474689,
+   "adaptive": 0.9868041499754024
+  },
+  "missing_seed44": {
+   "fixed": 0.9751805288843556,
+   "adaptive": 0.9874703341496509
+  }
+ },
+ "s3_p050_seedavg": {
+  "fixed": 0.9751805288843556,
+  "adaptive": 0.9884508164078056
+ },
+ "check_all_cells": {
+  "n_cells": 525,
+  "adaptive_less": 1,
+  "adaptive_more": 13
+ },
+ "integration": {
+  "latency_ms": {
+   "rf_seed42": 14.5,
+   "lstm_mask_seed42": 0.3,
+   "fusion_seed42": 16.0,
+   "fusion_3seed": 46.4
+  },
+  "ui_smoke": {
+   "source": "results/ui_recordings/review_reel.mp4",
+   "model_name": "RF+LSTM_mask(missing-adaptive,seed42)",
+   "command": ".venv/bin/python activity_demo/ui_demo.py --model missing --source results/ui_recordings/review_reel.mp4 --no-window --debug",
+   "segments": [
+    {
+     "verdict": "standing",
+     "prob": 0.607,
+     "T": 23,
+     "raw": "standing"
+    },
+    {
+     "verdict": "arms_raised",
+     "prob": 0.988,
+     "T": 21,
+     "raw": "arms_raised"
+    },
+    {
+     "verdict": "jumping_jack",
+     "prob": 0.936,
+     "T": 29,
+     "raw": "jumping_jack"
+    }
+   ],
+   "note": "review_reel (6 clips concatenated): cut-reset drops 3 boundary segments (same with --model both: 3 segments). Both model: standing .617 / arms_raised .792 / jumping_jack .896; missing-adaptive: .607 / .988 / .936."
+  },
+  "benchmark": "median ms/window, batch=1, CPU, torch threads=5; fusion_seed42 = RF(seed42)+LSTM_mask(seed42); fusion_3seed = planted 3-seed averaged; measured 2026-12-18",
+  "date": "2026-12-18"
+ },
+ "live_regression": {
+  "totals": {
+   "rf": [
+    300,
+    307
+   ],
+   "lstm": [
+    300,
+    307
+   ],
+   "ens": [
+    302,
+    307
+   ],
+   "a2_4": [
+    305,
+    307
+   ]
+  },
+  "per_class": {
+   "RF": {
+    "standing": [
+     30,
+     30
+    ],
+    "arms_raised": [
+     45,
+     47
+    ],
+    "squat": [
+     52,
+     54
+    ],
+    "biceps_curl": [
+     62,
+     64
+    ],
+    "shoulder_press": [
+     72,
+     72
+    ],
+    "jumping_jack": [
+     32,
+     33
+    ]
+   },
+   "LSTM": {
+    "standing": [
+     30,
+     30
+    ],
+    "arms_raised": [
+     44,
+     47
+    ],
+    "squat": [
+     52,
+     54
+    ],
+    "biceps_curl": [
+     62,
+     64
+    ],
+    "shoulder_press": [
+     72,
+     72
+    ],
+    "jumping_jack": [
+     33,
+     33
+    ]
+   },
+   "ENS": {
+    "standing": [
+     30,
+     30
+    ],
+    "arms_raised": [
+     46,
+     47
+    ],
+    "squat": [
+     52,
+     54
+    ],
+    "biceps_curl": [
+     62,
+     64
+    ],
+    "shoulder_press": [
+     72,
+     72
+    ],
+    "jumping_jack": [
+     33,
+     33
+    ]
+   },
+   "A2_4": {
+    "standing": [
+     30,
+     30
+    ],
+    "arms_raised": [
+     46,
+     47
+    ],
+    "squat": [
+     53,
+     54
+    ],
+    "biceps_curl": [
+     64,
+     64
+    ],
+    "shoulder_press": [
+     72,
+     72
+    ],
+    "jumping_jack": [
+     33,
+     33
+    ]
+   }
+  },
+  "bad": {
+   "RF": [
+    "arms_raised_013",
+    "arms_raised_038",
+    "squat_012",
+    "squat_028",
+    "biceps_curl_030",
+    "biceps_curl_047",
+    "jumping_jack_029"
+   ],
+   "LSTM": [
+    "arms_raised_013",
+    "arms_raised_033",
+    "arms_raised_034",
+    "squat_012",
+    "squat_021",
+    "biceps_curl_030",
+    "biceps_curl_047"
+   ],
+   "ENS": [
+    "arms_raised_013",
+    "squat_012",
+    "squat_021",
+    "biceps_curl_030",
+    "biceps_curl_047"
+   ],
+   "A2_4": [
+    "arms_raised_013",
+    "squat_012"
+   ]
+  }
+ }
+}
