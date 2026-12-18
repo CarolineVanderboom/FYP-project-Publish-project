@@ -1,0 +1,366 @@
+{
+ "track": "FYP A2.5 environment robustness (lightweight combined degradations)",
+ "date": "2026-12-18",
+ "n_test": 75,
+ "conditions": {
+  "clean": {
+   "n_verdict": 75,
+   "frame_coverage": 0.9605,
+   "kp_conf_mean": 0.9251,
+   "missing_ratio_m_mean": 0.0183,
+   "w_rf_mean": 0.5,
+   "w_rf_share_gt_0.5": 0.0,
+   "shift_median_sw": 0.0,
+   "shift_p90_sw": 0.0,
+   "high_conf_frac_gt_0.5sw": 0.0,
+   "macro_f1": {
+    "RF": 0.9885,
+    "LSTM": 0.9766,
+    "ENS": 0.9888,
+    "A24_RF": 0.9715,
+    "A24_LSTM_mask": 1.0,
+    "A24_fixed": 1.0,
+    "A24_adaptive": 1.0
+   },
+   "macro_f1_unanswered_as_error": {
+    "RF": 0.9885,
+    "LSTM": 0.9766,
+    "ENS": 0.9888,
+    "A24_RF": 0.9715,
+    "A24_LSTM_mask": 1.0,
+    "A24_fixed": 1.0,
+    "A24_adaptive": 1.0
+   }
+  },
+  "dim_blur": {
+   "n_verdict": 75,
+   "frame_coverage": 0.9602,
+   "kp_conf_mean": 0.9166,
+   "missing_ratio_m_mean": 0.0218,
+   "w_rf_mean": 0.5,
+   "w_rf_share_gt_0.5": 0.0,
+   "shift_median_sw": 0.037,
+   "shift_p90_sw": 0.2214,
+   "high_conf_frac_gt_0.5sw": 0.0293,
+   "macro_f1": {
+    "RF": 0.9867,
+    "LSTM": 0.9736,
+    "ENS": 0.9888,
+    "A24_RF": 0.9715,
+    "A24_LSTM_mask": 1.0,
+    "A24_fixed": 1.0,
+    "A24_adaptive": 1.0
+   },
+   "macro_f1_unanswered_as_error": {
+    "RF": 0.9867,
+    "LSTM": 0.9736,
+    "ENS": 0.9888,
+    "A24_RF": 0.9715,
+    "A24_LSTM_mask": 1.0,
+    "A24_fixed": 1.0,
+    "A24_adaptive": 1.0
+   }
+  },
+  "dim_noise": {
+   "n_verdict": 75,
+   "frame_coverage": 0.9605,
+   "kp_conf_mean": 0.9188,
+   "missing_ratio_m_mean": 0.0199,
+   "w_rf_mean": 0.5,
+   "w_rf_share_gt_0.5": 0.0,
+   "shift_median_sw": 0.0433,
+   "shift_p90_sw": 0.2582,
+   "high_conf_frac_gt_0.5sw": 0.0393,
+   "macro_f1": {
+    "RF": 1.0,
+    "LSTM": 0.9766,
+    "ENS": 0.9888,
+    "A24_RF": 0.9715,
+    "A24_LSTM_mask": 1.0,
+    "A24_fixed": 1.0,
+    "A24_adaptive": 1.0
+   },
+   "macro_f1_unanswered_as_error": {
+    "RF": 1.0,
+    "LSTM": 0.9766,
+    "ENS": 0.9888,
+    "A24_RF": 0.9715,
+    "A24_LSTM_mask": 1.0,
+    "A24_fixed": 1.0,
+    "A24_adaptive": 1.0
+   }
+  },
+  "warm_dim": {
+   "n_verdict": 75,
+   "frame_coverage": 0.9605,
+   "kp_conf_mean": 0.9228,
+   "missing_ratio_m_mean": 0.0193,
+   "w_rf_mean": 0.5,
+   "w_rf_share_gt_0.5": 0.0,
+   "shift_median_sw": 0.027,
+   "shift_p90_sw": 0.1355,
+   "high_conf_frac_gt_0.5sw": 0.0137,
+   "macro_f1": {
+    "RF": 1.0,
+    "LSTM": 0.9766,
+    "ENS": 0.9888,
+    "A24_RF": 0.9848,
+    "A24_LSTM_mask": 1.0,
+    "A24_fixed": 1.0,
+    "A24_adaptive": 1.0
+   },
+   "macro_f1_unanswered_as_error": {
+    "RF": 1.0,
+    "LSTM": 0.9766,
+    "ENS": 0.9888,
+    "A24_RF": 0.9848,
+    "A24_LSTM_mask": 1.0,
+    "A24_fixed": 1.0,
+    "A24_adaptive": 1.0
+   }
+  },
+  "lowres_jpeg": {
+   "n_verdict": 75,
+   "frame_coverage": 0.9599,
+   "kp_conf_mean": 0.9236,
+   "missing_ratio_m_mean": 0.0178,
+   "w_rf_mean": 0.5,
+   "w_rf_share_gt_0.5": 0.0,
+   "shift_median_sw": 0.0281,
+   "shift_p90_sw": 0.1881,
+   "high_conf_frac_gt_0.5sw": 0.0289,
+   "macro_f1": {
+    "RF": 0.9885,
+    "LSTM": 0.9651,
+    "ENS": 0.9773,
+    "A24_RF": 0.9751,
+    "A24_LSTM_mask": 1.0,
+    "A24_fixed": 1.0,
+    "A24_adaptive": 1.0
+   },
+   "macro_f1_unanswered_as_error": {
+    "RF": 0.9885,
+    "LSTM": 0.9651,
+    "ENS": 0.9773,
+    "A24_RF": 0.9751,
+    "A24_LSTM_mask": 1.0,
+    "A24_fixed": 1.0,
+    "A24_adaptive": 1.0
+   }
+  },
+  "dim_patch_lower": {
+   "n_verdict": 75,
+   "frame_coverage": 0.9569,
+   "kp_conf_mean": 0.8885,
+   "missing_ratio_m_mean": 0.0393,
+   "w_rf_mean": 0.5,
+   "w_rf_share_gt_0.5": 0.0,
+   "shift_median_sw": 0.0573,
+   "shift_p90_sw": 0.4704,
+   "high_conf_frac_gt_0.5sw": 0.0589,
+   "macro_f1": {
+    "RF": 0.9577,
+    "LSTM": 0.9614,
+    "ENS": 0.9614,
+    "A24_RF": 0.9577,
+    "A24_LSTM_mask": 1.0,
+    "A24_fixed": 1.0,
+    "A24_adaptive": 1.0
+   },
+   "macro_f1_unanswered_as_error": {
+    "RF": 0.9577,
+    "LSTM": 0.9614,
+    "ENS": 0.9614,
+    "A24_RF": 0.9577,
+    "A24_LSTM_mask": 1.0,
+    "A24_fixed": 1.0,
+    "A24_adaptive": 1.0
+   }
+  },
+  "stack_mild": {
+   "n_verdict": 75,
+   "frame_coverage": 0.9605,
+   "kp_conf_mean": 0.9189,
+   "missing_ratio_m_mean": 0.0188,
+   "w_rf_mean": 0.5,
+   "w_rf_share_gt_0.5": 0.0,
+   "shift_median_sw": 0.0582,
+   "shift_p90_sw": 0.4336,
+   "high_conf_frac_gt_0.5sw": 0.0788,
+   "macro_f1": {
+    "RF": 0.9707,
+    "LSTM": 0.9614,
+    "ENS": 0.9888,
+    "A24_RF": 0.9579,
+    "A24_LSTM_mask": 1.0,
+    "A24_fixed": 1.0,
+    "A24_adaptive": 1.0
+   },
+   "macro_f1_unanswered_as_error": {
+    "RF": 0.9707,
+    "LSTM": 0.9614,
+    "ENS": 0.9888,
+    "A24_RF": 0.9579,
+    "A24_LSTM_mask": 1.0,
+    "A24_fixed": 1.0,
+    "A24_adaptive": 1.0
+   }
+  }
+ },
+ "contrasts": {
+  "dim_blur": {
+   "adaptive_minus_ENS_answered": 0.0112,
+   "adaptive_minus_ENS_unanswered": 0.0112,
+   "adaptive_minus_fixed_answered": 0.0
+  },
+  "dim_noise": {
+   "adaptive_minus_ENS_answered": 0.0112,
+   "adaptive_minus_ENS_unanswered": 0.0112,
+   "adaptive_minus_fixed_answered": 0.0
+  },
+  "warm_dim": {
+   "adaptive_minus_ENS_answered": 0.0112,
+   "adaptive_minus_ENS_unanswered": 0.0112,
+   "adaptive_minus_fixed_answered": 0.0
+  },
+  "lowres_jpeg": {
+   "adaptive_minus_ENS_answered": 0.0227,
+   "adaptive_minus_ENS_unanswered": 0.0227,
+   "adaptive_minus_fixed_answered": 0.0
+  },
+  "dim_patch_lower": {
+   "adaptive_minus_ENS_answered": 0.0386,
+   "adaptive_minus_ENS_unanswered": 0.0386,
+   "adaptive_minus_fixed_answered": 0.0
+  },
+  "stack_mild": {
+   "adaptive_minus_ENS_answered": 0.0112,
+   "adaptive_minus_ENS_unanswered": 0.0112,
+   "adaptive_minus_fixed_answered": 0.0
+  }
+ },
+ "meta": {
+  "script": "activity_demo/eval_env_degradation.py",
+  "track": "FYP A2.5 environment robustness (lightweight combined pixel degradations)",
+  "data": "activity_demo/data/sequences/activity_data.npz (300 self-recorded clips)",
+  "n_clips": 300,
+  "n_test": 75,
+  "split": "stratified random, seed=42, test_size=0.25 (same as train/train_lstm/A2.*)",
+  "clean_paired_reused": "results/image_degradation_20261216/data/cache_clean.npz (same 75 clips, same traversal as S2; tracker state caveat applies, see S2 README)",
+  "detector": "yolo11s-pose.pt, make_backend('yolo') defaults, one fresh backend per condition, 75 clips in filename order",
+  "feature_pipeline": "extract_keypoints.crop_and_resample (24 frames) + features.compute_features (36-d), unchanged",
+  "models": [
+   "RF",
+   "LSTM",
+   "ENS",
+   "A24_RF",
+   "A24_LSTM_mask",
+   "A24_fixed",
+   "A24_adaptive"
+  ],
+  "model_descriptions": {
+   "RF": "冻结 RF",
+   "LSTM": "冻结 LSTM",
+   "ENS": "冻结 ENS (0.5 RF+0.5 LSTM)",
+   "A24_RF": "A2.4 RF 成员",
+   "A24_LSTM_mask": "A2.4 LSTM+mask 成员",
+   "A24_fixed": "A2.4 固定平均 (0.5/0.5)",
+   "A24_adaptive": "A2.4 缺失自适应融合 ★"
+  },
+  "a24": "RF (A2.2 missing-aware, seed42) + LSTM+mask (A2.3, seed42); w_rf(m)=0.5+0.5*clip((m-0.30)/(0.50-0.30),0,1); m=1-visible/(24*17); visibility=(|x|+|y|>1e-6)",
+  "conditions": {
+   "clean": "reused S2 clean_paired",
+   "dim_blur": [
+    [
+     "bright",
+     0.5
+    ],
+    [
+     "blur",
+     2.0
+    ]
+   ],
+   "dim_noise": [
+    [
+     "bright",
+     0.45
+    ],
+    [
+     "noise",
+     10.0
+    ]
+   ],
+   "warm_dim": [
+    [
+     "tint",
+     [
+      0.75,
+      0.9,
+      1.12
+     ]
+    ],
+    [
+     "bright",
+     0.85
+    ]
+   ],
+   "lowres_jpeg": [
+    [
+     "lowres",
+     0.5
+    ],
+    [
+     "jpeg",
+     30
+    ]
+   ],
+   "dim_patch_lower": [
+    [
+     "bright",
+     0.55
+    ],
+    [
+     "patch",
+     "lower"
+    ],
+    [
+     "jpeg",
+     25
+    ]
+   ],
+   "stack_mild": [
+    [
+     "bright",
+     0.6
+    ],
+    [
+     "blur",
+     1.5
+    ],
+    [
+     "noise",
+     8.0
+    ],
+    [
+     "jpeg",
+     30
+    ]
+   ]
+  },
+  "condition_notes": {
+   "dim_blur": "indoor dim + defocus/dirty lens",
+   "dim_noise": "low light + webcam sensor noise, additive Gaussian sigma=10 (0-255)",
+   "warm_dim": "warm indoor lamp color cast (BGR gains 0.75/0.90/1.12) + 0.85 brightness",
+   "lowres_jpeg": "0.5x area downscale then bilinear upscale + JPEG q=30",
+   "dim_patch_lower": "brightness 0.55 + gray patch over knees/ankles (same geometry as S2 patch_lower) + JPEG q=25",
+   "stack_mild": "four mild ops stacked: brightness 0.60 + blur sigma=1.5 + noise sigma=8 + JPEG q=30"
+  },
+  "determinism": "all ops deterministic except Gaussian noise; noise rng = np.random.default_rng(42) per condition, stepped once per processed frame in traversal order",
+  "caveats": [
+   "same subject, same room, same clothing: synthetic combined degradations are closer to environment shift but NOT real environment proof",
+   "no ground-truth joint coordinates: shift is vs clean_paired YOLO output on the same frame, not true error",
+   "clean_paired differs from original stored pose_keypoints.csv on 14/75 clips (tracker state across 75-clip traversal); all degraded conditions are paired to clean_paired, not to the stored CSV",
+   "A2.4 weights were calibrated on feature-space missing ratio; image degradation induces partial missing via conf<0.25 zeroing, so m values here are moderate"
+  ]
+ }
+}

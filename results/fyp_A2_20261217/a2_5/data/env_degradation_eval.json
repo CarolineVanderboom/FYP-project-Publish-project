@@ -1,0 +1,996 @@
+{
+ "meta": {
+  "script": "activity_demo/eval_env_degradation.py",
+  "track": "FYP A2.5 environment robustness (lightweight combined pixel degradations)",
+  "data": "activity_demo/data/sequences/activity_data.npz (300 self-recorded clips)",
+  "n_clips": 300,
+  "n_test": 75,
+  "split": "stratified random, seed=42, test_size=0.25 (same as train/train_lstm/A2.*)",
+  "clean_paired_reused": "results/image_degradation_20261216/data/cache_clean.npz (same 75 clips, same traversal as S2; tracker state caveat applies, see S2 README)",
+  "detector": "yolo11s-pose.pt, make_backend('yolo') defaults, one fresh backend per condition, 75 clips in filename order",
+  "feature_pipeline": "extract_keypoints.crop_and_resample (24 frames) + features.compute_features (36-d), unchanged",
+  "models": [
+   "RF",
+   "LSTM",
+   "ENS",
+   "A24_RF",
+   "A24_LSTM_mask",
+   "A24_fixed",
+   "A24_adaptive"
+  ],
+  "model_descriptions": {
+   "RF": "\u51bb\u7ed3 RF",
+   "LSTM": "\u51bb\u7ed3 LSTM",
+   "ENS": "\u51bb\u7ed3 ENS (0.5 RF+0.5 LSTM)",
+   "A24_RF": "A2.4 RF \u6210\u5458",
+   "A24_LSTM_mask": "A2.4 LSTM+mask \u6210\u5458",
+   "A24_fixed": "A2.4 \u56fa\u5b9a\u5e73\u5747 (0.5/0.5)",
+   "A24_adaptive": "A2.4 \u7f3a\u5931\u81ea\u9002\u5e94\u878d\u5408 \u2605"
+  },
+  "a24": "RF (A2.2 missing-aware, seed42) + LSTM+mask (A2.3, seed42); w_rf(m)=0.5+0.5*clip((m-0.30)/(0.50-0.30),0,1); m=1-visible/(24*17); visibility=(|x|+|y|>1e-6)",
+  "conditions": {
+   "clean": "reused S2 clean_paired",
+   "dim_blur": [
+    [
+     "bright",
+     0.5
+    ],
+    [
+     "blur",
+     2.0
+    ]
+   ],
+   "dim_noise": [
+    [
+     "bright",
+     0.45
+    ],
+    [
+     "noise",
+     10.0
+    ]
+   ],
+   "warm_dim": [
+    [
+     "tint",
+     [
+      0.75,
+      0.9,
+      1.12
+     ]
+    ],
+    [
+     "bright",
+     0.85
+    ]
+   ],
+   "lowres_jpeg": [
+    [
+     "lowres",
+     0.5
+    ],
+    [
+     "jpeg",
+     30
+    ]
+   ],
+   "dim_patch_lower": [
+    [
+     "bright",
+     0.55
+    ],
+    [
+     "patch",
+     "lower"
+    ],
+    [
+     "jpeg",
+     25
+    ]
+   ],
+   "stack_mild": [
+    [
+     "bright",
+     0.6
+    ],
+    [
+     "blur",
+     1.5
+    ],
+    [
+     "noise",
+     8.0
+    ],
+    [
+     "jpeg",
+     30
+    ]
+   ]
+  },
+  "condition_notes": {
+   "dim_blur": "indoor dim + defocus/dirty lens",
+   "dim_noise": "low light + webcam sensor noise, additive Gaussian sigma=10 (0-255)",
+   "warm_dim": "warm indoor lamp color cast (BGR gains 0.75/0.90/1.12) + 0.85 brightness",
+   "lowres_jpeg": "0.5x area downscale then bilinear upscale + JPEG q=30",
+   "dim_patch_lower": "brightness 0.55 + gray patch over knees/ankles (same geometry as S2 patch_lower) + JPEG q=25",
+   "stack_mild": "four mild ops stacked: brightness 0.60 + blur sigma=1.5 + noise sigma=8 + JPEG q=30"
+  },
+  "determinism": "all ops deterministic except Gaussian noise; noise rng = np.random.default_rng(42) per condition, stepped once per processed frame in traversal order",
+  "caveats": [
+   "same subject, same room, same clothing: synthetic combined degradations are closer to environment shift but NOT real environment proof",
+   "no ground-truth joint coordinates: shift is vs clean_paired YOLO output on the same frame, not true error",
+   "clean_paired differs from original stored pose_keypoints.csv on 14/75 clips (tracker state across 75-clip traversal); all degraded conditions are paired to clean_paired, not to the stored CSV",
+   "A2.4 weights were calibrated on feature-space missing ratio; image degradation induces partial missing via conf<0.25 zeroing, so m values here are moderate"
+  ]
+ },
+ "conditions": {
+  "clean": {
+   "n_clips": 75,
+   "n_verdict": 75,
+   "answer_rate": 1.0,
+   "frame_coverage": 0.9605103280680437,
+   "n_feat_total": 3162,
+   "n_proc_total": 3292,
+   "models": {
+    "RF": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9884508164078056,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      0.9375,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.9866666666666667,
+     "macro_f1_unanswered_as_error": 0.9884508164078056
+    },
+    "LSTM": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9765561015561016,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.8461538461538461,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.9733333333333334,
+     "macro_f1_unanswered_as_error": 0.9765561015561016
+    },
+    "ENS": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9888288288288288,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.9866666666666667,
+     "macro_f1_unanswered_as_error": 0.9888288288288288
+    },
+    "A24_RF": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9714864010120178,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.9733333333333334,
+     "macro_f1_unanswered_as_error": 0.9714864010120178
+    },
+    "A24_LSTM_mask": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0
+    },
+    "A24_fixed": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0
+    },
+    "A24_adaptive": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0
+    }
+   },
+   "kp_conf_mean": 0.9251192808151245,
+   "missing": {
+    "joint_frame_missing_ratio_mean": 0.018267974257469177,
+    "joint_frame_missing_ratio_median": 0.0,
+    "frame_all_missing_ratio_mean": 0.0,
+    "w_rf_mean": 0.5,
+    "w_rf_share_gt_0.5": 0.0
+   },
+   "shift_vs_clean": {
+    "n_paired_clips": 75,
+    "joint_frame_median_sw": 0.0,
+    "joint_frame_p90_sw": 0.0,
+    "frac_joint_frames_gt_0.5sw": 0.0,
+    "high_conf_frac_gt_0.5sw": 0.0,
+    "high_conf_share_of_gt_0.5sw": 0.0
+   }
+  },
+  "dim_blur": {
+   "n_clips": 75,
+   "n_verdict": 75,
+   "answer_rate": 1.0,
+   "frame_coverage": 0.9602065613608749,
+   "n_feat_total": 3161,
+   "n_proc_total": 3292,
+   "models": {
+    "RF": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9866666666666667,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.9866666666666667,
+     "macro_f1_unanswered_as_error": 0.9866666666666667
+    },
+    "LSTM": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9736485631741799,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.9733333333333334,
+     "macro_f1_unanswered_as_error": 0.9736485631741799
+    },
+    "ENS": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9888288288288288,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.9866666666666667,
+     "macro_f1_unanswered_as_error": 0.9888288288288288
+    },
+    "A24_RF": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9714864010120178,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.9733333333333334,
+     "macro_f1_unanswered_as_error": 0.9714864010120178
+    },
+    "A24_LSTM_mask": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0
+    },
+    "A24_fixed": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0
+    },
+    "A24_adaptive": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0
+    }
+   },
+   "kp_conf_mean": 0.9166123270988464,
+   "missing": {
+    "joint_frame_missing_ratio_mean": 0.021830065175890923,
+    "joint_frame_missing_ratio_median": 0.0,
+    "frame_all_missing_ratio_mean": 0.0,
+    "w_rf_mean": 0.5,
+    "w_rf_share_gt_0.5": 0.0
+   },
+   "shift_vs_clean": {
+    "n_paired_clips": 75,
+    "joint_frame_median_sw": 0.037047527730464935,
+    "joint_frame_p90_sw": 0.22137868404388428,
+    "frac_joint_frames_gt_0.5sw": 0.03637254901960784,
+    "high_conf_frac_gt_0.5sw": 0.02929711542406959,
+    "high_conf_share_of_gt_0.5sw": 0.6415094339622641
+   }
+  },
+  "dim_noise": {
+   "n_clips": 75,
+   "n_verdict": 75,
+   "answer_rate": 1.0,
+   "frame_coverage": 0.9605103280680437,
+   "n_feat_total": 3162,
+   "n_proc_total": 3292,
+   "models": {
+    "RF": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0
+    },
+    "LSTM": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9765561015561016,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.8461538461538461,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.9733333333333334,
+     "macro_f1_unanswered_as_error": 0.9765561015561016
+    },
+    "ENS": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9888288288288288,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.9866666666666667,
+     "macro_f1_unanswered_as_error": 0.9888288288288288
+    },
+    "A24_RF": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9714864010120178,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.9733333333333334,
+     "macro_f1_unanswered_as_error": 0.9714864010120178
+    },
+    "A24_LSTM_mask": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0
+    },
+    "A24_fixed": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0
+    },
+    "A24_adaptive": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0
+    }
+   },
+   "kp_conf_mean": 0.9188209772109985,
+   "missing": {
+    "joint_frame_missing_ratio_mean": 0.0199346411973238,
+    "joint_frame_missing_ratio_median": 0.0,
+    "frame_all_missing_ratio_mean": 0.0,
+    "w_rf_mean": 0.5,
+    "w_rf_share_gt_0.5": 0.0
+   },
+   "shift_vs_clean": {
+    "n_paired_clips": 75,
+    "joint_frame_median_sw": 0.04330639913678169,
+    "joint_frame_p90_sw": 0.25821414589881897,
+    "frac_joint_frames_gt_0.5sw": 0.04503267973856209,
+    "high_conf_frac_gt_0.5sw": 0.03927000162946065,
+    "high_conf_share_of_gt_0.5sw": 0.6995645863570392
+   }
+  },
+  "warm_dim": {
+   "n_clips": 75,
+   "n_verdict": 75,
+   "answer_rate": 1.0,
+   "frame_coverage": 0.9605103280680437,
+   "n_feat_total": 3162,
+   "n_proc_total": 3292,
+   "models": {
+    "RF": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0
+    },
+    "LSTM": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9765561015561016,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.8461538461538461,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.9733333333333334,
+     "macro_f1_unanswered_as_error": 0.9765561015561016
+    },
+    "ENS": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9888288288288288,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.9866666666666667,
+     "macro_f1_unanswered_as_error": 0.9888288288288288
+    },
+    "A24_RF": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9848197343453511,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      0.9375,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.9866666666666667,
+     "macro_f1_unanswered_as_error": 0.9848197343453511
+    },
+    "A24_LSTM_mask": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0
+    },
+    "A24_fixed": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0
+    },
+    "A24_adaptive": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0
+    }
+   },
+   "kp_conf_mean": 0.9228347539901733,
+   "missing": {
+    "joint_frame_missing_ratio_mean": 0.01934640482068062,
+    "joint_frame_missing_ratio_median": 0.0,
+    "frame_all_missing_ratio_mean": 0.0,
+    "w_rf_mean": 0.5,
+    "w_rf_share_gt_0.5": 0.0
+   },
+   "shift_vs_clean": {
+    "n_paired_clips": 75,
+    "joint_frame_median_sw": 0.02701754868030548,
+    "joint_frame_p90_sw": 0.1355379968881607,
+    "frac_joint_frames_gt_0.5sw": 0.015098039215686275,
+    "high_conf_frac_gt_0.5sw": 0.013727944442201316,
+    "high_conf_share_of_gt_0.5sw": 0.7359307359307359
+   }
+  },
+  "lowres_jpeg": {
+   "n_clips": 75,
+   "n_verdict": 75,
+   "answer_rate": 1.0,
+   "frame_coverage": 0.959902794653706,
+   "n_feat_total": 3160,
+   "n_proc_total": 3292,
+   "models": {
+    "RF": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9884508164078056,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      0.9375,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.9866666666666667,
+     "macro_f1_unanswered_as_error": 0.9884508164078056
+    },
+    "LSTM": {
+     "accuracy": 0.96,
+     "macro_f1": 0.9650788288288288,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.8461538461538461,
+      0.9375,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.96,
+     "macro_f1_unanswered_as_error": 0.9650788288288288
+    },
+    "ENS": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9772986385889612,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.9733333333333334,
+     "macro_f1_unanswered_as_error": 0.9772986385889612
+    },
+    "A24_RF": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.975136476426799,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.9733333333333334,
+     "macro_f1_unanswered_as_error": 0.975136476426799
+    },
+    "A24_LSTM_mask": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0
+    },
+    "A24_fixed": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0
+    },
+    "A24_adaptive": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0
+    }
+   },
+   "kp_conf_mean": 0.9236273169517517,
+   "missing": {
+    "joint_frame_missing_ratio_mean": 0.017843138426542282,
+    "joint_frame_missing_ratio_median": 0.0,
+    "frame_all_missing_ratio_mean": 0.0,
+    "w_rf_mean": 0.5,
+    "w_rf_share_gt_0.5": 0.0
+   },
+   "shift_vs_clean": {
+    "n_paired_clips": 75,
+    "joint_frame_median_sw": 0.028120677918195724,
+    "joint_frame_p90_sw": 0.18810372054576874,
+    "frac_joint_frames_gt_0.5sw": 0.0322875816993464,
+    "high_conf_frac_gt_0.5sw": 0.02886822079961348,
+    "high_conf_share_of_gt_0.5sw": 0.7257085020242915
+   }
+  },
+  "dim_patch_lower": {
+   "n_clips": 75,
+   "n_verdict": 75,
+   "answer_rate": 1.0,
+   "frame_coverage": 0.956865127582017,
+   "n_feat_total": 3150,
+   "n_proc_total": 3292,
+   "models": {
+    "RF": {
+     "accuracy": 0.96,
+     "macro_f1": 0.9577188940092166,
+     "per_class_recall": [
+      1.0,
+      0.9166666666666666,
+      1.0,
+      0.9375,
+      1.0,
+      0.875
+     ],
+     "accuracy_unanswered_as_error": 0.96,
+     "macro_f1_unanswered_as_error": 0.9577188940092166
+    },
+    "LSTM": {
+     "accuracy": 0.96,
+     "macro_f1": 0.9613860183713125,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.8461538461538461,
+      0.9375,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.96,
+     "macro_f1_unanswered_as_error": 0.9613860183713125
+    },
+    "ENS": {
+     "accuracy": 0.96,
+     "macro_f1": 0.9613860183713125,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.8461538461538461,
+      0.9375,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.96,
+     "macro_f1_unanswered_as_error": 0.9613860183713125
+    },
+    "A24_RF": {
+     "accuracy": 0.96,
+     "macro_f1": 0.9577188940092166,
+     "per_class_recall": [
+      1.0,
+      0.9166666666666666,
+      1.0,
+      0.9375,
+      1.0,
+      0.875
+     ],
+     "accuracy_unanswered_as_error": 0.96,
+     "macro_f1_unanswered_as_error": 0.9577188940092166
+    },
+    "A24_LSTM_mask": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0
+    },
+    "A24_fixed": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0
+    },
+    "A24_adaptive": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0
+    }
+   },
+   "kp_conf_mean": 0.8885189890861511,
+   "missing": {
+    "joint_frame_missing_ratio_mean": 0.039313726127147675,
+    "joint_frame_missing_ratio_median": 0.0,
+    "frame_all_missing_ratio_mean": 0.0,
+    "w_rf_mean": 0.5,
+    "w_rf_share_gt_0.5": 0.0
+   },
+   "shift_vs_clean": {
+    "n_paired_clips": 75,
+    "joint_frame_median_sw": 0.05727697163820267,
+    "joint_frame_p90_sw": 0.4704373776912689,
+    "frac_joint_frames_gt_0.5sw": 0.09398692810457517,
+    "high_conf_frac_gt_0.5sw": 0.05887712599791739,
+    "high_conf_share_of_gt_0.5sw": 0.47183588317107095
+   }
+  },
+  "stack_mild": {
+   "n_clips": 75,
+   "n_verdict": 75,
+   "answer_rate": 1.0,
+   "frame_coverage": 0.9605103280680437,
+   "n_feat_total": 3162,
+   "n_proc_total": 3292,
+   "models": {
+    "RF": {
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9706730386300279,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      0.9375,
+      1.0,
+      0.875
+     ],
+     "accuracy_unanswered_as_error": 0.9733333333333334,
+     "macro_f1_unanswered_as_error": 0.9706730386300279
+    },
+    "LSTM": {
+     "accuracy": 0.96,
+     "macro_f1": 0.9613860183713125,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.8461538461538461,
+      0.9375,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.96,
+     "macro_f1_unanswered_as_error": 0.9613860183713125
+    },
+    "ENS": {
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9888288288288288,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.9866666666666667,
+     "macro_f1_unanswered_as_error": 0.9888288288288288
+    },
+    "A24_RF": {
+     "accuracy": 0.96,
+     "macro_f1": 0.9578715191618418,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      1.0,
+      0.875
+     ],
+     "accuracy_unanswered_as_error": 0.96,
+     "macro_f1_unanswered_as_error": 0.9578715191618418
+    },
+    "A24_LSTM_mask": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0
+    },
+    "A24_fixed": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0
+    },
+    "A24_adaptive": {
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0
+    }
+   },
+   "kp_conf_mean": 0.9189050793647766,
+   "missing": {
+    "joint_frame_missing_ratio_mean": 0.018790848553180695,
+    "joint_frame_missing_ratio_median": 0.0,
+    "frame_all_missing_ratio_mean": 0.0,
+    "w_rf_mean": 0.5,
+    "w_rf_share_gt_0.5": 0.0
+   },
+   "shift_vs_clean": {
+    "n_paired_clips": 75,
+    "joint_frame_median_sw": 0.05821404978632927,
+    "joint_frame_p90_sw": 0.4336090385913849,
+    "frac_joint_frames_gt_0.5sw": 0.08849673202614379,
+    "high_conf_frac_gt_0.5sw": 0.07877131435098311,
+    "high_conf_share_of_gt_0.5sw": 0.7130723781388478
+   }
+  }
+ }
+}
