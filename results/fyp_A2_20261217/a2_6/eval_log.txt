@@ -1,0 +1,17 @@
+[eval] clean             verd=75/75 gate_all= 0 gate_v= 0 ENS=0.989 A24=1.000 A26=1.000 abst=0.988
+[eval] dim_blur          verd=75/75 gate_all= 0 gate_v= 0 ENS=0.989 A24=1.000 A26=1.000 abst=0.988
+[eval] dim_noise         verd=75/75 gate_all= 0 gate_v= 0 ENS=0.989 A24=1.000 A26=1.000 abst=0.988
+[eval] warm_dim          verd=75/75 gate_all= 0 gate_v= 0 ENS=0.989 A24=1.000 A26=1.000 abst=0.995
+[eval] lowres_jpeg       verd=75/75 gate_all= 0 gate_v= 0 ENS=0.977 A24=1.000 A26=1.000 abst=0.988
+[eval] dim_patch_lower   verd=75/75 gate_all= 0 gate_v= 0 ENS=0.961 A24=1.000 A26=1.000 abst=0.976
+[eval] stack_mild        verd=75/75 gate_all= 0 gate_v= 0 ENS=0.989 A24=1.000 A26=1.000 abst=0.977
+[eval] stack_heavy       verd=75/75 gate_all=75 gate_v=75 ENS=0.771 A24=0.739 A26=0.935 abst=0.606
+[eval] dark_blur         verd=58/75 gate_all=75 gate_v=58 ENS=0.200 A24=0.176 A26=0.344 abst=0.095
+[eval] noise_lowres      verd=59/75 gate_all=75 gate_v=59 ENS=0.527 A24=0.515 A26=0.871 abst=0.221
+[eval] dim_patch_torso   verd=74/75 gate_all=75 gate_v=74 ENS=0.734 A24=0.866 A26=0.912 abst=0.772
+[eval] heavy_patch_lower verd=75/75 gate_all=75 gate_v=75 ENS=0.876 A24=0.894 A26=0.949 abst=0.721
+[eval] overexposed       verd=75/75 gate_all=75 gate_v=75 ENS=0.960 A24=0.988 A26=0.954 abst=0.921
+[eval] stack_heavy_patch verd=75/75 gate_all=75 gate_v=75 ENS=0.849 A24=0.906 A26=0.891 abst=0.759
+
+[summary] {"mean_macro_f1_light": {"ENS": 0.982333328712598, "A24_adaptive": 1.0, "A26_gate": 1.0}, "mean_macro_f1_heavy": {"ENS": 0.702481121322582, "A24_adaptive": 0.7262919001172563, "A26_gate": 0.836663747334202}, "mean_macro_f1_all13": {"ENS": 0.8316436785795125, "A24_adaptive": 0.8526187154477535, "A26_gate": 0.9120497101030316}}
+[saved] /Users/zhangyihan/FYP_Confidence_Pose/results/fyp_A2_20261217/a2_6/data/a2_6_eval.json, a2_6_clips.csv

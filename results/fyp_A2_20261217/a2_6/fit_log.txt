@@ -1,0 +1,16 @@
+[fit] OOF AUC=1.000 thr=0.197
+       OOF fire rate (0=clean/light, 1=heavy):
+       clean             0.000
+       dim_blur          0.013
+       dim_noise         0.000
+       warm_dim          0.000
+       lowres_jpeg       0.000
+       dim_patch_lower   0.022
+       stack_mild        0.000
+       stack_heavy       1.000
+       dark_blur         1.000
+       noise_lowres      1.000
+       dim_patch_torso   1.000
+       heavy_patch_lower 1.000
+       overexposed       1.000
+       stack_heavy_patch 1.000

@@ -1,0 +1,87 @@
+{
+ "meta": {
+  "track": "FYP A2.6 input-quality gate + warnings",
+  "fit_data": "225 train clips × 14 synthetic conditions (clean/light=0, heavy=1)",
+  "oof": "5-fold GroupKFold by clip; threshold = (1-target_fpr) quantile of OOF negatives",
+  "target_fpr": 0.005,
+  "threshold": 0.1967659741640091,
+  "oof_auc": 1.0,
+  "n_rows": 3150,
+  "n_clips": 225,
+  "features": [
+   "luma_mean",
+   "luma_std",
+   "luma_p05",
+   "luma_p95",
+   "dark_frac",
+   "hi_frac",
+   "sharp",
+   "sharp_rel",
+   "noise",
+   "block"
+  ],
+  "log_features": [
+   "noise",
+   "sharp",
+   "sharp_rel"
+  ]
+ },
+ "oof_fire_rate_by_condition": {
+  "clean": 0.0,
+  "dim_blur": 0.013333333333333334,
+  "dim_noise": 0.0,
+  "warm_dim": 0.0,
+  "lowres_jpeg": 0.0,
+  "dim_patch_lower": 0.022222222222222223,
+  "stack_mild": 0.0,
+  "stack_heavy": 1.0,
+  "dark_blur": 1.0,
+  "noise_lowres": 1.0,
+  "dim_patch_torso": 1.0,
+  "heavy_patch_lower": 1.0,
+  "overexposed": 1.0,
+  "stack_heavy_patch": 1.0
+ },
+ "train_full_fire_rate_by_condition": {
+  "clean": 0.0,
+  "dim_blur": 0.0,
+  "dim_noise": 0.0,
+  "warm_dim": 0.0,
+  "lowres_jpeg": 0.0,
+  "dim_patch_lower": 0.017777777777777778,
+  "stack_mild": 0.0,
+  "stack_heavy": 1.0,
+  "dark_blur": 1.0,
+  "noise_lowres": 1.0,
+  "dim_patch_torso": 1.0,
+  "heavy_patch_lower": 1.0,
+  "overexposed": 1.0,
+  "stack_heavy_patch": 1.0
+ },
+ "standardized_coef": {
+  "luma_mean": -3.0033061504364014,
+  "luma_std": -1.2019251585006714,
+  "luma_p05": 4.037362098693848,
+  "luma_p95": -2.3486952781677246,
+  "dark_frac": 5.9322285652160645,
+  "hi_frac": 5.933628559112549,
+  "sharp": 0.2961639165878296,
+  "sharp_rel": -0.6388389468193054,
+  "noise": -1.0912315845489502,
+  "block": 5.415360927581787
+ },
+ "clean_ref": {
+  "luma_p01": 107.01921081542969,
+  "luma_p99": 151.19686889648438,
+  "hi_frac_p99": 0.037102777510881424,
+  "sharp_rel_p01": 0.20387357473373413,
+  "noise_p99": 5.8828864097595215,
+  "block_p99": 0.7116583585739136,
+  "clean_summary": {
+   "luma_mean_med": 140.953125,
+   "luma_mean_min": 106.1428451538086,
+   "sharp_rel_med": 0.6905015707015991
+  }
+ },
+ "monitor_path": "/Users/zhangyihan/FYP_Confidence_Pose/results/fyp_A2_20261217/a2_6/models/quality_monitor.joblib"
+}

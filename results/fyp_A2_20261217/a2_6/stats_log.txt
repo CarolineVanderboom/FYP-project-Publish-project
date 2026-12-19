@@ -1,0 +1,32 @@
+[stats] train: 225 clips × 14 conditions ...
+  [train] clean             done 41s  mean_mu=136.9
+  [train] dim_blur          done 99s  mean_mu=68.2
+  [train] dim_noise         done 233s  mean_mu=60.7
+  [train] warm_dim          done 135s  mean_mu=100.9
+  [train] lowres_jpeg       done 80s  mean_mu=137.0
+  [train] dim_patch_lower   done 109s  mean_mu=78.9
+  [train] stack_mild        done 264s  mean_mu=81.3
+  [train] stack_heavy       done 271s  mean_mu=47.6
+  [train] dark_blur         done 134s  mean_mu=29.6
+  [train] noise_lowres      done 282s  mean_mu=42.1
+  [train] dim_patch_torso   done 123s  mean_mu=58.1
+  [train] heavy_patch_lower done 260s  mean_mu=52.1
+  [train] overexposed       done 247s  mean_mu=200.0
+  [train] stack_heavy_patch done 105s  mean_mu=52.5
+[stats] train done in 288s -> /Users/zhangyihan/FYP_Confidence_Pose/results/fyp_A2_20261217/a2_6/data/qstats_train.npz
+[stats] test: 75 clips × 14 conditions ...
+  [test] clean             done 13s  mean_mu=137.1
+  [test] dim_blur          done 33s  mean_mu=68.3
+  [test] dim_noise         done 78s  mean_mu=60.9
+  [test] warm_dim          done 44s  mean_mu=101.1
+  [test] lowres_jpeg       done 27s  mean_mu=137.3
+  [test] dim_patch_lower   done 36s  mean_mu=79.0
+  [test] stack_mild        done 88s  mean_mu=81.4
+  [test] stack_heavy       done 90s  mean_mu=47.7
+  [test] dark_blur         done 44s  mean_mu=29.6
+  [test] noise_lowres      done 94s  mean_mu=42.2
+  [test] dim_patch_torso   done 41s  mean_mu=58.2
+  [test] heavy_patch_lower done 86s  mean_mu=52.3
+  [test] overexposed       done 82s  mean_mu=199.9
+  [test] stack_heavy_patch done 34s  mean_mu=52.6
+[stats] test done in 95s -> /Users/zhangyihan/FYP_Confidence_Pose/results/fyp_A2_20261217/a2_6/data/qstats_test.npz

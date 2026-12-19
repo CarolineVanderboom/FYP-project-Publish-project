@@ -1,0 +1,1704 @@
+{
+ "meta": {
+  "script": "activity_demo/eval_A2_6.py",
+  "track": "FYP A2.6 input-quality gated fusion + quality/confidence warnings",
+  "date": "2026-12-19",
+  "data": "same 75 test clips (seed=42 stratified 225/75) + A2.5 caches",
+  "gate": "QualityMonitor trained only on 225 train clips × 14 synthetic conditions; GroupKFold OOF threshold at negative-FPR ≤ 0.005; test stats computed independently",
+  "route": "w_route = max(w_rf_m(m), 1.0 if quality_low else 0.5); p_route = w_route*p_RF(A2.2) + (1-w_route)*p_LSTM_mask(A2.3)",
+  "confidence_low": "ptop<0.6 or margin<0.2 or RF_top!=LSTM_mask_top",
+  "caveats": [
+   "route direction (low quality -> trust RF more) was motivated by A2.5 test observations; same synthetic test conditions -> optimistic, not new-data validation",
+   "gate threshold calibrated on train-clip synthetic degradations only; test clips never used for fitting",
+   "same person/room/clothing synthetic degradations, NOT real-environment proof",
+   "test clips n=75; one clip ≈ 0.013 macro-F1; heavy conditions with low coverage must be read with unanswered-as-error"
+  ]
+ },
+ "gate_summary": {
+  "mean_macro_f1_light": {
+   "ENS": 0.982333328712598,
+   "A24_adaptive": 1.0,
+   "A26_gate": 1.0
+  },
+  "mean_macro_f1_heavy": {
+   "ENS": 0.702481121322582,
+   "A24_adaptive": 0.7262919001172563,
+   "A26_gate": 0.836663747334202
+  },
+  "mean_macro_f1_all13": {
+   "ENS": 0.8316436785795125,
+   "A24_adaptive": 0.8526187154477535,
+   "A26_gate": 0.9120497101030316
+  }
+ },
+ "conditions": {
+  "clean": {
+   "tier": "clean",
+   "n_clips": 75,
+   "n_verdict": 75,
+   "frame_coverage": 0.9605103280680437,
+   "gate": {
+    "threshold": 0.1967659741640091,
+    "n_low_all": 0,
+    "rate_low_all": 0.0,
+    "n_low_verdict": 0,
+    "reasons_all": {}
+   },
+   "warnings": {
+    "quality_low_all_clips": 0,
+    "quality_low_verdict_clips": 0,
+    "quality_low_routed_accuracy": null,
+    "quality_ok_routed_accuracy": 1.0,
+    "quality_low_catches_routed_errors": 0,
+    "routed_errors_total": 0,
+    "conf_low_verdict_clips": 2,
+    "conf_low_routed_accuracy": 1.0,
+    "conf_ok_routed_accuracy": 1.0,
+    "conf_low_catches_routed_errors": 0,
+    "conf_low_share_among_routed_errors": 0.0,
+    "member_disagree_verdict_clips": 2,
+    "any_warning_verdict_clips": 2,
+    "any_warning_catches_routed_errors": 0,
+    "quality_low_reasons_all": {}
+   },
+   "models": {
+    "ENS": {
+     "n_answered": 75,
+     "answer_rate": 1.0,
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9888288288288288,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.9866666666666667,
+     "macro_f1_unanswered_as_error": 0.9888288288288288
+    },
+    "A24_adaptive": {
+     "n_answered": 75,
+     "answer_rate": 1.0,
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0
+    },
+    "A26_gate": {
+     "n_answered": 75,
+     "answer_rate": 1.0,
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0,
+     "w_route_mean": 0.5,
+     "w_route_share_gt_0.5": 0.0,
+     "gate_replaced_m_a24_fixed_points": 0.0,
+     "pred_diff_vs_A24_adaptive": 0
+    },
+    "A26_gate_abstain": {
+     "n_answered": 73,
+     "answer_rate": 0.9733333333333334,
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.9733333333333334,
+     "macro_f1_unanswered_as_error": 0.9879569892473118
+    },
+    "A26_gate_qabstain": {
+     "n_answered": 75,
+     "answer_rate": 1.0,
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0
+    }
+   }
+  },
+  "dim_blur": {
+   "tier": "light",
+   "n_clips": 75,
+   "n_verdict": 75,
+   "frame_coverage": 0.9602065613608749,
+   "gate": {
+    "threshold": 0.1967659741640091,
+    "n_low_all": 0,
+    "rate_low_all": 0.0,
+    "n_low_verdict": 0,
+    "reasons_all": {}
+   },
+   "warnings": {
+    "quality_low_all_clips": 0,
+    "quality_low_verdict_clips": 0,
+    "quality_low_routed_accuracy": null,
+    "quality_ok_routed_accuracy": 1.0,
+    "quality_low_catches_routed_errors": 0,
+    "routed_errors_total": 0,
+    "conf_low_verdict_clips": 2,
+    "conf_low_routed_accuracy": 1.0,
+    "conf_ok_routed_accuracy": 1.0,
+    "conf_low_catches_routed_errors": 0,
+    "conf_low_share_among_routed_errors": 0.0,
+    "member_disagree_verdict_clips": 2,
+    "any_warning_verdict_clips": 2,
+    "any_warning_catches_routed_errors": 0,
+    "quality_low_reasons_all": {}
+   },
+   "models": {
+    "ENS": {
+     "n_answered": 75,
+     "answer_rate": 1.0,
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9888288288288288,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.9866666666666667,
+     "macro_f1_unanswered_as_error": 0.9888288288288288
+    },
+    "A24_adaptive": {
+     "n_answered": 75,
+     "answer_rate": 1.0,
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0
+    },
+    "A26_gate": {
+     "n_answered": 75,
+     "answer_rate": 1.0,
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0,
+     "w_route_mean": 0.5,
+     "w_route_share_gt_0.5": 0.0,
+     "gate_replaced_m_a24_fixed_points": 0.0,
+     "pred_diff_vs_A24_adaptive": 0
+    },
+    "A26_gate_abstain": {
+     "n_answered": 73,
+     "answer_rate": 0.9733333333333334,
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.9733333333333334,
+     "macro_f1_unanswered_as_error": 0.9879569892473118
+    },
+    "A26_gate_qabstain": {
+     "n_answered": 75,
+     "answer_rate": 1.0,
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0
+    }
+   }
+  },
+  "dim_noise": {
+   "tier": "light",
+   "n_clips": 75,
+   "n_verdict": 75,
+   "frame_coverage": 0.9605103280680437,
+   "gate": {
+    "threshold": 0.1967659741640091,
+    "n_low_all": 0,
+    "rate_low_all": 0.0,
+    "n_low_verdict": 0,
+    "reasons_all": {}
+   },
+   "warnings": {
+    "quality_low_all_clips": 0,
+    "quality_low_verdict_clips": 0,
+    "quality_low_routed_accuracy": null,
+    "quality_ok_routed_accuracy": 1.0,
+    "quality_low_catches_routed_errors": 0,
+    "routed_errors_total": 0,
+    "conf_low_verdict_clips": 2,
+    "conf_low_routed_accuracy": 1.0,
+    "conf_ok_routed_accuracy": 1.0,
+    "conf_low_catches_routed_errors": 0,
+    "conf_low_share_among_routed_errors": 0.0,
+    "member_disagree_verdict_clips": 2,
+    "any_warning_verdict_clips": 2,
+    "any_warning_catches_routed_errors": 0,
+    "quality_low_reasons_all": {}
+   },
+   "models": {
+    "ENS": {
+     "n_answered": 75,
+     "answer_rate": 1.0,
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9888288288288288,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.9866666666666667,
+     "macro_f1_unanswered_as_error": 0.9888288288288288
+    },
+    "A24_adaptive": {
+     "n_answered": 75,
+     "answer_rate": 1.0,
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0
+    },
+    "A26_gate": {
+     "n_answered": 75,
+     "answer_rate": 1.0,
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0,
+     "w_route_mean": 0.5,
+     "w_route_share_gt_0.5": 0.0,
+     "gate_replaced_m_a24_fixed_points": 0.0,
+     "pred_diff_vs_A24_adaptive": 0
+    },
+    "A26_gate_abstain": {
+     "n_answered": 73,
+     "answer_rate": 0.9733333333333334,
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.9733333333333334,
+     "macro_f1_unanswered_as_error": 0.9879569892473118
+    },
+    "A26_gate_qabstain": {
+     "n_answered": 75,
+     "answer_rate": 1.0,
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0
+    }
+   }
+  },
+  "warm_dim": {
+   "tier": "light",
+   "n_clips": 75,
+   "n_verdict": 75,
+   "frame_coverage": 0.9605103280680437,
+   "gate": {
+    "threshold": 0.1967659741640091,
+    "n_low_all": 0,
+    "rate_low_all": 0.0,
+    "n_low_verdict": 0,
+    "reasons_all": {}
+   },
+   "warnings": {
+    "quality_low_all_clips": 0,
+    "quality_low_verdict_clips": 0,
+    "quality_low_routed_accuracy": null,
+    "quality_ok_routed_accuracy": 1.0,
+    "quality_low_catches_routed_errors": 0,
+    "routed_errors_total": 0,
+    "conf_low_verdict_clips": 1,
+    "conf_low_routed_accuracy": 1.0,
+    "conf_ok_routed_accuracy": 1.0,
+    "conf_low_catches_routed_errors": 0,
+    "conf_low_share_among_routed_errors": 0.0,
+    "member_disagree_verdict_clips": 1,
+    "any_warning_verdict_clips": 1,
+    "any_warning_catches_routed_errors": 0,
+    "quality_low_reasons_all": {}
+   },
+   "models": {
+    "ENS": {
+     "n_answered": 75,
+     "answer_rate": 1.0,
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9888288288288288,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.9866666666666667,
+     "macro_f1_unanswered_as_error": 0.9888288288288288
+    },
+    "A24_adaptive": {
+     "n_answered": 75,
+     "answer_rate": 1.0,
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0
+    },
+    "A26_gate": {
+     "n_answered": 75,
+     "answer_rate": 1.0,
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0,
+     "w_route_mean": 0.5,
+     "w_route_share_gt_0.5": 0.0,
+     "gate_replaced_m_a24_fixed_points": 0.0,
+     "pred_diff_vs_A24_adaptive": 0
+    },
+    "A26_gate_abstain": {
+     "n_answered": 74,
+     "answer_rate": 0.9866666666666667,
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.9866666666666667,
+     "macro_f1_unanswered_as_error": 0.9946236559139785
+    },
+    "A26_gate_qabstain": {
+     "n_answered": 75,
+     "answer_rate": 1.0,
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0
+    }
+   }
+  },
+  "lowres_jpeg": {
+   "tier": "light",
+   "n_clips": 75,
+   "n_verdict": 75,
+   "frame_coverage": 0.959902794653706,
+   "gate": {
+    "threshold": 0.1967659741640091,
+    "n_low_all": 0,
+    "rate_low_all": 0.0,
+    "n_low_verdict": 0,
+    "reasons_all": {}
+   },
+   "warnings": {
+    "quality_low_all_clips": 0,
+    "quality_low_verdict_clips": 0,
+    "quality_low_routed_accuracy": null,
+    "quality_ok_routed_accuracy": 1.0,
+    "quality_low_catches_routed_errors": 0,
+    "routed_errors_total": 0,
+    "conf_low_verdict_clips": 2,
+    "conf_low_routed_accuracy": 1.0,
+    "conf_ok_routed_accuracy": 1.0,
+    "conf_low_catches_routed_errors": 0,
+    "conf_low_share_among_routed_errors": 0.0,
+    "member_disagree_verdict_clips": 2,
+    "any_warning_verdict_clips": 2,
+    "any_warning_catches_routed_errors": 0,
+    "quality_low_reasons_all": {}
+   },
+   "models": {
+    "ENS": {
+     "n_answered": 75,
+     "answer_rate": 1.0,
+     "accuracy": 0.9733333333333334,
+     "macro_f1": 0.9772986385889612,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.9733333333333334,
+     "macro_f1_unanswered_as_error": 0.9772986385889612
+    },
+    "A24_adaptive": {
+     "n_answered": 75,
+     "answer_rate": 1.0,
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0
+    },
+    "A26_gate": {
+     "n_answered": 75,
+     "answer_rate": 1.0,
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0,
+     "w_route_mean": 0.5,
+     "w_route_share_gt_0.5": 0.0,
+     "gate_replaced_m_a24_fixed_points": 0.0,
+     "pred_diff_vs_A24_adaptive": 0
+    },
+    "A26_gate_abstain": {
+     "n_answered": 73,
+     "answer_rate": 0.9733333333333334,
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.9733333333333334,
+     "macro_f1_unanswered_as_error": 0.9879569892473118
+    },
+    "A26_gate_qabstain": {
+     "n_answered": 75,
+     "answer_rate": 1.0,
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0
+    }
+   }
+  },
+  "dim_patch_lower": {
+   "tier": "light",
+   "n_clips": 75,
+   "n_verdict": 75,
+   "frame_coverage": 0.956865127582017,
+   "gate": {
+    "threshold": 0.1967659741640091,
+    "n_low_all": 0,
+    "rate_low_all": 0.0,
+    "n_low_verdict": 0,
+    "reasons_all": {}
+   },
+   "warnings": {
+    "quality_low_all_clips": 0,
+    "quality_low_verdict_clips": 0,
+    "quality_low_routed_accuracy": null,
+    "quality_ok_routed_accuracy": 1.0,
+    "quality_low_catches_routed_errors": 0,
+    "routed_errors_total": 0,
+    "conf_low_verdict_clips": 3,
+    "conf_low_routed_accuracy": 1.0,
+    "conf_ok_routed_accuracy": 1.0,
+    "conf_low_catches_routed_errors": 0,
+    "conf_low_share_among_routed_errors": 0.0,
+    "member_disagree_verdict_clips": 3,
+    "any_warning_verdict_clips": 3,
+    "any_warning_catches_routed_errors": 0,
+    "quality_low_reasons_all": {}
+   },
+   "models": {
+    "ENS": {
+     "n_answered": 75,
+     "answer_rate": 1.0,
+     "accuracy": 0.96,
+     "macro_f1": 0.9613860183713125,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.8461538461538461,
+      0.9375,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.96,
+     "macro_f1_unanswered_as_error": 0.9613860183713125
+    },
+    "A24_adaptive": {
+     "n_answered": 75,
+     "answer_rate": 1.0,
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0
+    },
+    "A26_gate": {
+     "n_answered": 75,
+     "answer_rate": 1.0,
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0,
+     "w_route_mean": 0.5,
+     "w_route_share_gt_0.5": 0.0,
+     "gate_replaced_m_a24_fixed_points": 0.0,
+     "pred_diff_vs_A24_adaptive": 0
+    },
+    "A26_gate_abstain": {
+     "n_answered": 72,
+     "answer_rate": 0.96,
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.96,
+     "macro_f1_unanswered_as_error": 0.9762661679912732
+    },
+    "A26_gate_qabstain": {
+     "n_answered": 75,
+     "answer_rate": 1.0,
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0
+    }
+   }
+  },
+  "stack_mild": {
+   "tier": "light",
+   "n_clips": 75,
+   "n_verdict": 75,
+   "frame_coverage": 0.9605103280680437,
+   "gate": {
+    "threshold": 0.1967659741640091,
+    "n_low_all": 0,
+    "rate_low_all": 0.0,
+    "n_low_verdict": 0,
+    "reasons_all": {}
+   },
+   "warnings": {
+    "quality_low_all_clips": 0,
+    "quality_low_verdict_clips": 0,
+    "quality_low_routed_accuracy": null,
+    "quality_ok_routed_accuracy": 1.0,
+    "quality_low_catches_routed_errors": 0,
+    "routed_errors_total": 0,
+    "conf_low_verdict_clips": 3,
+    "conf_low_routed_accuracy": 1.0,
+    "conf_ok_routed_accuracy": 1.0,
+    "conf_low_catches_routed_errors": 0,
+    "conf_low_share_among_routed_errors": 0.0,
+    "member_disagree_verdict_clips": 3,
+    "any_warning_verdict_clips": 3,
+    "any_warning_catches_routed_errors": 0,
+    "quality_low_reasons_all": {}
+   },
+   "models": {
+    "ENS": {
+     "n_answered": 75,
+     "answer_rate": 1.0,
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9888288288288288,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.9866666666666667,
+     "macro_f1_unanswered_as_error": 0.9888288288288288
+    },
+    "A24_adaptive": {
+     "n_answered": 75,
+     "answer_rate": 1.0,
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0
+    },
+    "A26_gate": {
+     "n_answered": 75,
+     "answer_rate": 1.0,
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0,
+     "w_route_mean": 0.5,
+     "w_route_share_gt_0.5": 0.0,
+     "gate_replaced_m_a24_fixed_points": 0.0,
+     "pred_diff_vs_A24_adaptive": 0
+    },
+    "A26_gate_abstain": {
+     "n_answered": 72,
+     "answer_rate": 0.96,
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.96,
+     "macro_f1_unanswered_as_error": 0.9768458781362007
+    },
+    "A26_gate_qabstain": {
+     "n_answered": 75,
+     "answer_rate": 1.0,
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 1.0,
+     "macro_f1_unanswered_as_error": 1.0
+    }
+   }
+  },
+  "stack_heavy": {
+   "tier": "heavy",
+   "n_clips": 75,
+   "n_verdict": 75,
+   "frame_coverage": 0.9349939246658566,
+   "gate": {
+    "threshold": 0.1967659741640091,
+    "n_low_all": 75,
+    "rate_low_all": 1.0,
+    "n_low_verdict": 75,
+    "reasons_all": {
+     "过暗": 75,
+     "压缩/低清": 72
+    }
+   },
+   "warnings": {
+    "quality_low_all_clips": 75,
+    "quality_low_verdict_clips": 75,
+    "quality_low_routed_accuracy": 0.92,
+    "quality_ok_routed_accuracy": null,
+    "quality_low_catches_routed_errors": 6,
+    "routed_errors_total": 6,
+    "conf_low_verdict_clips": 33,
+    "conf_low_routed_accuracy": 0.8181818181818182,
+    "conf_ok_routed_accuracy": 1.0,
+    "conf_low_catches_routed_errors": 6,
+    "conf_low_share_among_routed_errors": 1.0,
+    "member_disagree_verdict_clips": 19,
+    "any_warning_verdict_clips": 75,
+    "any_warning_catches_routed_errors": 6,
+    "quality_low_reasons_all": {
+     "过暗": 75,
+     "压缩/低清": 72
+    }
+   },
+   "models": {
+    "ENS": {
+     "n_answered": 75,
+     "answer_rate": 1.0,
+     "accuracy": 0.7733333333333333,
+     "macro_f1": 0.7710028431042925,
+     "per_class_recall": [
+      0.625,
+      0.9166666666666666,
+      0.7692307692307693,
+      0.9375,
+      0.7222222222222222,
+      0.5
+     ],
+     "accuracy_unanswered_as_error": 0.7733333333333333,
+     "macro_f1_unanswered_as_error": 0.7710028431042925
+    },
+    "A24_adaptive": {
+     "n_answered": 75,
+     "answer_rate": 1.0,
+     "accuracy": 0.7333333333333333,
+     "macro_f1": 0.7387478960368986,
+     "per_class_recall": [
+      0.5,
+      0.9166666666666666,
+      0.5384615384615384,
+      0.9375,
+      0.7222222222222222,
+      0.625
+     ],
+     "accuracy_unanswered_as_error": 0.7333333333333333,
+     "macro_f1_unanswered_as_error": 0.7387478960368986
+    },
+    "A26_gate": {
+     "n_answered": 75,
+     "answer_rate": 1.0,
+     "accuracy": 0.92,
+     "macro_f1": 0.9351125815641944,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      1.0,
+      0.7222222222222222,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.92,
+     "macro_f1_unanswered_as_error": 0.9351125815641944,
+     "w_route_mean": 1.0,
+     "w_route_share_gt_0.5": 1.0,
+     "gate_replaced_m_a24_fixed_points": 1.0,
+     "pred_diff_vs_A24_adaptive": 17
+    },
+    "A26_gate_abstain": {
+     "n_answered": 42,
+     "answer_rate": 0.56,
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.56,
+     "macro_f1_unanswered_as_error": 0.6059619351870404
+    },
+    "A26_gate_qabstain": {
+     "n_answered": 42,
+     "answer_rate": 0.56,
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.56,
+     "macro_f1_unanswered_as_error": 0.6059619351870404
+    }
+   }
+  },
+  "dark_blur": {
+   "tier": "heavy",
+   "n_clips": 75,
+   "n_verdict": 58,
+   "frame_coverage": 0.48602673147023084,
+   "gate": {
+    "threshold": 0.1967659741640091,
+    "n_low_all": 75,
+    "rate_low_all": 1.0,
+    "n_low_verdict": 58,
+    "reasons_all": {
+     "过暗": 75,
+     "压缩/低清": 75
+    }
+   },
+   "warnings": {
+    "quality_low_all_clips": 75,
+    "quality_low_verdict_clips": 58,
+    "quality_low_routed_accuracy": 0.3793103448275862,
+    "quality_ok_routed_accuracy": null,
+    "quality_low_catches_routed_errors": 36,
+    "routed_errors_total": 36,
+    "conf_low_verdict_clips": 45,
+    "conf_low_routed_accuracy": 0.3333333333333333,
+    "conf_ok_routed_accuracy": 0.5384615384615384,
+    "conf_low_catches_routed_errors": 30,
+    "conf_low_share_among_routed_errors": 0.8333333333333334,
+    "member_disagree_verdict_clips": 20,
+    "any_warning_verdict_clips": 58,
+    "any_warning_catches_routed_errors": 36,
+    "quality_low_reasons_all": {
+     "过暗": 75,
+     "压缩/低清": 75
+    }
+   },
+   "models": {
+    "ENS": {
+     "n_answered": 58,
+     "answer_rate": 0.7733333333333333,
+     "accuracy": 0.29310344827586204,
+     "macro_f1": 0.2004471544715447,
+     "per_class_recall": [
+      0.0,
+      0.0,
+      0.15384615384615385,
+      0.8571428571428571,
+      0.75,
+      0.0
+     ],
+     "accuracy_unanswered_as_error": 0.22666666666666666,
+     "macro_f1_unanswered_as_error": 0.16666666666666666
+    },
+    "A24_adaptive": {
+     "n_answered": 58,
+     "answer_rate": 0.7733333333333333,
+     "accuracy": 0.25862068965517243,
+     "macro_f1": 0.17588932806324112,
+     "per_class_recall": [
+      0.0,
+      0.0,
+      0.15384615384615385,
+      0.8571428571428571,
+      0.5833333333333334,
+      0.0
+     ],
+     "accuracy_unanswered_as_error": 0.2,
+     "macro_f1_unanswered_as_error": 0.1471811264179231
+    },
+    "A26_gate": {
+     "n_answered": 58,
+     "answer_rate": 0.7733333333333333,
+     "accuracy": 0.3793103448275862,
+     "macro_f1": 0.3440355940355941,
+     "per_class_recall": [
+      0.0,
+      0.36363636363636365,
+      0.15384615384615385,
+      0.8571428571428571,
+      0.75,
+      0.125
+     ],
+     "accuracy_unanswered_as_error": 0.29333333333333333,
+     "macro_f1_unanswered_as_error": 0.30007558578987154,
+     "w_route_mean": 1.0,
+     "w_route_share_gt_0.5": 1.0,
+     "gate_replaced_m_a24_fixed_points": 0.9827586206896551,
+     "pred_diff_vs_A24_adaptive": 19
+    },
+    "A26_gate_abstain": {
+     "n_answered": 13,
+     "answer_rate": 0.17333333333333334,
+     "accuracy": 0.5384615384615384,
+     "macro_f1": 0.23750000000000002,
+     "per_class_recall": [
+      0.0,
+      null,
+      0.0,
+      1.0,
+      0.6666666666666666,
+      null
+     ],
+     "accuracy_unanswered_as_error": 0.09333333333333334,
+     "macro_f1_unanswered_as_error": 0.09506172839506173
+    },
+    "A26_gate_qabstain": {
+     "n_answered": 13,
+     "answer_rate": 0.17333333333333334,
+     "accuracy": 0.5384615384615384,
+     "macro_f1": 0.23750000000000002,
+     "per_class_recall": [
+      0.0,
+      null,
+      0.0,
+      1.0,
+      0.6666666666666666,
+      null
+     ],
+     "accuracy_unanswered_as_error": 0.09333333333333334,
+     "macro_f1_unanswered_as_error": 0.09506172839506173
+    }
+   }
+  },
+  "noise_lowres": {
+   "tier": "heavy",
+   "n_clips": 75,
+   "n_verdict": 59,
+   "frame_coverage": 0.5109356014580801,
+   "gate": {
+    "threshold": 0.1967659741640091,
+    "n_low_all": 75,
+    "rate_low_all": 1.0,
+    "n_low_verdict": 59,
+    "reasons_all": {
+     "过暗": 75,
+     "压缩/低清": 75
+    }
+   },
+   "warnings": {
+    "quality_low_all_clips": 75,
+    "quality_low_verdict_clips": 59,
+    "quality_low_routed_accuracy": 0.864406779661017,
+    "quality_ok_routed_accuracy": null,
+    "quality_low_catches_routed_errors": 8,
+    "routed_errors_total": 8,
+    "conf_low_verdict_clips": 48,
+    "conf_low_routed_accuracy": 0.8333333333333334,
+    "conf_ok_routed_accuracy": 1.0,
+    "conf_low_catches_routed_errors": 8,
+    "conf_low_share_among_routed_errors": 1.0,
+    "member_disagree_verdict_clips": 24,
+    "any_warning_verdict_clips": 59,
+    "any_warning_catches_routed_errors": 8,
+    "quality_low_reasons_all": {
+     "过暗": 75,
+     "压缩/低清": 75
+    }
+   },
+   "models": {
+    "ENS": {
+     "n_answered": 59,
+     "answer_rate": 0.7866666666666666,
+     "accuracy": 0.576271186440678,
+     "macro_f1": 0.5269947279815701,
+     "per_class_recall": [
+      0.42857142857142855,
+      0.5833333333333334,
+      0.46153846153846156,
+      1.0,
+      0.9,
+      0.0
+     ],
+     "accuracy_unanswered_as_error": 0.4533333333333333,
+     "macro_f1_unanswered_as_error": 0.46471325945010156
+    },
+    "A24_adaptive": {
+     "n_answered": 59,
+     "answer_rate": 0.7866666666666666,
+     "accuracy": 0.559322033898305,
+     "macro_f1": 0.5149585921325052,
+     "per_class_recall": [
+      0.14285714285714285,
+      0.6666666666666666,
+      0.3076923076923077,
+      1.0,
+      0.9,
+      0.25
+     ],
+     "accuracy_unanswered_as_error": 0.44,
+     "macro_f1_unanswered_as_error": 0.4623826591568527
+    },
+    "A26_gate": {
+     "n_answered": 59,
+     "answer_rate": 0.7866666666666666,
+     "accuracy": 0.864406779661017,
+     "macro_f1": 0.8709859934116227,
+     "per_class_recall": [
+      0.8571428571428571,
+      0.8333333333333334,
+      0.8461538461538461,
+      1.0,
+      0.9,
+      0.75
+     ],
+     "accuracy_unanswered_as_error": 0.68,
+     "macro_f1_unanswered_as_error": 0.782778574082922,
+     "w_route_mean": 1.0,
+     "w_route_share_gt_0.5": 1.0,
+     "gate_replaced_m_a24_fixed_points": 1.0,
+     "pred_diff_vs_A24_adaptive": 24
+    },
+    "A26_gate_abstain": {
+     "n_answered": 11,
+     "answer_rate": 0.14666666666666667,
+     "accuracy": 1.0,
+     "macro_f1": 0.8333333333333334,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      null
+     ],
+     "accuracy_unanswered_as_error": 0.14666666666666667,
+     "macro_f1_unanswered_as_error": 0.22116402116402115
+    },
+    "A26_gate_qabstain": {
+     "n_answered": 11,
+     "answer_rate": 0.14666666666666667,
+     "accuracy": 1.0,
+     "macro_f1": 0.8333333333333334,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      null
+     ],
+     "accuracy_unanswered_as_error": 0.14666666666666667,
+     "macro_f1_unanswered_as_error": 0.22116402116402115
+    }
+   }
+  },
+  "dim_patch_torso": {
+   "tier": "heavy",
+   "n_clips": 75,
+   "n_verdict": 74,
+   "frame_coverage": 0.8289793438639125,
+   "gate": {
+    "threshold": 0.1967659741640091,
+    "n_low_all": 75,
+    "rate_low_all": 1.0,
+    "n_low_verdict": 74,
+    "reasons_all": {
+     "过暗": 75,
+     "压缩/低清": 75
+    }
+   },
+   "warnings": {
+    "quality_low_all_clips": 75,
+    "quality_low_verdict_clips": 74,
+    "quality_low_routed_accuracy": 0.9054054054054054,
+    "quality_ok_routed_accuracy": null,
+    "quality_low_catches_routed_errors": 7,
+    "routed_errors_total": 7,
+    "conf_low_verdict_clips": 23,
+    "conf_low_routed_accuracy": 0.6956521739130435,
+    "conf_ok_routed_accuracy": 1.0,
+    "conf_low_catches_routed_errors": 7,
+    "conf_low_share_among_routed_errors": 1.0,
+    "member_disagree_verdict_clips": 13,
+    "any_warning_verdict_clips": 74,
+    "any_warning_catches_routed_errors": 7,
+    "quality_low_reasons_all": {
+     "过暗": 75,
+     "压缩/低清": 75
+    }
+   },
+   "models": {
+    "ENS": {
+     "n_answered": 74,
+     "answer_rate": 0.9866666666666667,
+     "accuracy": 0.7432432432432432,
+     "macro_f1": 0.7336910432969614,
+     "per_class_recall": [
+      0.875,
+      0.4166666666666667,
+      0.6153846153846154,
+      0.8666666666666667,
+      1.0,
+      0.5
+     ],
+     "accuracy_unanswered_as_error": 0.7333333333333333,
+     "macro_f1_unanswered_as_error": 0.729322763727069
+    },
+    "A24_adaptive": {
+     "n_answered": 74,
+     "answer_rate": 0.9866666666666667,
+     "accuracy": 0.8648648648648649,
+     "macro_f1": 0.8663000114406764,
+     "per_class_recall": [
+      0.875,
+      0.9166666666666666,
+      0.6153846153846154,
+      0.9333333333333333,
+      1.0,
+      0.75
+     ],
+     "accuracy_unanswered_as_error": 0.8533333333333334,
+     "macro_f1_unanswered_as_error": 0.8623784428132254
+    },
+    "A26_gate": {
+     "n_answered": 74,
+     "answer_rate": 0.9866666666666667,
+     "accuracy": 0.9054054054054054,
+     "macro_f1": 0.9119841269841271,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.6923076923076923,
+      0.8666666666666667,
+      1.0,
+      0.875
+     ],
+     "accuracy_unanswered_as_error": 0.8933333333333333,
+     "macro_f1_unanswered_as_error": 0.9066475095785441,
+     "w_route_mean": 1.0,
+     "w_route_share_gt_0.5": 1.0,
+     "gate_replaced_m_a24_fixed_points": 0.9864864864864865,
+     "pred_diff_vs_A24_adaptive": 11
+    },
+    "A26_gate_abstain": {
+     "n_answered": 51,
+     "answer_rate": 0.68,
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.68,
+     "macro_f1_unanswered_as_error": 0.7720242720242719
+    },
+    "A26_gate_qabstain": {
+     "n_answered": 51,
+     "answer_rate": 0.68,
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.68,
+     "macro_f1_unanswered_as_error": 0.7720242720242719
+    }
+   }
+  },
+  "heavy_patch_lower": {
+   "tier": "heavy",
+   "n_clips": 75,
+   "n_verdict": 75,
+   "frame_coverage": 0.9264884568651276,
+   "gate": {
+    "threshold": 0.1967659741640091,
+    "n_low_all": 75,
+    "rate_low_all": 1.0,
+    "n_low_verdict": 75,
+    "reasons_all": {
+     "过暗": 75,
+     "压缩/低清": 75
+    }
+   },
+   "warnings": {
+    "quality_low_all_clips": 75,
+    "quality_low_verdict_clips": 75,
+    "quality_low_routed_accuracy": 0.9466666666666667,
+    "quality_ok_routed_accuracy": null,
+    "quality_low_catches_routed_errors": 4,
+    "routed_errors_total": 4,
+    "conf_low_verdict_clips": 23,
+    "conf_low_routed_accuracy": 0.8260869565217391,
+    "conf_ok_routed_accuracy": 1.0,
+    "conf_low_catches_routed_errors": 4,
+    "conf_low_share_among_routed_errors": 1.0,
+    "member_disagree_verdict_clips": 9,
+    "any_warning_verdict_clips": 75,
+    "any_warning_catches_routed_errors": 4,
+    "quality_low_reasons_all": {
+     "过暗": 75,
+     "压缩/低清": 75
+    }
+   },
+   "models": {
+    "ENS": {
+     "n_answered": 75,
+     "answer_rate": 1.0,
+     "accuracy": 0.8933333333333333,
+     "macro_f1": 0.8763869463869464,
+     "per_class_recall": [
+      0.75,
+      1.0,
+      0.8461538461538461,
+      0.9375,
+      1.0,
+      0.625
+     ],
+     "accuracy_unanswered_as_error": 0.8933333333333333,
+     "macro_f1_unanswered_as_error": 0.8763869463869464
+    },
+    "A24_adaptive": {
+     "n_answered": 75,
+     "answer_rate": 1.0,
+     "accuracy": 0.9066666666666666,
+     "macro_f1": 0.893987558987559,
+     "per_class_recall": [
+      0.75,
+      1.0,
+      0.8461538461538461,
+      0.9375,
+      1.0,
+      0.75
+     ],
+     "accuracy_unanswered_as_error": 0.9066666666666666,
+     "macro_f1_unanswered_as_error": 0.893987558987559
+    },
+    "A26_gate": {
+     "n_answered": 75,
+     "answer_rate": 1.0,
+     "accuracy": 0.9466666666666667,
+     "macro_f1": 0.9490681003584229,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      0.9444444444444444,
+      0.875
+     ],
+     "accuracy_unanswered_as_error": 0.9466666666666667,
+     "macro_f1_unanswered_as_error": 0.9490681003584229,
+     "w_route_mean": 1.0,
+     "w_route_share_gt_0.5": 1.0,
+     "gate_replaced_m_a24_fixed_points": 1.0,
+     "pred_diff_vs_A24_adaptive": 7
+    },
+    "A26_gate_abstain": {
+     "n_answered": 52,
+     "answer_rate": 0.6933333333333334,
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.6933333333333334,
+     "macro_f1_unanswered_as_error": 0.7206385772396885
+    },
+    "A26_gate_qabstain": {
+     "n_answered": 52,
+     "answer_rate": 0.6933333333333334,
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.6933333333333334,
+     "macro_f1_unanswered_as_error": 0.7206385772396885
+    }
+   }
+  },
+  "overexposed": {
+   "tier": "heavy",
+   "n_clips": 75,
+   "n_verdict": 75,
+   "frame_coverage": 0.9589914945321992,
+   "gate": {
+    "threshold": 0.1967659741640091,
+    "n_low_all": 75,
+    "rate_low_all": 1.0,
+    "n_low_verdict": 75,
+    "reasons_all": {
+     "过曝": 75,
+     "模糊": 56,
+     "压缩/低清": 65
+    }
+   },
+   "warnings": {
+    "quality_low_all_clips": 75,
+    "quality_low_verdict_clips": 75,
+    "quality_low_routed_accuracy": 0.96,
+    "quality_ok_routed_accuracy": null,
+    "quality_low_catches_routed_errors": 3,
+    "routed_errors_total": 3,
+    "conf_low_verdict_clips": 9,
+    "conf_low_routed_accuracy": 0.6666666666666666,
+    "conf_ok_routed_accuracy": 1.0,
+    "conf_low_catches_routed_errors": 3,
+    "conf_low_share_among_routed_errors": 1.0,
+    "member_disagree_verdict_clips": 3,
+    "any_warning_verdict_clips": 75,
+    "any_warning_catches_routed_errors": 3,
+    "quality_low_reasons_all": {
+     "过曝": 75,
+     "模糊": 56,
+     "压缩/低清": 65
+    }
+   },
+   "models": {
+    "ENS": {
+     "n_answered": 75,
+     "answer_rate": 1.0,
+     "accuracy": 0.96,
+     "macro_f1": 0.9600500694322206,
+     "per_class_recall": [
+      1.0,
+      0.9166666666666666,
+      0.9230769230769231,
+      1.0,
+      1.0,
+      0.875
+     ],
+     "accuracy_unanswered_as_error": 0.96,
+     "macro_f1_unanswered_as_error": 0.9600500694322206
+    },
+    "A24_adaptive": {
+     "n_answered": 75,
+     "answer_rate": 1.0,
+     "accuracy": 0.9866666666666667,
+     "macro_f1": 0.9882828282828283,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.9866666666666667,
+     "macro_f1_unanswered_as_error": 0.9882828282828283
+    },
+    "A26_gate": {
+     "n_answered": 75,
+     "answer_rate": 1.0,
+     "accuracy": 0.96,
+     "macro_f1": 0.9542214437470605,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      1.0,
+      0.875
+     ],
+     "accuracy_unanswered_as_error": 0.96,
+     "macro_f1_unanswered_as_error": 0.9542214437470605,
+     "w_route_mean": 1.0,
+     "w_route_share_gt_0.5": 1.0,
+     "gate_replaced_m_a24_fixed_points": 1.0,
+     "pred_diff_vs_A24_adaptive": 3
+    },
+    "A26_gate_abstain": {
+     "n_answered": 66,
+     "answer_rate": 0.88,
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.88,
+     "macro_f1_unanswered_as_error": 0.9213581958838125
+    },
+    "A26_gate_qabstain": {
+     "n_answered": 66,
+     "answer_rate": 0.88,
+     "accuracy": 1.0,
+     "macro_f1": 1.0,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.88,
+     "macro_f1_unanswered_as_error": 0.9213581958838125
+    }
+   }
+  },
+  "stack_heavy_patch": {
+   "tier": "heavy",
+   "n_clips": 75,
+   "n_verdict": 75,
+   "frame_coverage": 0.8405224787363305,
+   "gate": {
+    "threshold": 0.1967659741640091,
+    "n_low_all": 75,
+    "rate_low_all": 1.0,
+    "n_low_verdict": 75,
+    "reasons_all": {
+     "过暗": 75,
+     "压缩/低清": 75
+    }
+   },
+   "warnings": {
+    "quality_low_all_clips": 75,
+    "quality_low_verdict_clips": 75,
+    "quality_low_routed_accuracy": 0.8933333333333333,
+    "quality_ok_routed_accuracy": null,
+    "quality_low_catches_routed_errors": 8,
+    "routed_errors_total": 8,
+    "conf_low_verdict_clips": 21,
+    "conf_low_routed_accuracy": 0.7142857142857143,
+    "conf_ok_routed_accuracy": 0.9629629629629629,
+    "conf_low_catches_routed_errors": 6,
+    "conf_low_share_among_routed_errors": 0.75,
+    "member_disagree_verdict_clips": 9,
+    "any_warning_verdict_clips": 75,
+    "any_warning_catches_routed_errors": 8,
+    "quality_low_reasons_all": {
+     "过暗": 75,
+     "压缩/低清": 75
+    }
+   },
+   "models": {
+    "ENS": {
+     "n_answered": 75,
+     "answer_rate": 1.0,
+     "accuracy": 0.8533333333333334,
+     "macro_f1": 0.8487950645845382,
+     "per_class_recall": [
+      0.875,
+      1.0,
+      0.8461538461538461,
+      0.9375,
+      0.8333333333333334,
+      0.5
+     ],
+     "accuracy_unanswered_as_error": 0.8533333333333334,
+     "macro_f1_unanswered_as_error": 0.8487950645845382
+    },
+    "A24_adaptive": {
+     "n_answered": 75,
+     "answer_rate": 1.0,
+     "accuracy": 0.9066666666666666,
+     "macro_f1": 0.9058770858770858,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      1.0,
+      0.8333333333333334,
+      0.625
+     ],
+     "accuracy_unanswered_as_error": 0.9066666666666666,
+     "macro_f1_unanswered_as_error": 0.9058770858770858
+    },
+    "A26_gate": {
+     "n_answered": 75,
+     "answer_rate": 1.0,
+     "accuracy": 0.8933333333333333,
+     "macro_f1": 0.8912383912383911,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      0.9230769230769231,
+      0.9375,
+      0.8333333333333334,
+      0.625
+     ],
+     "accuracy_unanswered_as_error": 0.8933333333333333,
+     "macro_f1_unanswered_as_error": 0.8912383912383911,
+     "w_route_mean": 1.0,
+     "w_route_share_gt_0.5": 1.0,
+     "gate_replaced_m_a24_fixed_points": 1.0,
+     "pred_diff_vs_A24_adaptive": 6
+    },
+    "A26_gate_abstain": {
+     "n_answered": 54,
+     "answer_rate": 0.72,
+     "accuracy": 0.9629629629629629,
+     "macro_f1": 0.9769841269841271,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.8666666666666667,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.6933333333333334,
+     "macro_f1_unanswered_as_error": 0.7589893529409659
+    },
+    "A26_gate_qabstain": {
+     "n_answered": 54,
+     "answer_rate": 0.72,
+     "accuracy": 0.9629629629629629,
+     "macro_f1": 0.9769841269841271,
+     "per_class_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.8666666666666667,
+      1.0
+     ],
+     "accuracy_unanswered_as_error": 0.6933333333333334,
+     "macro_f1_unanswered_as_error": 0.7589893529409659
+    }
+   }
+  }
+ }
+}

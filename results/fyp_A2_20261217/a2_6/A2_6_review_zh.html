@@ -1,0 +1,125 @@
+<!DOCTYPE html><html lang='zh-CN'><head><meta charset='utf-8'><title>A2.6 输入质量门控路由 + 低质量/低可信警示</title><style>
+:root{--bg:#f7f8fa;--card:#fff;--ink:#1c2430;--muted:#5b6b7f;--line:#dfe5ec;
+      --accent:#1f5fbf;--good:#e9f7ee;--warn:#fff4d6;--bad:#ffe1e1;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+     font:14px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif}
+.wrap{max-width:1320px;margin:0 auto;padding:28px 34px 60px}
+h1{font-size:22px;margin:0 0 4px}
+h2{font-size:16px;margin:26px 0 8px;padding-bottom:5px;border-bottom:1px solid var(--line)}
+h3{font-size:13.5px;margin:14px 0 3px}
+.sub{color:var(--muted);font-size:12.5px;margin:0 0 14px}
+.callout{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);
+         padding:12px 16px;border-radius:8px;margin:10px 0 14px;font-size:13px}
+.callout b{color:#0b4f9c}
+.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:8px 0 12px;font-size:12.8px}
+.formula{background:#f3f6fa;border:1px solid var(--line);border-radius:6px;padding:8px 12px;font-family:ui-monospace,Menlo,monospace;font-size:12.3px;margin:6px 0 10px;white-space:pre-wrap}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--card);font-size:12px;
+      border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:8px 0 10px}
+th{background:#eef2f7;text-align:right;font-weight:600;padding:7px;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+td{padding:6px 7px;border-bottom:1px solid #eef1f5;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+td.good{background:var(--good);color:#0b6b3a;font-weight:600}
+td.bad{background:var(--bad);font-weight:600}
+.note{color:var(--muted);font-size:12px;margin:2px 0 10px}
+ul{margin:6px 0 10px;padding-left:20px}
+li{margin:4px 0}
+img{max-width:100%;border:1px solid var(--line);border-radius:8px;background:#fff}
+code{background:#eef2f7;padding:1px 5px;border-radius:4px;font-size:12px}
+.tag{display:inline-block;background:#eef2f7;border:1px solid var(--line);border-radius:10px;padding:0 8px;margin:0 3px 3px 0;font-size:11.5px}
+</style></head><body><div class='wrap'>
+<h1>A2.6 输入质量门控路由 + 低质量 / 低可信警示</h1>
+<p class='sub'>FYP Track A · 2026-12-19 · 同一 75 条 test clip 与 A2.5 的 13 个组合退化条件；被测 = 冻结 ENS / A2.4 缺失自适应 / <b>A2.6 质量门控路由</b>；门控模型只用 225 条训练 clips 的合成退化拟合</p>
+<div class='callout'><b>结论先行：</b>
+<b>能补，而且补得很明显，但它只负责“把极端画质路由给更稳的 RF 成员 + 提醒人”</b>。测试集上质量门控在 7 个正常/轻档条件共 525 个 clip-条件里 <b>0 次误报</b>（质量分最高 0.175 &lt; 阈值 0.197），在 7 个重档条件 525 个里 <b>全部触发</b>（最低 0.702）。<br>
+重档 7 条件平均 macro-F1：冻结 ENS 0.702 → A2.4 自适应 0.726 → <b>A2.6 门控 0.837</b>（对 A2.4 <b>+0.110</b>，对冻结 ENS +0.134）；全部 13 条件均值 0.832 → 0.853 → <b>0.912</b>；clean / 轻档 6 条件保持 <b>1.000</b> 不变。提升最大的 noise_lowres（0.515 → 0.871），5/7 个重档高于 A2.4。<br>
+<b>有代价与边界</b>：overexposed、stack_heavy_patch 上比 A2.4 低（门控把所有重档都交给 RF，而这两个条件 RF 单独略弱）；最重的 <code>dark_blur</code> 即使路由到 RF 也只有 0.344（58/75 能出结论），不是靠路由能救的——这时<b>警示</b>才是兜底。<br>
+<b>警示</b>：“输入质量低”在重档召回 100%、正常/轻档误报 0（合成条件太干净，真实场景会有灰区）；“可信度低”（top1&lt;0.60 或 top1−top2&lt;0.20 或两成员不一致）罩住了路由后 64/72 个错误，但也在每个正常/轻档条件上误标 1–3 条（都判对，偏保守）。<b>建议把警示当“提示人工复核”而不是自动弃答</b>：弃答可让回答里准确率变 1.000，但覆盖会掉到 15–88%。</div>
+<img src='figures/fig_A2_6_quality_gate.png' alt='A2.6 质量门控三联图'>
+<p class='note'>图 (a) 每条件门控分（竖线=最小–最大，横线=中位，红虚线=阈值）；(b) 重档 7 条件 macro-F1（出结论口径）三联：冻结 ENS / A2.4 自适应 / A2.6 门控；(c) 可信度低警示触发率（柱）与罩住的错误数/总错误数（柱顶数字）。</p>
+<h2>1 · 方法（一句话：画质门控 → 融合权重切向 RF + 两条警示）</h2>
+<div class='formula'>w_route = max( w_rf_m(m),  1.0 if quality_low else 0.5 )
+p_route = w_route · p_RF(A2.2) + (1 − w_route) · p_LSTM_mask(A2.3)
+
+quality_low = P_severe(图像质量统计) ≥ threshold
+P_severe = 标准化 LogisticRegression(10 维图像质量统计；只用训练 clips 合成退化拟合)
+threshold = 训练集 OOF 负样本(clean+light)的 99.5% 分位 → 可接受画面误报 ≤0.5%
+confidence_low = (top1 < 0.60) 或 (top1 − top2 < 0.20) 或 (RF top1 ≠ LSTM_mask top1)</div>
+<div class='box'><b>图像质量统计（10 维，全部在退化帧进 YOLO 之前算，无标签、无额外模型推理）：</b>亮度均值 / 标准差 / p05 / p95 / 暗像素占比(≤16) / 过曝占比(≥240)；原分辨率中心 256×256 裁剪上的 Laplacian 方差、对比度归一化清晰度、高通 MAD 噪声估计、8×8 块边界差归一化（JPEG 块效应）。<br><b>为什么只用训练 clips 标定：</b>对 225 条训练 clips 也跑同样的 14 个合成条件（clean/轻档=0，重档=1），按 clip 分组 5 折 OOF 选阈值；阈值/系数从不看 test 标签。<b>test 的 75 条</b>只用于最终评测。</div>
+<h2>2 · 质量门控在 test 上的触发情况</h2>
+<div class='tablewrap'><table><thead><tr><th>条件</th><th>档位</th><th>判为低质量</th><th>q_prob 最小/中位/最大</th><th>重档触发原因（全 clip 计数）</th></tr></thead><tbody>
+<tr><td>clean</td><td>干净</td><td>0/75</td><td>0.000 / 0.000 / 0.001</td><td>—</td></tr>
+<tr><td>dim_blur</td><td>轻档</td><td>0/75</td><td>0.011 / 0.029 / 0.162</td><td>—</td></tr>
+<tr><td>dim_noise</td><td>轻档</td><td>0/75</td><td>0.000 / 0.003 / 0.016</td><td>—</td></tr>
+<tr><td>warm_dim</td><td>轻档</td><td>0/75</td><td>0.000 / 0.000 / 0.002</td><td>—</td></tr>
+<tr><td>lowres_jpeg</td><td>轻档</td><td>0/75</td><td>0.000 / 0.000 / 0.003</td><td>—</td></tr>
+<tr><td>dim_patch_lower</td><td>轻档</td><td>0/75</td><td>0.000 / 0.032 / 0.175</td><td>—</td></tr>
+<tr><td>stack_mild</td><td>轻档</td><td>0/75</td><td>0.002 / 0.019 / 0.160</td><td>—</td></tr>
+<tr><td>stack_heavy</td><td>重档</td><td>75/75</td><td>0.904 / 0.990 / 0.998</td><td>过暗 75、压缩/低清 72</td></tr>
+<tr><td>dark_blur</td><td>重档</td><td>75/75</td><td>1.000 / 1.000 / 1.000</td><td>过暗 75、压缩/低清 75</td></tr>
+<tr><td>noise_lowres</td><td>重档</td><td>75/75</td><td>0.930 / 1.000 / 1.000</td><td>过暗 75、压缩/低清 75</td></tr>
+<tr><td>dim_patch_torso</td><td>重档</td><td>75/75</td><td>0.860 / 0.987 / 1.000</td><td>过暗 75、压缩/低清 75</td></tr>
+<tr><td>heavy_patch_lower</td><td>重档</td><td>75/75</td><td>0.893 / 1.000 / 1.000</td><td>过暗 75、压缩/低清 75</td></tr>
+<tr><td>overexposed</td><td>重档</td><td>75/75</td><td>0.702 / 1.000 / 1.000</td><td>过曝 75、压缩/低清 65、模糊 56</td></tr>
+<tr><td>stack_heavy_patch</td><td>重档</td><td>75/75</td><td>0.813 / 0.999 / 1.000</td><td>过暗 75、压缩/低清 75</td></tr>
+</tbody></table></div>
+<p class='note'>阈值 = 0.197（训练集 OOF 选出的）。train 上 GroupKFold OOF AUC = 1.000；train 轻档有少量误报（dim_blur 1.3%、dim_patch_lower 2.2%），test 上全部 0 误报，因为同一房间/机位/动作集上的合成退化签名非常稳定。<b>真实场景画质会连续变化，不能指望这种完美间隔。</b></p>
+<h2>3 · 路由效果（宏观 macro-F1，出结论口径）</h2>
+<div class='tablewrap'><table><thead><tr><th>重档条件</th><th>出结论</th><th>冻结 ENS</th><th>A2.4 自适应</th><th>A2.6 门控</th><th>Δ vs ENS</th><th>Δ vs A2.4</th><th>A2.6 无结论计错</th></tr></thead><tbody>
+<tr><td>stack_heavy</td><td>75/75</td><td>0.771</td><td>0.739</td><td class="good">0.935</td><td>+0.164</td><td>+0.196</td><td>0.935</td></tr>
+<tr><td>dark_blur</td><td>58/75</td><td>0.200</td><td>0.176</td><td class="good">0.344</td><td>+0.144</td><td>+0.168</td><td>0.300</td></tr>
+<tr><td>noise_lowres</td><td>59/75</td><td>0.527</td><td>0.515</td><td class="good">0.871</td><td>+0.344</td><td>+0.356</td><td>0.783</td></tr>
+<tr><td>dim_patch_torso</td><td>74/75</td><td>0.734</td><td>0.866</td><td class="good">0.912</td><td>+0.178</td><td>+0.046</td><td>0.907</td></tr>
+<tr><td>heavy_patch_lower</td><td>75/75</td><td>0.876</td><td>0.894</td><td class="good">0.949</td><td>+0.073</td><td>+0.055</td><td>0.949</td></tr>
+<tr><td>overexposed</td><td>75/75</td><td>0.960</td><td>0.988</td><td class="bad">0.954</td><td>-0.006</td><td>-0.034</td><td>0.954</td></tr>
+<tr><td>stack_heavy_patch</td><td>75/75</td><td>0.849</td><td>0.906</td><td>0.891</td><td>+0.042</td><td>-0.015</td><td>0.891</td></tr>
+<tr><td><b>重档均值</b></td><td></td><td>0.702</td><td>0.726</td><td><b>0.837</b></td><td>+0.134</td><td>+0.110</td><td></td></tr>
+</tbody></table></div>
+<div class='box'><b>怎么读：</b>① test 上所有重档 clip 都被门控触发 → A2.6 的重档成绩 = A2.2 RF 成员单独成绩（A2.5 里看到 RF 在 6/7 重档强于 LSTM+mask）；② 绿色 = 比 A2.4 高 ≥0.005；红色 = 低 ≥0.02；③ 负向的两个条件都是“全重档路由到 RF”的代价：<code>overexposed</code>（RF 0.954 vs A2.4 0.988）与 <code>stack_heavy_patch</code>（0.891 vs 0.906）；④ “无结论计错”把无结论 clip 记 -1 参加 macro-F1，更保守，尤其要一起看 <code>dark_blur</code>（58/75）与 <code>noise_lowres</code>（59/75）。</div>
+<div class='tablewrap'><table><thead><tr><th>正常/轻档</th><th>门控触发</th><th>冻结 ENS</th><th>A2.4 自适应</th><th>A2.6 门控</th></tr></thead><tbody>
+<tr><td>clean</td><td>0/75</td><td>0.989</td><td>1.000</td><td>1.000</td></tr>
+<tr><td>dim_blur</td><td>0/75</td><td>0.989</td><td>1.000</td><td>1.000</td></tr>
+<tr><td>dim_noise</td><td>0/75</td><td>0.989</td><td>1.000</td><td>1.000</td></tr>
+<tr><td>warm_dim</td><td>0/75</td><td>0.989</td><td>1.000</td><td>1.000</td></tr>
+<tr><td>lowres_jpeg</td><td>0/75</td><td>0.977</td><td>1.000</td><td>1.000</td></tr>
+<tr><td>dim_patch_lower</td><td>0/75</td><td>0.961</td><td>1.000</td><td>1.000</td></tr>
+<tr><td>stack_mild</td><td>0/75</td><td>0.989</td><td>1.000</td><td>1.000</td></tr>
+</tbody></table></div>
+<p class='note'>正常 / 轻档门控 0 触发 → A2.6 完全沿用 A2.4（1.000 全对），没有任何误伤。</p>
+<h2>4 · 两条警示：输入质量低 + 可信度低</h2>
+<div class='box'><b>输入质量低（input_quality_low）</b>：画质门控触发；原因标签由特征对干净参考分位的偏离给出（过暗 / 过曝 / 模糊 / 噪声 / 压缩低清）。本实验 7 个正常+轻档条件共 525 clip-条件 0 触发；重档 525 全触发（暗类：过暗+压缩/低清；过曝类：过曝+模糊+压缩/低清）。<br><b>可信度低（confidence_low）</b>：融合后 top1 概率 &lt;0.60，或 top1−top2 &lt;0.20，或 RF 成员与 LSTM+mask 成员 top1 不一致（预注册规则，未按 test 调）。</div>
+<div class='tablewrap'><table><thead><tr><th>重档条件</th><th>质量低警示</th><th>conf_low 触发(出结论)</th><th>触发者路由准确率</th><th>未触发者路由准确率</th><th>路由错误数</th><th>conf_low 罩住错误</th></tr></thead><tbody>
+<tr><td>stack_heavy</td><td>75/75</td><td>33/75</td><td>81.8%</td><td>100.0%</td><td>6</td><td>6/6</td></tr>
+<tr><td>dark_blur</td><td>75/75</td><td>45/58</td><td>33.3%</td><td>53.8%</td><td>36</td><td>30/36</td></tr>
+<tr><td>noise_lowres</td><td>75/75</td><td>48/59</td><td>83.3%</td><td>100.0%</td><td>8</td><td>8/8</td></tr>
+<tr><td>dim_patch_torso</td><td>75/75</td><td>23/74</td><td>69.6%</td><td>100.0%</td><td>7</td><td>7/7</td></tr>
+<tr><td>heavy_patch_lower</td><td>75/75</td><td>23/75</td><td>82.6%</td><td>100.0%</td><td>4</td><td>4/4</td></tr>
+<tr><td>overexposed</td><td>75/75</td><td>9/75</td><td>66.7%</td><td>100.0%</td><td>3</td><td>3/3</td></tr>
+<tr><td>stack_heavy_patch</td><td>75/75</td><td>21/75</td><td>71.4%</td><td>96.3%</td><td>8</td><td>6/8</td></tr>
+</tbody></table></div>
+<p class='note'>正常/轻档上 conf_low 误标：clean 2/75, dim_blur 2/75, dim_noise 2/75, warm_dim 1/75, lowres_jpeg 2/75, dim_patch_lower 3/75, stack_mild 3/75（全判对，偏保守）。路由错误共 64/72 被 conf_low 罩住，剩下未罩住的 8 个 = <code>dark_blur</code> 6 个 + <code>stack_heavy_patch</code> 2 个（高置信但错，正是质量警示 100% 已触发、但置信规则看不出的形态）。</p>
+<h3>如果把警示当“弃答”会怎样（可选变体，仅作取舍参考）</h3>
+<div class='tablewrap'><table><thead><tr><th>重档条件</th><th>conf_low 弃答后回答数</th><th>弃答后 macro-F1（答者口径）</th><th>弃答后无结论计错 macro-F1</th><th>不弃答 A2.6 macro-F1</th></tr></thead><tbody>
+<tr><td>stack_heavy</td><td>42/75 (56.0%)</td><td>1.000</td><td>0.606</td><td>0.935</td></tr>
+<tr><td>dark_blur</td><td>13/58 (17.3%)</td><td>0.238</td><td>0.095</td><td>0.344</td></tr>
+<tr><td>noise_lowres</td><td>11/59 (14.7%)</td><td>0.833</td><td>0.221</td><td>0.871</td></tr>
+<tr><td>dim_patch_torso</td><td>51/74 (68.0%)</td><td>1.000</td><td>0.772</td><td>0.912</td></tr>
+<tr><td>heavy_patch_lower</td><td>52/75 (69.3%)</td><td>1.000</td><td>0.721</td><td>0.949</td></tr>
+<tr><td>overexposed</td><td>66/75 (88.0%)</td><td>1.000</td><td>0.921</td><td>0.954</td></tr>
+<tr><td>stack_heavy_patch</td><td>54/75 (72.0%)</td><td>0.977</td><td>0.759</td><td>0.891</td></tr>
+</tbody></table></div>
+<p class='note'>弃答（conf_low → 不出结论）让“回答了的部分”几乎全对（多数 1.000），但覆盖掉得厉害（<code>noise_lowres</code> 只剩 15%，<code>dark_blur</code> 17%），按无结论计错口径反而远差于直接给答案。因此建议：<b>警示只做风险提示</b>（UI 角标/日志），不自动弃答；除非应用场景明确要“宁缺毋滥”。</p>
+<h2>5 · 诚实局限（必须和上面的漂亮数字一起读）</h2>
+<ul>
+<li><b>路由方向不是独立发现</b>：把“低质量→更信 RF”这个方向，是从 A2.5 在这套 test 上看到 RF 在 6/7 重档更强推出来的；同一套合成条件上验证，属于方法验证，偏乐观，不是新数据上的确证。</li>
+<li><b>门控间隔过于完美</b>：test 正常/轻档最高分 0.175、重档最低分 0.702，阈值 0.197 夹在中间；train OOF 也几乎 1.000 AUC。这是同一房间、同一人、同一机位、合成退化参数离散的好处，真实摄像头/真实房间光线是连续的，门控会出现灰区，必须用真实录屏或用新增验证集重新标定阈值，不能把这个 0/100% 当真实世界预期。</li>
+<li><b>过曝是反例</b>：<code>overexposed</code> 上 RF 并不更强（0.954 vs A2.4 0.988，比冻结 ENS 0.960 还低 0.006）；门控只看“画质差不差”，不管“往哪个方向差”。若进一步做，可以把“过曝”单独分流到 LSTM+mask 或保持固定融合（但别再在 test 上调——用 train 退化验证即可）。</li>
+<li><b>最重条件仍弱</b>：<code>dark_blur</code> 路由后 0.344（58/75 出结论，无结论计错 0.300），<code>noise_lowres</code> 0.871（59/75，无结论计错 0.783），<code>stack_heavy_patch</code> 0.891。路由不是万灵药；画质低到检测器都丢人时，只能靠“低质量警示 + 人工复核/重拍”。</li>
+<li><b>样本与口径</b>：75 条 test；1 条 clip ≈ 0.013 macro-F1；重档里有 3 个条件有 16–17 条无结论 clip（出结论口径偏乐观，必须配无结论计错口径读）；所有退化都是合成、同人同屋同衣服 → 不等于真实环境证明。</li>
+</ul>
+<h2>6 · 下一步建议</h2>
+<ul><li><b>接着做（短期可落地）</b>：把 quality gate + 两条警示接进 <code>live_demo.py</code> / <code>ui_demo.py</code> 的 <code>--model missing</code> 路径（下一帧的原始帧算 10 维统计，画在 HUD 上：输入质量低/可信度低）；只在本地实机看效果，先不碰冻结模型。</li><li><b>补强（中期）</b>：录 1 组换房间/换灯/换机位的真实 clips 验证门控阈值与路由；若真实灰区误报高，改成软权重（质量分连续映射 w_rf）而不是硬切 0.5/1.0。</li><li><b>论文/答辩怎么写</b>：这轮是“发现失效边界（A2.5）→ 提出按图像质量路由 + 双重警示（A2.6）→ 重档均值 0.727→0.837、仍诚实地标出 dark_blur 0.344 与过曝反例”的完整闭环，比单报一个高分更站得住。</li></ul>
+<p class='note'>产物：<code>activity_demo/quality_gate.py</code>（质量特征+门控+警示）、<code>activity_demo/eval_A2_6.py</code>、<code>activity_demo/build_A2_6_report.py</code>；数据 <code>data/qstats_train.npz / qstats_test.npz / a2_6_eval.json / a2_6_clips.csv</code>；模型 <code>models/quality_monitor.joblib</code>；图表 <code>figures/fig_A2_6_quality_gate.png</code>。</p>
+</div></body></html>
