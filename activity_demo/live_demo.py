@@ -12,7 +12,8 @@ live_demo.py —— 实时多动作识别（给导师现场演示，多人版）
 .venv/bin/python activity_demo/live_demo.py               # RF+LSTM 融合（默认，最稳）
 .venv/bin/python activity_demo/live_demo.py --model rf     # 单 RF（保底）
 .venv/bin/python activity_demo/live_demo.py --model lstm   # 单 LSTM（导师要的时序模型）
-.venv/bin/python activity_demo/live_demo.py --model missing # A2.4：RF+LSTM+mask 缺失自适应融合
+.venv/bin/python activity_demo/live_demo.py --model missing # A2.6：A2.4 融合 + 画质门控路由 + 双警示
+.venv/bin/python activity_demo/live_demo.py --model missing --no-gate  # 退回 A2.4（无门控/警示）
 .venv/bin/python activity_demo/live_demo.py --debug        # 终判段落盘 npz（分析误判用）
 
 == 多人设计（2026-12-03 导师钦定的下一个任务）==
@@ -614,6 +615,9 @@ class PersonTracker:
         self.ankle_bad_cnt = 0        # 当前段内"腿出画"的特征帧计数
         self.seg_merged = False       # 当前段是否为合并救援段（debug/模拟器用）
         # ---- 显示状态（最近一帧的门控结果）----
+        # A2.6：最近一次融合预测的可信度低警示（top1/margin/成员分歧；
+        # 由主循环在 feed 后按 GatedMissingFusion.last 写入）
+        self.conf_low = False
         self.wrist_ok = True
         self.ankle_ok = True
         self.wrist_edge = False
@@ -1175,8 +1179,11 @@ def load_classes(model_name):
     return list(NAMES), 24
 
 
-def load_predictor(which, n_cls):
+def load_predictor(which, n_cls, gate=None):
     """统一接口：predict(window) -> (类别下标, 概率)。
+
+    返回的 predict 函数可带属性 `_gate_impl`（= GatedMissingFusion 实例，仅
+    --model missing 且 gate 非 None 时存在），主循环据此读双警示/路由诊断。
 
     RF 把窗口拍扁成 (1, 24*36)；LSTM 保留 (1, 24, 36)——
     输入口径的差异封在这里，主循环完全一致。
@@ -1202,6 +1209,16 @@ def load_predictor(which, n_cls):
 
     if which == "missing":
         # A2.4：RF(A2.2) + LSTM+mask(A2.3)，按窗口缺失比例自适应加权
+        # A2.6（gate 非 None）：再加画质门控路由 + 双警示包装
+        if gate is not None:
+            from quality_gate_live import GatedMissingFusion
+            g = GatedMissingFusion(gate)
+
+            def predict(w, _g=g):
+                return _g.predict(w)
+
+            predict._gate_impl = g
+            return predict, g.model_name
         from fusion_missing import load_missing_aware_predictor
         return load_missing_aware_predictor()
     if which == "lstm":
@@ -1358,6 +1375,8 @@ def main():
                     default="both")
     ap.add_argument("--debug", action="store_true",
                     help="把每个终判段的特征/判定落盘 npz（离线分析 live 误判用）")
+    ap.add_argument("--no-gate", action="store_true",
+                    help="A2.6：--model missing 默认带画质门控路由+双警示；加此开关退回 A2.4")
     args = ap.parse_args()
 
     if args.model in ("lstm", "both") and not os.path.exists(LSTM_PATH):
@@ -1373,7 +1392,13 @@ def main():
             return
 
     classes, seq_len = load_classes(args.model)
-    predict, model_name = load_predictor(args.model, len(classes))
+    # A2.6：--model missing 默认挂上画质门控（--no-gate 可退回 A2.4）
+    from quality_gate_live import gate_from_argv
+    gate, gate_msg = gate_from_argv(args)
+    if gate_msg:
+        print(gate_msg)
+    predict, model_name = load_predictor(args.model, len(classes), gate=gate)
+    gate_impl = getattr(predict, "_gate_impl", None)
     names = classes + [f"class{i}" for i in range(len(classes), 32)]
     upper_predict = load_upper_predictor() if UPPER_HEAD else None
     if upper_predict is not None:
@@ -1419,6 +1444,9 @@ def main():
             fps = 10.0 / max(time.time() - t_prev, 1e-6)
             t_prev = time.time()
 
+        if gate is not None:
+            gate.push_frame(frame)      # A2.6：YOLO 之前看原始输入画质（≈1ms）
+
         people = backend.process_frame(frame)
 
         # 幽灵过滤（2026-12-07）：半遮挡的人被反复分配新 ID、以及背景
@@ -1458,7 +1486,16 @@ def main():
                 kps_fed, _held = kp_guard.apply(
                     pid, person["keypoints"],
                     aspect=frame.shape[1] / max(1, frame.shape[0]))
+                c0 = gate_impl.calls if gate_impl is not None else -1
                 tr.feed(frame_idx, kps_fed)
+                if gate_impl is not None:
+                    # A2.6：feed 里若发生了融合预测 → 把该次的可信度低标志
+                    # 挂到这个人身上（HUD 标签显示 [low confidence]）
+                    if gate_impl.calls != c0:
+                        tr.conf_low = bool(gate_impl.last
+                                           and gate_impl.last["conf_low"])
+                    elif tr.guard_reason in ("routed-upper-head", "routed-upper"):
+                        tr.conf_low = False   # 专用头输出不在 A2.6 校准范围
                 # 画【补全后】的骨架（feed 里更新）：绿=实测、橙=hold 推断。
                 # 先 feed 再画，否则拿到的是上一帧的点。
                 frame = draw_skeleton(
@@ -1467,6 +1504,8 @@ def main():
                 # 每人头顶一行判定标签
                 text, color, prob = tr.render()
                 conf_txt = f"  {prob * 100:.0f}%" if prob is not None else ""
+                if gate_impl is not None and tr.conf_low and prob is not None:
+                    text += "  [low confidence]"
                 if not tr.ankle_ok:
                     text += "  [legs off]"
                 if tr.wrist_filled:
@@ -1502,8 +1541,11 @@ def main():
                 top_text += f" (+{len(carried)} held)"
             top_color = (0, 200, 0) if people else (0, 165, 255)
 
+        warn_txt = (gate.banner_text()
+                    if gate is not None and gate.low else "")
         frame = put_text(frame, top_text, top_color,
-                         f"({fps:.0f} fps) {model_name} multi-person")
+                         f"({fps:.0f} fps) {model_name} multi-person",
+                         warn=warn_txt)
         cv2.imshow(f"Live demo [{model_name}] (q to quit)", frame)
         if cv2.waitKey(1) & 0xFF == ord("q"):
             break
@@ -1526,8 +1568,26 @@ def main():
         print(f"[debug] {len(debug_log)} 个终判段已存 → {out}")
 
 
-def put_text(frame, label, color, right=""):
-    """顶部半透明条：左=总状态，右=fps/模型名。"""
+def draw_quality_banner(frame, text, y0=52):
+    """A2.6 画质警示横幅（全宽橙红条 + 黄字；空串不画，OpenCV 只能英文）。"""
+    if not text:
+        return frame
+    H, W = frame.shape[:2]
+    h = 28
+    y1 = min(H, y0 + h)
+    if y1 <= y0:
+        return frame
+    roi = frame[y0:y1]
+    overlay = np.empty_like(roi)
+    overlay[:] = (0, 0, 150)
+    cv2.addWeighted(overlay, 0.78, roi, 0.22, 0, roi)
+    cv2.putText(frame, text, (16, y1 - 8), cv2.FONT_HERSHEY_SIMPLEX,
+                0.62, (0, 235, 255), 2, cv2.LINE_AA)
+    return frame
+
+
+def put_text(frame, label, color, right="", warn=""):
+    """顶部半透明条：左=总状态，右=fps/模型名；warn 非空时条下方再画警示横幅。"""
     out = frame.copy()
     overlay = out.copy()
     cv2.rectangle(overlay, (0, 0), (out.shape[1], 52), (0, 0, 0), -1)
@@ -1537,6 +1597,8 @@ def put_text(frame, label, color, right=""):
         (tw, _), _ = cv2.getTextSize(right, cv2.FONT_HERSHEY_SIMPLEX, 0.6, 2)
         cv2.putText(out, right, (out.shape[1] - tw - 18, 36),
                     cv2.FONT_HERSHEY_SIMPLEX, 0.6, (200, 200, 200), 2, cv2.LINE_AA)
+    if warn:
+        out = draw_quality_banner(out, warn, y0=52)
     return out
 
 

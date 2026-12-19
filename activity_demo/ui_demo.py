@@ -26,6 +26,8 @@ load_predictor / load_upper_predictor），与 live_demo.main() 逐行同构。
   .venv/bin/python activity_demo/ui_demo.py --source 0
   .venv/bin/python activity_demo/ui_demo.py --source activity_demo/data/raw_actions/biceps_curl_001.mp4
   .venv/bin/python activity_demo/ui_demo.py --source <video> --no-window --max-frames 300  # 无窗口冒烟
+  .venv/bin/python activity_demo/ui_demo.py --model missing              # A2.6：A2.4 融合+画质门控/双警示
+  .venv/bin/python activity_demo/ui_demo.py --model missing --no-gate    # 退回 A2.4（无门控/警示）
 """
 import argparse
 import os
@@ -46,6 +48,7 @@ from live_demo import (                                       # noqa: E402
     MAX_PERSONS, YOLO_PATH, UPPER_HEAD,
     is_ghost, mean_kpt_conf, PersonCarry, KeypointGuard, PersonTracker,
     load_classes, load_predictor, load_upper_predictor, person_label_pos,
+    draw_quality_banner,
 )
 
 OUT_DIR = os.path.join(ROOT, "results", "ui_recordings")
@@ -197,6 +200,8 @@ def main():
                     help="最多处理 N 帧后退出（0=不限制）")
     ap.add_argument("--record", action="store_true",
                     help="启动即开始录制（自动化冒烟用）")
+    ap.add_argument("--no-gate", action="store_true",
+                    help="A2.6：--model missing 默认带画质门控路由+双警示；加此开关退回 A2.4")
     args = ap.parse_args()
 
     if args.model in ("lstm", "both") and not os.path.exists(
@@ -214,7 +219,13 @@ def main():
             return
 
     classes, seq_len = load_classes(args.model)
-    predict, model_name = load_predictor(args.model, len(classes))
+    # A2.6：--model missing 默认挂上画质门控（--no-gate 可退回 A2.4）
+    from quality_gate_live import gate_from_argv
+    gate, gate_msg = gate_from_argv(args)
+    if gate_msg:
+        print(gate_msg)
+    predict, model_name = load_predictor(args.model, len(classes), gate=gate)
+    gate_impl = getattr(predict, "_gate_impl", None)
     names = classes + [f"class{i}" for i in range(len(classes), 32)]
     upper_predict = load_upper_predictor() if UPPER_HEAD else None
     backend = make_backend("yolo", model_path=YOLO_PATH)
@@ -268,6 +279,8 @@ def main():
         frame_idx = 0
         fps = 0.0
         fps_hist.clear()
+        if gate is not None:
+            gate.reset()                 # A2.6：切源/切镜不把上一路画质带过来
         if clear_debug:
             debug_log = []
 
@@ -410,6 +423,10 @@ def main():
 
             t0 = time.perf_counter()
 
+            # A2.6：YOLO 之前看原始输入画质（滚动窗口判"极差环境"）
+            if gate is not None:
+                gate.push_frame(frame)
+
             # ---------- 与 live_demo.main 相同的识别/跟踪逻辑 ----------
             people = backend.process_frame(frame)
             people = [p for p in people if not is_ghost(p["keypoints"])]
@@ -445,12 +462,23 @@ def main():
                     kps_fed, _held = kp_guard.apply(
                         pid, person["keypoints"],
                         aspect=frame.shape[1] / max(1, frame.shape[0]))
+                    c0 = gate_impl.calls if gate_impl is not None else -1
                     tr.feed(frame_idx, kps_fed)
+                    if gate_impl is not None:
+                        if gate_impl.calls != c0:
+                            tr.conf_low = bool(gate_impl.last
+                                               and gate_impl.last["conf_low"])
+                        elif tr.guard_reason in ("routed-upper-head",
+                                                 "routed-upper"):
+                            tr.conf_low = False
                     frame = draw_skeleton(
                         frame, tr.kps_draw if tr.kps_draw else person["keypoints"])
 
                     text, color, prob = tr.render()
                     conf_txt = f"  {prob * 100:.0f}%" if prob is not None else ""
+                    if (gate_impl is not None and tr.conf_low
+                            and prob is not None):
+                        text += "  [low confidence]"
                     if not tr.ankle_ok:
                         text += "  [legs off]"
                     if tr.wrist_filled:
@@ -468,6 +496,9 @@ def main():
                     frame = draw_skeleton(frame, kps_c)
                     text, color, prob = tr.render()
                     conf_txt = f"  {prob * 100:.0f}%" if prob is not None else ""
+                    if (gate_impl is not None and tr.conf_low
+                            and prob is not None):
+                        text += "  [low confidence]"
                     x, y = person_label_pos(kps_c, frame.shape)
                     frame = draw_person_tag(frame, f"P{pid} {text}{conf_txt}  [held]",
                                             x, y, color)
@@ -489,6 +520,8 @@ def main():
             right = f"{fps:.0f} fps · {model_name} · {lat_ms:.0f} ms · f{frame_idx}"
             frame = draw_top_bar(frame, top_text, top_color, right,
                                  paused=False, rec_text=rec_text)
+            if gate is not None and gate.low:
+                frame = draw_quality_banner(frame, gate.banner_text(), y0=48)
             frame = draw_bottom_bar(
                 frame,
                 "SPACE 暂停 · R 录制 · S 截图 · 1 摄像头 · 2 视频 · Q 退出",
