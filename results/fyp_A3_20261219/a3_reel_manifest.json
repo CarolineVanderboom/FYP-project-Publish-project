@@ -1,0 +1,47 @@
+{
+  "source": "activity_demo/make_multiperson_reel.py",
+  "fps": 30.0,
+  "width": 1280,
+  "height": 720,
+  "rounds": 3,
+  "tail_hold": 30,
+  "scenes": [
+    {
+      "scene": 1,
+      "left": "squat_001",
+      "right": "biceps_curl_001",
+      "truth_left": "squat",
+      "truth_right": "biceps_curl",
+      "left_center_x": 0.526,
+      "right_center_x": 0.461,
+      "start_frame": 0,
+      "end_frame": 300,
+      "frames": 300
+    },
+    {
+      "scene": 2,
+      "left": "jumping_jack_001",
+      "right": "shoulder_press_001",
+      "truth_left": "jumping_jack",
+      "truth_right": "shoulder_press",
+      "left_center_x": 0.717,
+      "right_center_x": 0.623,
+      "start_frame": 300,
+      "end_frame": 591,
+      "frames": 291
+    },
+    {
+      "scene": 3,
+      "left": "arms_raised_001",
+      "right": "squat_002",
+      "truth_left": "arms_raised",
+      "truth_right": "squat",
+      "left_center_x": 0.472,
+      "right_center_x": 0.524,
+      "start_frame": 591,
+      "end_frame": 891,
+      "frames": 300
+    }
+  ],
+  "total_frames": 891
+}

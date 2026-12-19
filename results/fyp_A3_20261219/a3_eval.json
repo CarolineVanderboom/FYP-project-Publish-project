@@ -1,0 +1,550 @@
+{
+  "source": "A3_multiperson_source.avi",
+  "model": "RF+LSTM_mask(missing+quality-gate,seed42)",
+  "gate_enabled": true,
+  "fps": 30.0,
+  "total_frames": 891,
+  "duration_s": 29.7,
+  "n_scenes": 3,
+  "cut_events": [
+    {
+      "frame0": 300,
+      "t": 10.0,
+      "to_scene": 2
+    },
+    {
+      "frame0": 591,
+      "t": 19.7,
+      "to_scene": 3
+    }
+  ],
+  "n_det": 891,
+  "n_seg": 18,
+  "n_ok": 18,
+  "accuracy": 1.0,
+  "n_dup": 0,
+  "unfinalized_pids_at_end": [],
+  "gate_low_frames": 0,
+  "gate_q_prob_max": 0.0,
+  "per_scene": [
+    {
+      "scene": 1,
+      "left": "squat_001",
+      "right": "biceps_curl_001",
+      "truth_left": "squat",
+      "truth_right": "biceps_curl",
+      "frames": 300,
+      "det_hist": {
+        "0": 0,
+        "1": 0,
+        "2": 300
+      },
+      "carry_frames": 0,
+      "two_person_frames": 300,
+      "side_runs": {
+        "L": [
+          {
+            "pid": 2,
+            "n": 300
+          }
+        ],
+        "R": [
+          {
+            "pid": 1,
+            "n": 300
+          }
+        ]
+      },
+      "side_switches": {
+        "L": 0,
+        "R": 0
+      },
+      "segments": [
+        {
+          "scene": 1,
+          "frame0": 91,
+          "t": 3.03,
+          "pid": 1,
+          "side": "R",
+          "truth": "biceps_curl",
+          "pred": "biceps_curl",
+          "ok": true,
+          "prob": 0.9914,
+          "raw": "biceps_curl",
+          "seg_len": 37,
+          "ankle_bad": false,
+          "merged": false,
+          "guard": null,
+          "reason": "calm",
+          "dup": false,
+          "conf_low": false
+        },
+        {
+          "scene": 1,
+          "frame0": 97,
+          "t": 3.23,
+          "pid": 2,
+          "side": "L",
+          "truth": "squat",
+          "pred": "squat",
+          "ok": true,
+          "prob": 0.951,
+          "raw": "squat",
+          "seg_len": 39,
+          "ankle_bad": false,
+          "merged": false,
+          "guard": null,
+          "reason": "calm",
+          "dup": false,
+          "conf_low": false
+        },
+        {
+          "scene": 1,
+          "frame0": 181,
+          "t": 6.03,
+          "pid": 1,
+          "side": "R",
+          "truth": "biceps_curl",
+          "pred": "biceps_curl",
+          "ok": true,
+          "prob": 0.9914,
+          "raw": "biceps_curl",
+          "seg_len": 37,
+          "ankle_bad": false,
+          "merged": false,
+          "guard": null,
+          "reason": "calm",
+          "dup": false,
+          "conf_low": false
+        },
+        {
+          "scene": 1,
+          "frame0": 187,
+          "t": 6.23,
+          "pid": 2,
+          "side": "L",
+          "truth": "squat",
+          "pred": "squat",
+          "ok": true,
+          "prob": 0.9575,
+          "raw": "squat",
+          "seg_len": 40,
+          "ankle_bad": false,
+          "merged": false,
+          "guard": null,
+          "reason": "calm",
+          "dup": false,
+          "conf_low": false
+        },
+        {
+          "scene": 1,
+          "frame0": 271,
+          "t": 9.03,
+          "pid": 1,
+          "side": "R",
+          "truth": "biceps_curl",
+          "pred": "biceps_curl",
+          "ok": true,
+          "prob": 0.9914,
+          "raw": "biceps_curl",
+          "seg_len": 37,
+          "ankle_bad": false,
+          "merged": false,
+          "guard": null,
+          "reason": "calm",
+          "dup": false,
+          "conf_low": false
+        },
+        {
+          "scene": 1,
+          "frame0": 277,
+          "t": 9.23,
+          "pid": 2,
+          "side": "L",
+          "truth": "squat",
+          "pred": "squat",
+          "ok": true,
+          "prob": 0.9575,
+          "raw": "squat",
+          "seg_len": 40,
+          "ankle_bad": false,
+          "merged": false,
+          "guard": null,
+          "reason": "calm",
+          "dup": false,
+          "conf_low": false
+        }
+      ],
+      "n_seg": 6,
+      "n_ok": 6,
+      "n_left_ok": 3,
+      "n_left": 3,
+      "n_right_ok": 3,
+      "n_right": 3,
+      "preds_left": [
+        "squat",
+        "squat",
+        "squat"
+      ],
+      "preds_right": [
+        "biceps_curl",
+        "biceps_curl",
+        "biceps_curl"
+      ],
+      "probs": [
+        0.9914,
+        0.951,
+        0.9914,
+        0.9575,
+        0.9914,
+        0.9575
+      ]
+    },
+    {
+      "scene": 2,
+      "left": "jumping_jack_001",
+      "right": "shoulder_press_001",
+      "truth_left": "jumping_jack",
+      "truth_right": "shoulder_press",
+      "frames": 291,
+      "det_hist": {
+        "0": 0,
+        "1": 2,
+        "2": 289
+      },
+      "carry_frames": 0,
+      "two_person_frames": 289,
+      "side_runs": {
+        "L": [
+          {
+            "pid": 2,
+            "n": 289
+          }
+        ],
+        "R": [
+          {
+            "pid": 3,
+            "n": 289
+          }
+        ]
+      },
+      "side_switches": {
+        "L": 0,
+        "R": 0
+      },
+      "segments": [
+        {
+          "scene": 2,
+          "frame0": 375,
+          "t": 12.5,
+          "pid": 2,
+          "side": "L",
+          "truth": "jumping_jack",
+          "pred": "jumping_jack",
+          "ok": true,
+          "prob": 0.9046,
+          "raw": "jumping_jack",
+          "seg_len": 31,
+          "ankle_bad": false,
+          "merged": false,
+          "guard": null,
+          "reason": "calm",
+          "dup": false,
+          "conf_low": false
+        },
+        {
+          "scene": 2,
+          "frame0": 381,
+          "t": 12.7,
+          "pid": 3,
+          "side": "R",
+          "truth": "shoulder_press",
+          "pred": "shoulder_press",
+          "ok": true,
+          "prob": 0.9718,
+          "raw": "shoulder_press",
+          "seg_len": 40,
+          "ankle_bad": false,
+          "merged": false,
+          "guard": null,
+          "reason": "calm",
+          "dup": false,
+          "conf_low": false
+        },
+        {
+          "scene": 2,
+          "frame0": 463,
+          "t": 15.43,
+          "pid": 2,
+          "side": "L",
+          "truth": "jumping_jack",
+          "pred": "jumping_jack",
+          "ok": true,
+          "prob": 0.9329,
+          "raw": "jumping_jack",
+          "seg_len": 32,
+          "ankle_bad": false,
+          "merged": false,
+          "guard": null,
+          "reason": "calm",
+          "dup": false,
+          "conf_low": false
+        },
+        {
+          "scene": 2,
+          "frame0": 469,
+          "t": 15.63,
+          "pid": 3,
+          "side": "R",
+          "truth": "shoulder_press",
+          "pred": "shoulder_press",
+          "ok": true,
+          "prob": 0.9038,
+          "raw": "shoulder_press",
+          "seg_len": 84,
+          "ankle_bad": false,
+          "merged": true,
+          "guard": null,
+          "reason": "calm",
+          "dup": false,
+          "conf_low": false
+        },
+        {
+          "scene": 2,
+          "frame0": 549,
+          "t": 18.3,
+          "pid": 2,
+          "side": "L",
+          "truth": "jumping_jack",
+          "pred": "jumping_jack",
+          "ok": true,
+          "prob": 0.9046,
+          "raw": "jumping_jack",
+          "seg_len": 31,
+          "ankle_bad": false,
+          "merged": false,
+          "guard": null,
+          "reason": "calm",
+          "dup": false,
+          "conf_low": false
+        },
+        {
+          "scene": 2,
+          "frame0": 555,
+          "t": 18.5,
+          "pid": 3,
+          "side": "R",
+          "truth": "shoulder_press",
+          "pred": "shoulder_press",
+          "ok": true,
+          "prob": 0.9038,
+          "raw": "shoulder_press",
+          "seg_len": 127,
+          "ankle_bad": false,
+          "merged": true,
+          "guard": null,
+          "reason": "calm",
+          "dup": false,
+          "conf_low": false
+        }
+      ],
+      "n_seg": 6,
+      "n_ok": 6,
+      "n_left_ok": 3,
+      "n_left": 3,
+      "n_right_ok": 3,
+      "n_right": 3,
+      "preds_left": [
+        "jumping_jack",
+        "jumping_jack",
+        "jumping_jack"
+      ],
+      "preds_right": [
+        "shoulder_press",
+        "shoulder_press",
+        "shoulder_press"
+      ],
+      "probs": [
+        0.9046,
+        0.9718,
+        0.9329,
+        0.9038,
+        0.9046,
+        0.9038
+      ]
+    },
+    {
+      "scene": 3,
+      "left": "arms_raised_001",
+      "right": "squat_002",
+      "truth_left": "arms_raised",
+      "truth_right": "squat",
+      "frames": 300,
+      "det_hist": {
+        "0": 0,
+        "1": 2,
+        "2": 298
+      },
+      "carry_frames": 0,
+      "two_person_frames": 298,
+      "side_runs": {
+        "L": [
+          {
+            "pid": 2,
+            "n": 298
+          }
+        ],
+        "R": [
+          {
+            "pid": 4,
+            "n": 298
+          }
+        ]
+      },
+      "side_switches": {
+        "L": 0,
+        "R": 0
+      },
+      "segments": [
+        {
+          "scene": 3,
+          "frame0": 686,
+          "t": 22.87,
+          "pid": 4,
+          "side": "R",
+          "truth": "squat",
+          "pred": "squat",
+          "ok": true,
+          "prob": 0.9914,
+          "raw": "squat",
+          "seg_len": 43,
+          "ankle_bad": false,
+          "merged": false,
+          "guard": null,
+          "reason": "calm",
+          "dup": false,
+          "conf_low": false
+        },
+        {
+          "scene": 3,
+          "frame0": 690,
+          "t": 23.0,
+          "pid": 2,
+          "side": "L",
+          "truth": "arms_raised",
+          "pred": "arms_raised",
+          "ok": true,
+          "prob": 0.8849,
+          "raw": "arms_raised",
+          "seg_len": 36,
+          "ankle_bad": false,
+          "merged": false,
+          "guard": null,
+          "reason": "calm",
+          "dup": false,
+          "conf_low": false
+        },
+        {
+          "scene": 3,
+          "frame0": 776,
+          "t": 25.87,
+          "pid": 4,
+          "side": "R",
+          "truth": "squat",
+          "pred": "squat",
+          "ok": true,
+          "prob": 0.9831,
+          "raw": "squat",
+          "seg_len": 42,
+          "ankle_bad": false,
+          "merged": false,
+          "guard": null,
+          "reason": "calm",
+          "dup": false,
+          "conf_low": false
+        },
+        {
+          "scene": 3,
+          "frame0": 780,
+          "t": 26.0,
+          "pid": 2,
+          "side": "L",
+          "truth": "arms_raised",
+          "pred": "arms_raised",
+          "ok": true,
+          "prob": 0.8849,
+          "raw": "arms_raised",
+          "seg_len": 36,
+          "ankle_bad": false,
+          "merged": false,
+          "guard": null,
+          "reason": "calm",
+          "dup": false,
+          "conf_low": false
+        },
+        {
+          "scene": 3,
+          "frame0": 866,
+          "t": 28.87,
+          "pid": 4,
+          "side": "R",
+          "truth": "squat",
+          "pred": "squat",
+          "ok": true,
+          "prob": 0.9831,
+          "raw": "squat",
+          "seg_len": 42,
+          "ankle_bad": false,
+          "merged": false,
+          "guard": null,
+          "reason": "calm",
+          "dup": false,
+          "conf_low": false
+        },
+        {
+          "scene": 3,
+          "frame0": 870,
+          "t": 29.0,
+          "pid": 2,
+          "side": "L",
+          "truth": "arms_raised",
+          "pred": "arms_raised",
+          "ok": true,
+          "prob": 0.9882,
+          "raw": "arms_raised",
+          "seg_len": 36,
+          "ankle_bad": false,
+          "merged": false,
+          "guard": null,
+          "reason": "calm",
+          "dup": false,
+          "conf_low": false
+        }
+      ],
+      "n_seg": 6,
+      "n_ok": 6,
+      "n_left_ok": 3,
+      "n_left": 3,
+      "n_right_ok": 3,
+      "n_right": 3,
+      "preds_left": [
+        "arms_raised",
+        "arms_raised",
+        "arms_raised"
+      ],
+      "preds_right": [
+        "squat",
+        "squat",
+        "squat"
+      ],
+      "probs": [
+        0.9914,
+        0.8849,
+        0.9831,
+        0.8849,
+        0.9831,
+        0.9882
+      ]
+    }
+  ]
+}

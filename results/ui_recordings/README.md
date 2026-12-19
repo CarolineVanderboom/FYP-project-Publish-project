@@ -84,4 +84,7 @@ cd /Users/zhangyihan/FYP_Confidence_Pose
 - `(+N held)` 与橙色骨架是 v8.11 设计语义："人暂时漏检时先用上一帧姿态顶着并明说这是推断"，
   最长 `CARRY_MAX=24` 帧；不是 bug，去重后只在真的是"另一个没检出的人"时出现。
 - 双人素材 `results/handoff_20261216/FYP_handoff_20261216/videos/01_live_recording_1941_realtime.mp4`
-  （146 s，12.4 fps）按原样也可跑，但画面里烧了旧录屏 HUD，会重影；A3 多人多动作 demo 另录。
+  （146 s，12.4 fps）按原样也可跑，但画面里烧了旧录屏 HUD，会重影；**A3 双人多动作 UI 演示**
+  已改为用 `activity_demo/make_multiperson_reel.py` 合成的双人并排素材录制，产物/说明见
+  `results/fyp_A3_20261219/README.md`（`A3_ui_demo_multiperson_30s.mp4`，18/18 逐段核对）。
+  真实摄像头双人同录仍待在可用摄像头环境补录（`ui_demo.py --model missing --source 0`）。
