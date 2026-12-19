@@ -1,9 +1,29 @@
 {
- "track": "FYP A2.5 environment robustness (lightweight combined degradations)",
- "date": "2026-12-18",
+ "track": "FYP A2.5 environment robustness (light + heavy combined degradations)",
+ "date": "2026-12-18 light tier; 2026-12-19 heavy tier",
  "n_test": 75,
+ "tiers": {
+  "light": [
+   "dim_blur",
+   "dim_noise",
+   "warm_dim",
+   "lowres_jpeg",
+   "dim_patch_lower",
+   "stack_mild"
+  ],
+  "heavy": [
+   "stack_heavy",
+   "dark_blur",
+   "noise_lowres",
+   "dim_patch_torso",
+   "heavy_patch_lower",
+   "overexposed",
+   "stack_heavy_patch"
+  ]
+ },
  "conditions": {
   "clean": {
+   "tier": "clean",
    "n_verdict": 75,
    "frame_coverage": 0.9605,
    "kp_conf_mean": 0.9251,
@@ -33,6 +53,7 @@
    }
   },
   "dim_blur": {
+   "tier": "轻",
    "n_verdict": 75,
    "frame_coverage": 0.9602,
    "kp_conf_mean": 0.9166,
@@ -62,6 +83,7 @@
    }
   },
   "dim_noise": {
+   "tier": "轻",
    "n_verdict": 75,
    "frame_coverage": 0.9605,
    "kp_conf_mean": 0.9188,
@@ -91,6 +113,7 @@
    }
   },
   "warm_dim": {
+   "tier": "轻",
    "n_verdict": 75,
    "frame_coverage": 0.9605,
    "kp_conf_mean": 0.9228,
@@ -120,6 +143,7 @@
    }
   },
   "lowres_jpeg": {
+   "tier": "轻",
    "n_verdict": 75,
    "frame_coverage": 0.9599,
    "kp_conf_mean": 0.9236,
@@ -149,6 +173,7 @@
    }
   },
   "dim_patch_lower": {
+   "tier": "轻",
    "n_verdict": 75,
    "frame_coverage": 0.9569,
    "kp_conf_mean": 0.8885,
@@ -178,6 +203,7 @@
    }
   },
   "stack_mild": {
+   "tier": "轻",
    "n_verdict": 75,
    "frame_coverage": 0.9605,
    "kp_conf_mean": 0.9189,
@@ -204,6 +230,216 @@
     "A24_LSTM_mask": 1.0,
     "A24_fixed": 1.0,
     "A24_adaptive": 1.0
+   }
+  },
+  "stack_heavy": {
+   "tier": "重",
+   "n_verdict": 75,
+   "frame_coverage": 0.935,
+   "kp_conf_mean": 0.8654,
+   "missing_ratio_m_mean": 0.0255,
+   "w_rf_mean": 0.5,
+   "w_rf_share_gt_0.5": 0.0,
+   "shift_median_sw": 0.2266,
+   "shift_p90_sw": 1.0878,
+   "high_conf_frac_gt_0.5sw": 0.1932,
+   "macro_f1": {
+    "RF": 0.8914,
+    "LSTM": 0.7508,
+    "ENS": 0.771,
+    "A24_RF": 0.9351,
+    "A24_LSTM_mask": 0.7033,
+    "A24_fixed": 0.7387,
+    "A24_adaptive": 0.7387
+   },
+   "macro_f1_unanswered_as_error": {
+    "RF": 0.8914,
+    "LSTM": 0.7508,
+    "ENS": 0.771,
+    "A24_RF": 0.9351,
+    "A24_LSTM_mask": 0.7033,
+    "A24_fixed": 0.7387,
+    "A24_adaptive": 0.7387
+   }
+  },
+  "dark_blur": {
+   "tier": "重",
+   "n_verdict": 58,
+   "frame_coverage": 0.486,
+   "kp_conf_mean": 0.7576,
+   "missing_ratio_m_mean": 0.0419,
+   "w_rf_mean": 0.5086,
+   "w_rf_share_gt_0.5": 0.0172,
+   "shift_median_sw": 0.4164,
+   "shift_p90_sw": 2.4244,
+   "high_conf_frac_gt_0.5sw": 0.3202,
+   "macro_f1": {
+    "RF": 0.2618,
+    "LSTM": 0.2135,
+    "ENS": 0.2004,
+    "A24_RF": 0.344,
+    "A24_LSTM_mask": 0.1869,
+    "A24_fixed": 0.1869,
+    "A24_adaptive": 0.1759
+   },
+   "macro_f1_unanswered_as_error": {
+    "RF": 0.217,
+    "LSTM": 0.1793,
+    "ENS": 0.1667,
+    "A24_RF": 0.3001,
+    "A24_LSTM_mask": 0.1569,
+    "A24_fixed": 0.1569,
+    "A24_adaptive": 0.1472
+   }
+  },
+  "noise_lowres": {
+   "tier": "重",
+   "n_verdict": 59,
+   "frame_coverage": 0.5109,
+   "kp_conf_mean": 0.8268,
+   "missing_ratio_m_mean": 0.0139,
+   "w_rf_mean": 0.5,
+   "w_rf_share_gt_0.5": 0.0,
+   "shift_median_sw": 0.2925,
+   "shift_p90_sw": 1.471,
+   "high_conf_frac_gt_0.5sw": 0.2611,
+   "macro_f1": {
+    "RF": 0.6156,
+    "LSTM": 0.5019,
+    "ENS": 0.527,
+    "A24_RF": 0.871,
+    "A24_LSTM_mask": 0.515,
+    "A24_fixed": 0.515,
+    "A24_adaptive": 0.515
+   },
+   "macro_f1_unanswered_as_error": {
+    "RF": 0.5354,
+    "LSTM": 0.4463,
+    "ENS": 0.4647,
+    "A24_RF": 0.7828,
+    "A24_LSTM_mask": 0.4624,
+    "A24_fixed": 0.4624,
+    "A24_adaptive": 0.4624
+   }
+  },
+  "dim_patch_torso": {
+   "tier": "重",
+   "n_verdict": 74,
+   "frame_coverage": 0.829,
+   "kp_conf_mean": 0.7991,
+   "missing_ratio_m_mean": 0.0845,
+   "w_rf_mean": 0.5283,
+   "w_rf_share_gt_0.5": 0.0946,
+   "shift_median_sw": 0.182,
+   "shift_p90_sw": 1.9114,
+   "high_conf_frac_gt_0.5sw": 0.15,
+   "macro_f1": {
+    "RF": 0.9011,
+    "LSTM": 0.7082,
+    "ENS": 0.7337,
+    "A24_RF": 0.912,
+    "A24_LSTM_mask": 0.8426,
+    "A24_fixed": 0.8663,
+    "A24_adaptive": 0.8663
+   },
+   "macro_f1_unanswered_as_error": {
+    "RF": 0.8957,
+    "LSTM": 0.7038,
+    "ENS": 0.7293,
+    "A24_RF": 0.9066,
+    "A24_LSTM_mask": 0.8387,
+    "A24_fixed": 0.8624,
+    "A24_adaptive": 0.8624
+   }
+  },
+  "heavy_patch_lower": {
+   "tier": "重",
+   "n_verdict": 75,
+   "frame_coverage": 0.9265,
+   "kp_conf_mean": 0.8494,
+   "missing_ratio_m_mean": 0.0417,
+   "w_rf_mean": 0.5,
+   "w_rf_share_gt_0.5": 0.0,
+   "shift_median_sw": 0.1974,
+   "shift_p90_sw": 1.0535,
+   "high_conf_frac_gt_0.5sw": 0.1738,
+   "macro_f1": {
+    "RF": 0.9158,
+    "LSTM": 0.8764,
+    "ENS": 0.8764,
+    "A24_RF": 0.9491,
+    "A24_LSTM_mask": 0.8641,
+    "A24_fixed": 0.894,
+    "A24_adaptive": 0.894
+   },
+   "macro_f1_unanswered_as_error": {
+    "RF": 0.9158,
+    "LSTM": 0.8764,
+    "ENS": 0.8764,
+    "A24_RF": 0.9491,
+    "A24_LSTM_mask": 0.8641,
+    "A24_fixed": 0.894,
+    "A24_adaptive": 0.894
+   }
+  },
+  "overexposed": {
+   "tier": "重",
+   "n_verdict": 75,
+   "frame_coverage": 0.959,
+   "kp_conf_mean": 0.9139,
+   "missing_ratio_m_mean": 0.018,
+   "w_rf_mean": 0.5,
+   "w_rf_share_gt_0.5": 0.0,
+   "shift_median_sw": 0.0815,
+   "shift_p90_sw": 0.4875,
+   "high_conf_frac_gt_0.5sw": 0.0853,
+   "macro_f1": {
+    "RF": 0.95,
+    "LSTM": 0.9481,
+    "ENS": 0.9601,
+    "A24_RF": 0.9542,
+    "A24_LSTM_mask": 0.9883,
+    "A24_fixed": 0.9883,
+    "A24_adaptive": 0.9883
+   },
+   "macro_f1_unanswered_as_error": {
+    "RF": 0.95,
+    "LSTM": 0.9481,
+    "ENS": 0.9601,
+    "A24_RF": 0.9542,
+    "A24_LSTM_mask": 0.9883,
+    "A24_fixed": 0.9883,
+    "A24_adaptive": 0.9883
+   }
+  },
+  "stack_heavy_patch": {
+   "tier": "重",
+   "n_verdict": 75,
+   "frame_coverage": 0.8405,
+   "kp_conf_mean": 0.8176,
+   "missing_ratio_m_mean": 0.0661,
+   "w_rf_mean": 0.5,
+   "w_rf_share_gt_0.5": 0.0,
+   "shift_median_sw": 0.2331,
+   "shift_p90_sw": 1.3588,
+   "high_conf_frac_gt_0.5sw": 0.1883,
+   "macro_f1": {
+    "RF": 0.8689,
+    "LSTM": 0.8488,
+    "ENS": 0.8488,
+    "A24_RF": 0.8912,
+    "A24_LSTM_mask": 0.8609,
+    "A24_fixed": 0.9059,
+    "A24_adaptive": 0.9059
+   },
+   "macro_f1_unanswered_as_error": {
+    "RF": 0.8689,
+    "LSTM": 0.8488,
+    "ENS": 0.8488,
+    "A24_RF": 0.8912,
+    "A24_LSTM_mask": 0.8609,
+    "A24_fixed": 0.9059,
+    "A24_adaptive": 0.9059
    }
   }
  },
@@ -237,11 +473,81 @@
    "adaptive_minus_ENS_answered": 0.0112,
    "adaptive_minus_ENS_unanswered": 0.0112,
    "adaptive_minus_fixed_answered": 0.0
+  },
+  "stack_heavy": {
+   "adaptive_minus_ENS_answered": -0.0323,
+   "adaptive_minus_ENS_unanswered": -0.0323,
+   "adaptive_minus_fixed_answered": 0.0
+  },
+  "dark_blur": {
+   "adaptive_minus_ENS_answered": -0.0246,
+   "adaptive_minus_ENS_unanswered": -0.0195,
+   "adaptive_minus_fixed_answered": -0.011
+  },
+  "noise_lowres": {
+   "adaptive_minus_ENS_answered": -0.012,
+   "adaptive_minus_ENS_unanswered": -0.0023,
+   "adaptive_minus_fixed_answered": 0.0
+  },
+  "dim_patch_torso": {
+   "adaptive_minus_ENS_answered": 0.1326,
+   "adaptive_minus_ENS_unanswered": 0.1331,
+   "adaptive_minus_fixed_answered": 0.0
+  },
+  "heavy_patch_lower": {
+   "adaptive_minus_ENS_answered": 0.0176,
+   "adaptive_minus_ENS_unanswered": 0.0176,
+   "adaptive_minus_fixed_answered": 0.0
+  },
+  "overexposed": {
+   "adaptive_minus_ENS_answered": 0.0282,
+   "adaptive_minus_ENS_unanswered": 0.0282,
+   "adaptive_minus_fixed_answered": 0.0
+  },
+  "stack_heavy_patch": {
+   "adaptive_minus_ENS_answered": 0.0571,
+   "adaptive_minus_ENS_unanswered": 0.0571,
+   "adaptive_minus_fixed_answered": 0.0
   }
  },
  "meta": {
   "script": "activity_demo/eval_env_degradation.py",
-  "track": "FYP A2.5 environment robustness (lightweight combined pixel degradations)",
+  "track": "FYP A2.5 environment robustness (light + heavy combined pixel degradations)",
+  "date": "2026-12-18 light tier; 2026-12-19 heavy tier added",
+  "tiers": {
+   "light": [
+    "dim_blur",
+    "dim_noise",
+    "warm_dim",
+    "lowres_jpeg",
+    "dim_patch_lower",
+    "stack_mild"
+   ],
+   "heavy": [
+    "stack_heavy",
+    "dark_blur",
+    "noise_lowres",
+    "dim_patch_torso",
+    "heavy_patch_lower",
+    "overexposed",
+    "stack_heavy_patch"
+   ]
+  },
+  "tier_of": {
+   "dim_blur": "light",
+   "dim_noise": "light",
+   "warm_dim": "light",
+   "lowres_jpeg": "light",
+   "dim_patch_lower": "light",
+   "stack_mild": "light",
+   "stack_heavy": "heavy",
+   "dark_blur": "heavy",
+   "noise_lowres": "heavy",
+   "dim_patch_torso": "heavy",
+   "heavy_patch_lower": "heavy",
+   "overexposed": "heavy",
+   "stack_heavy_patch": "heavy"
+  },
   "data": "activity_demo/data/sequences/activity_data.npz (300 self-recorded clips)",
   "n_clips": 300,
   "n_test": 75,
@@ -345,22 +651,165 @@
      "jpeg",
      30
     ]
+   ],
+   "stack_heavy": [
+    [
+     "bright",
+     0.35
+    ],
+    [
+     "blur",
+     3.0
+    ],
+    [
+     "noise",
+     18.0
+    ],
+    [
+     "jpeg",
+     15
+    ],
+    [
+     "lowres",
+     0.5
+    ]
+   ],
+   "dark_blur": [
+    [
+     "bright",
+     0.22
+    ],
+    [
+     "blur",
+     4.5
+    ],
+    [
+     "jpeg",
+     15
+    ]
+   ],
+   "noise_lowres": [
+    [
+     "bright",
+     0.3
+    ],
+    [
+     "noise",
+     28.0
+    ],
+    [
+     "lowres",
+     0.35
+    ],
+    [
+     "jpeg",
+     10
+    ]
+   ],
+   "dim_patch_torso": [
+    [
+     "bright",
+     0.4
+    ],
+    [
+     "patch",
+     "torso"
+    ],
+    [
+     "blur",
+     2.0
+    ],
+    [
+     "jpeg",
+     15
+    ]
+   ],
+   "heavy_patch_lower": [
+    [
+     "bright",
+     0.35
+    ],
+    [
+     "patch",
+     "lower"
+    ],
+    [
+     "blur",
+     2.0
+    ],
+    [
+     "noise",
+     12.0
+    ],
+    [
+     "jpeg",
+     15
+    ]
+   ],
+   "overexposed": [
+    [
+     "bright",
+     1.9
+    ],
+    [
+     "blur",
+     2.0
+    ],
+    [
+     "noise",
+     8.0
+    ],
+    [
+     "jpeg",
+     25
+    ]
+   ],
+   "stack_heavy_patch": [
+    [
+     "bright",
+     0.35
+    ],
+    [
+     "blur",
+     2.5
+    ],
+    [
+     "lowres",
+     0.5
+    ],
+    [
+     "patch",
+     "lower"
+    ],
+    [
+     "jpeg",
+     15
+    ]
    ]
   },
   "condition_notes": {
-   "dim_blur": "indoor dim + defocus/dirty lens",
-   "dim_noise": "low light + webcam sensor noise, additive Gaussian sigma=10 (0-255)",
-   "warm_dim": "warm indoor lamp color cast (BGR gains 0.75/0.90/1.12) + 0.85 brightness",
-   "lowres_jpeg": "0.5x area downscale then bilinear upscale + JPEG q=30",
-   "dim_patch_lower": "brightness 0.55 + gray patch over knees/ankles (same geometry as S2 patch_lower) + JPEG q=25",
-   "stack_mild": "four mild ops stacked: brightness 0.60 + blur sigma=1.5 + noise sigma=8 + JPEG q=30"
+   "dim_blur": "light: indoor dim + defocus/dirty lens",
+   "dim_noise": "light: low light + webcam sensor noise, additive Gaussian sigma=10 (0-255)",
+   "warm_dim": "light: warm indoor lamp color cast (BGR gains 0.75/0.90/1.12) + 0.85 brightness",
+   "lowres_jpeg": "light: 0.5x area downscale then bilinear upscale + JPEG q=30",
+   "dim_patch_lower": "light: brightness 0.55 + gray patch over knees/ankles (same geometry as S2 patch_lower) + JPEG q=25",
+   "stack_mild": "light: four mild ops stacked: brightness 0.60 + blur sigma=1.5 + noise sigma=8 + JPEG q=30",
+   "stack_heavy": "heavy: bright 0.35 + blur 3.0 + noise 18 + JPEG q15 + lowres 0.5x (five-op cheap legacy camera)",
+   "dark_blur": "heavy: bright 0.22 + blur 4.5 + JPEG q15 (very dark + strong defocus + heavy compression)",
+   "noise_lowres": "heavy: bright 0.30 + noise 28 + lowres 0.35x + JPEG q10",
+   "dim_patch_torso": "heavy: bright 0.40 + gray patch over torso (S2 patch_torso geometry) + blur 2.0 + JPEG q15",
+   "heavy_patch_lower": "heavy: bright 0.35 + patch_lower + blur 2.0 + noise 12 + JPEG q15",
+   "overexposed": "heavy: bright 1.9 + blur 2.0 + noise 8 + JPEG q25 (overexposure / glare direction; S2 only tested dimming)",
+   "stack_heavy_patch": "heavy: bright 0.35 + blur 2.5 + lowres 0.5x + patch_lower + JPEG q15 (heaviest combo)"
   },
   "determinism": "all ops deterministic except Gaussian noise; noise rng = np.random.default_rng(42) per condition, stepped once per processed frame in traversal order",
   "caveats": [
    "same subject, same room, same clothing: synthetic combined degradations are closer to environment shift but NOT real environment proof",
    "no ground-truth joint coordinates: shift is vs clean_paired YOLO output on the same frame, not true error",
    "clean_paired differs from original stored pose_keypoints.csv on 14/75 clips (tracker state across 75-clip traversal); all degraded conditions are paired to clean_paired, not to the stored CSV",
-   "A2.4 weights were calibrated on feature-space missing ratio; image degradation induces partial missing via conf<0.25 zeroing, so m values here are moderate"
+   "A2.4 weights were calibrated on feature-space missing ratio; heavy image degradation may push m above 0.30 via low-confidence joints, which is exactly the adaptive branch's intended regime",
+   "heavy-tier specs were smoke-checked on the first 4 test clips (only to confirm the YOLO/feature pipeline still produces features and not to tune by label/accuracy) and then frozen; they are synthetic extremes, not calibrated to any real camera",
+   "when heavy conditions drop coverage / answered clips, answered-clip macro-F1 is optimistic; the conservative unanswered-as-error columns must be read together"
   ]
  }
 }

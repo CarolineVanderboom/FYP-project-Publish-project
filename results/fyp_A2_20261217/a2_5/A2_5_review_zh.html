@@ -1,10 +1,10 @@
-<!DOCTYPE html><html lang='zh-CN'><head><meta charset='utf-8'><title>A2.5 环境鲁棒性 · 轻量组合像素退化</title><style>
+<!DOCTYPE html><html lang='zh-CN'><head><meta charset='utf-8'><title>A2.5 环境鲁棒性 · 轻量 + 重档组合像素退化</title><style>
 :root{--bg:#f7f8fa;--card:#fff;--ink:#1c2430;--muted:#5b6b7f;--line:#dfe5ec;
       --accent:#1f5fbf;--good:#e9f7ee;--warn:#fff4d6;--bad:#ffe1e1;}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);
      font:14px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif}
-.wrap{max-width:1240px;margin:0 auto;padding:28px 34px 60px}
+.wrap{max-width:1280px;margin:0 auto;padding:28px 34px 60px}
 h1{font-size:22px;margin:0 0 4px}
 h2{font-size:16px;margin:28px 0 8px;padding-bottom:5px;border-bottom:1px solid var(--line)}
 h3{font-size:13.5px;margin:14px 0 2px}
@@ -12,15 +12,19 @@ h3{font-size:13.5px;margin:14px 0 2px}
 .callout{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);
          padding:12px 16px;border-radius:8px;margin:10px 0 16px;font-size:13px}
 .callout b{color:#0b4f9c}
-table{border-collapse:collapse;width:100%;background:var(--card);font-size:12.2px;
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--card);font-size:12.0px;
       border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:8px 0 10px}
-th{background:#eef2f7;text-align:right;font-weight:600;padding:7px 8px;border-bottom:1px solid var(--line)}
+th{background:#eef2f7;text-align:right;font-weight:600;padding:7px 7px;border-bottom:1px solid var(--line);
+   white-space:nowrap}
 th:first-child,td:first-child{text-align:left}
-td{padding:6px 8px;border-bottom:1px solid #eef1f5;text-align:right;font-variant-numeric:tabular-nums}
+td{padding:6px 7px;border-bottom:1px solid #eef1f5;text-align:right;font-variant-numeric:tabular-nums;
+   white-space:nowrap}
 tr:last-child td{border-bottom:none}
 td.good{background:var(--good);color:#0b6b3a;font-weight:600}
 td.warn{background:var(--warn)}
 td.bad{background:var(--bad);font-weight:600}
+td.sep{background:#f3eef1;color:#8a3b33;font-weight:600;text-align:left}
 .note{color:var(--muted);font-size:12px;margin:2px 0 10px}
 ul{margin:6px 0 10px;padding-left:20px}
 li{margin:4px 0}
@@ -30,87 +34,120 @@ pre{background:#0f1720;color:#e6edf3;padding:10px 12px;border-radius:8px;overflo
 code{background:#eef2f7;padding:1px 5px;border-radius:4px;font-size:12px}
 .ok{color:#0b6b3a;font-weight:600}
 </style></head><body><div class='wrap'>
-<h1>A2.5 环境鲁棒性 · 轻量组合像素退化</h1>
-<p class='sub'>FYP Track A · 2026-12-18 · 同一 75 条 test、clean 配对基线复用 S2；6 个轻量组合条件；被测 = 冻结基线（RF / LSTM / ENS）+ A2.4 缺失自适应融合（seed42）</p>
-<div class='callout'><b>结论先行：</b>把 2–4 个轻/中档像素操作叠成 6 组更接近真实环境的条件，在 YOLO 之前改帧、重跑骨骼提取。冻结 ENS（clean 0.989）在 4 个条件与 clean 持平（dim+blur, dim+noise, warm+dim, stack_mild），2 个下降：lowres+jpeg 0.977、dim+patch+jpeg 0.961。A2.4 缺失自适应融合 6 个条件全部 <b>1.000</b>（与固定 0.5/0.5 逐位相同）。相对冻结 ENS，A2.4 自适应 6 个条件高 ≥0.005、0 个低 ≥0.02，其余同档；像素退化把窗口缺失比例 m 最高推到 <b>3.9%</b>（dim+patch+jpeg），自适应权重均值最高 0.50（dim+blur），逐 clip 最大 m 仅 0.221、0 条 clip 的 w_rf 离开 0.500——自适应分支<b>没有触发</b>，A2.4 的 1.000 来自缺失增强重训的成员本身（详见 §4）。 所有 6 个条件均为 75/75 出结论。</div>
-<h2>1 · 这轮做什么：从“单轴特别大”改成“轻/中档叠加”</h2>
-<p>S2（2026-12-16）只测了单轴退化（亮度 / 模糊 / 遮挡片 / JPEG 各一个），组合起来是否互相放大并不清楚。本轮固定 6 组轻量组合（每条件 2–4 个操作、全部在像素层、YOLO 之前施加），其余变量与 S2 完全一致：</p>
-<table><thead><tr><th>条件</th><th>简写</th><th>组合操作（按顺序）</th></tr></thead><tbody>
-<tr><td><b>dim_blur</b></td><td><code>dim+blur</code></td><td>亮度 ×0.50 → 高斯模糊 σ=2.0（室内偏暗 + 镜头虚/脏）</td></tr>
-<tr><td><b>dim_noise</b></td><td><code>dim+noise</code></td><td>亮度 ×0.45 → 高斯传感器噪声 σ=10（暗光 + 摄像头噪点）</td></tr>
-<tr><td><b>warm_dim</b></td><td><code>warm+dim</code></td><td>BGR 增益 (0.75, 0.90, 1.12) → 亮度 ×0.85（暖色灯偏色 + 略暗）</td></tr>
-<tr><td><b>lowres_jpeg</b></td><td><code>lowres+jpeg</code></td><td>0.5× 降采样→放大 → JPEG q=30（低清摄像头/距离 + 压缩）</td></tr>
-<tr><td><b>dim_patch_lower</b></td><td><code>dim+patch+jpeg</code></td><td>亮度 ×0.55 → 膝/踝灰块（同 S2 patch_lower）→ JPEG q=25</td></tr>
-<tr><td><b>stack_mild</b></td><td><code>stack_mild</code></td><td>亮度 ×0.60 → 模糊 σ=1.5 → 噪声 σ=8 → JPEG q=30（四个轻档叠加）</td></tr>
-</tbody></table>
-<p class='note'>控制变量：同一 75 条 test clips（seed=42 分层切分）、同一 yolo11s-pose.pt / make_backend('yolo')、每条件新建 backend 按文件名顺序遍历、同 24 帧裁剪重采样 + 36 维特征；clean 配对基线直接复用 S2 的 <code>clean_paired</code>（同 75 条、同一遍历，官方 CSV 差异 14/75 条的说明见 S2 README）。不重训、不调阈值。噪声 op 用 <code>np.random.default_rng(42)</code> 按帧序取数（同遍历可复现），其余操作确定性。</p>
+<h1>A2.5 环境鲁棒性 · 轻量 + 重档组合像素退化</h1>
+<p class='sub'>FYP Track A · 轻档 2026-12-18 / 重档 2026-12-19 · 同一 75 条 test、clean 配对基线复用 S2；轻档 6 + 重档 7 共 13 个组合条件；被测 = 冻结基线（RF / LSTM / ENS）+ A2.4 缺失自适应融合（seed42）</p>
+<div class='callout'><b>结论先行：</b><b>轻档</b>（6 条件）：全部 75/75 出结论，冻结 ENS 在 4 个条件与 clean 0.989 持平、2 个下降（lowres+jpeg 0.977、dim+patch_low+jpeg 0.961）；A2.4 自适应轻档最低 <b>1.000</b>。 <b>重档</b>（7 条件）：出结论数 58–75/75，无结论=dark+blur 58/75、noise+lowres 59/75、dim+patch_torso+jpeg 74/75，冻结 ENS 最低 <b>0.200</b>（dark+blur，按出结论口径；按无结论计错口径 0.167）；A2.4 自适应重档最低 <b>0.176</b>（dark+blur；无结论计错口径 0.147）。 重档把缺失权重<b>触发了一部分</b>：窗口缺失 m 均值最高 <b>8.5%</b>（dim+patch_torso+jpeg），逐 clip 最大 m=0.588（squat_014，dim+patch_torso+jpeg），8 条 clip 的 w_rf 离开 0.500（dim+patch_torso+jpeg 7 条、dark+blur 1 条，最高 1.000）；但全 13 条件只<b>改变了 1 条 clip 的预测</b>（dark+blur 的 shoulder_press_side_001：标签 shoulder_press，固定判 shoulder_press→自适应判 squat（m=0.527, w_rf=1.0））。 相对冻结 ENS，A2.4 自适应全部 13 条件中 10 个高 ≥0.005、2 个低 ≥0.02，其余同档；<b>反例在重档</b>：stack_heavy -0.032（0.771→0.739）、dark+blur -0.025（0.200→0.176）、noise+lowres -0.012（0.527→0.515）——极端退化下 A2.3 LSTM+mask 成员掉得比 RF 多，而缺失权重按兵不动，固定/自适应都在被短板拖着走。</div>
+<h2>1 · 这轮做什么：轻档 + 重档，把环境鲁棒性做全</h2>
+<p>S2（2026-12-16）只测了单轴退化（亮度 / 模糊 / 遮挡片 / JPEG 各一个）。A2.5 先用 6 组<b>轻量组合</b>（每条件 2–4 个轻/中档操作）看真实廉价摄像头式退化，发现 6 个条件全都没打破检测器（75/75 出结论、m 远低于自适应阈值 0.30）。本轮补 7 组<b>重档</b>：极端暗/强模糊/强噪声/低清低码率/躯干与下肢遮挡/过曝，以及五重叠加，目标是找“哪里开始坏、A2.4 的自适应权重会不会启动”。全部操作仍在像素层、YOLO 之前施加；其余变量与 S2 完全一致：</p>
+<div class='tablewrap'><table><thead><tr><th>条件</th><th>档位</th><th>简写</th><th>组合操作（按顺序）</th></tr></thead><tbody>
+<tr><td><b>dim_blur</b></td><td>轻</td><td><code>dim+blur</code></td><td>亮度 ×0.50 → 高斯模糊 σ=2.0（室内偏暗 + 镜头虚/脏）</td></tr>
+<tr><td><b>dim_noise</b></td><td>轻</td><td><code>dim+noise</code></td><td>亮度 ×0.45 → 高斯传感器噪声 σ=10（暗光 + 摄像头噪点）</td></tr>
+<tr><td><b>warm_dim</b></td><td>轻</td><td><code>warm+dim</code></td><td>BGR 增益 (0.75, 0.90, 1.12) → 亮度 ×0.85（暖色灯偏色 + 略暗）</td></tr>
+<tr><td><b>lowres_jpeg</b></td><td>轻</td><td><code>lowres+jpeg</code></td><td>0.5× 降采样→放大 → JPEG q=30（低清摄像头/距离 + 压缩）</td></tr>
+<tr><td><b>dim_patch_lower</b></td><td>轻</td><td><code>dim+patch_low+jpeg</code></td><td>亮度 ×0.55 → 膝/踝灰块（同 S2 patch_lower）→ JPEG q=25</td></tr>
+<tr><td><b>stack_mild</b></td><td>轻</td><td><code>stack_mild</code></td><td>亮度 ×0.60 → 模糊 σ=1.5 → 噪声 σ=8 → JPEG q=30（四个轻档叠加）</td></tr>
+<tr><td><b>stack_heavy</b></td><td>重</td><td><code>stack_heavy</code></td><td>亮度 ×0.35 → 模糊 σ=3.0 → 噪声 σ=18 → JPEG q=15 → 0.5× 低清（五重叠加）</td></tr>
+<tr><td><b>dark_blur</b></td><td>重</td><td><code>dark+blur</code></td><td>亮度 ×0.22 → 模糊 σ=4.5 → JPEG q=15（极暗 + 强虚焦 + 重压缩）</td></tr>
+<tr><td><b>noise_lowres</b></td><td>重</td><td><code>noise+lowres</code></td><td>亮度 ×0.30 → 噪声 σ=28 → 0.35× 低清 → JPEG q=10（极暗 + 强噪 + 低清低码率）</td></tr>
+<tr><td><b>dim_patch_torso</b></td><td>重</td><td><code>dim+patch_torso+jpeg</code></td><td>亮度 ×0.40 → 躯干灰块（同 S2 patch_torso）→ 模糊 σ=2.0 → JPEG q=15</td></tr>
+<tr><td><b>heavy_patch_lower</b></td><td>重</td><td><code>heavy_patch_lower</code></td><td>亮度 ×0.35 → 膝/踝灰块 → 模糊 σ=2.0 → 噪声 σ=12 → JPEG q=15</td></tr>
+<tr><td><b>overexposed</b></td><td>重</td><td><code>overexposed</code></td><td>亮度 ×1.9 → 模糊 σ=2.0 → 噪声 σ=8 → JPEG q=25（过曝/逆光方向）</td></tr>
+<tr><td><b>stack_heavy_patch</b></td><td>重</td><td><code>stack_heavy_patch</code></td><td>亮度 ×0.35 → 模糊 σ=2.5 → 0.5× 低清 → 膝/踝灰块 → JPEG q=15（最重叠加）</td></tr>
+</tbody></table></div>
+<p class='note'>控制变量：同一 75 条 test clips（seed=42 分层切分）、同一 yolo11s-pose.pt / make_backend('yolo')、每条件新建 backend 按文件名顺序遍历、同 24 帧裁剪重采样 + 36 维特征；clean 配对基线直接复用 S2 的 <code>clean_paired</code>（同 75 条、同一遍历，官方 CSV 差异 14/75 条的说明见 S2 README）。不重训、不调阈值。噪声 op 用 <code>np.random.default_rng(42)</code> 按帧序取数（同遍历可复现），其余操作确定性。重档参数在首 4 条 test clip 上冒烟确认管线仍能出特征后冻结，未按标签/准确率调参（§5 披露）。</p>
 <h2>2 · 结果总表（75 条 test）</h2>
 <h3>2.1 检测覆盖 / 关键点置信 / 缺失暴露 / 偏移</h3>
-<table><thead><tr><th>条件</th><th>出结论</th><th>帧覆盖 %</th><th>kp conf</th><th>缺失 m %</th><th>mean w_rf</th><th>偏移中位 (sw)</th><th>高置信偏移&gt;0.5sw %</th></tr></thead><tbody>
-<tr><td><b>clean</b></td><td>75/75</td><td>96.1</td><td>0.925</td><td>1.8</td><td>0.500</td><td>0.000</td><td>0.0</td></tr>
-<tr><td>dim_blur</td><td>75/75</td><td>96.0</td><td>0.917</td><td>2.2</td><td>0.500</td><td>0.037</td><td>2.9</td></tr>
-<tr><td>dim_noise</td><td>75/75</td><td>96.1</td><td>0.919</td><td>2.0</td><td>0.500</td><td>0.043</td><td>3.9</td></tr>
-<tr><td>warm_dim</td><td>75/75</td><td>96.1</td><td>0.923</td><td>1.9</td><td>0.500</td><td>0.027</td><td>1.4</td></tr>
-<tr><td>lowres_jpeg</td><td>75/75</td><td>96.0</td><td>0.924</td><td>1.8</td><td>0.500</td><td>0.028</td><td>2.9</td></tr>
-<tr><td>dim_patch_lower</td><td>75/75</td><td>95.7</td><td>0.889</td><td>3.9</td><td>0.500</td><td>0.057</td><td>5.9</td></tr>
-<tr><td>stack_mild</td><td>75/75</td><td>96.1</td><td>0.919</td><td>1.9</td><td>0.500</td><td>0.058</td><td>7.9</td></tr>
-</tbody></table>
+<div class='tablewrap'><table><thead><tr><th>条件</th><th>档位</th><th>出结论</th><th>帧覆盖 %</th><th>kp conf</th><th>缺失 m %</th><th>mean w_rf</th><th>偏移中位 (sw)</th><th>高置信偏移&gt;0.5sw %</th></tr></thead><tbody>
+<tr><td><b>clean</b></td><td>—</td><td>75/75</td><td>96.1</td><td>0.925</td><td>1.8</td><td>0.500</td><td>0.000</td><td>0.0</td></tr>
+<tr><td>dim_blur</td><td>轻</td><td>75/75</td><td>96.0</td><td>0.917</td><td>2.2</td><td>0.500</td><td>0.037</td><td>2.9</td></tr>
+<tr><td>dim_noise</td><td>轻</td><td>75/75</td><td>96.1</td><td>0.919</td><td>2.0</td><td>0.500</td><td>0.043</td><td>3.9</td></tr>
+<tr><td>warm_dim</td><td>轻</td><td>75/75</td><td>96.1</td><td>0.923</td><td>1.9</td><td>0.500</td><td>0.027</td><td>1.4</td></tr>
+<tr><td>lowres_jpeg</td><td>轻</td><td>75/75</td><td>96.0</td><td>0.924</td><td>1.8</td><td>0.500</td><td>0.028</td><td>2.9</td></tr>
+<tr><td>dim_patch_lower</td><td>轻</td><td>75/75</td><td>95.7</td><td>0.889</td><td>3.9</td><td>0.500</td><td>0.057</td><td>5.9</td></tr>
+<tr><td>stack_mild</td><td>轻</td><td>75/75</td><td>96.1</td><td>0.919</td><td>1.9</td><td>0.500</td><td>0.058</td><td>7.9</td></tr>
+<tr><td>stack_heavy</td><td>重</td><td>75/75</td><td>93.5</td><td>0.865</td><td>2.5</td><td>0.500</td><td>0.227</td><td>19.3</td></tr>
+<tr><td>dark_blur</td><td>重</td><td>58/75</td><td>48.6</td><td>0.758</td><td>4.2</td><td>0.509</td><td>0.416</td><td>32.0</td></tr>
+<tr><td>noise_lowres</td><td>重</td><td>59/75</td><td>51.1</td><td>0.827</td><td>1.4</td><td>0.500</td><td>0.292</td><td>26.1</td></tr>
+<tr><td>dim_patch_torso</td><td>重</td><td>74/75</td><td>82.9</td><td>0.799</td><td>8.5</td><td>0.528</td><td>0.182</td><td>15.0</td></tr>
+<tr><td>heavy_patch_lower</td><td>重</td><td>75/75</td><td>92.6</td><td>0.849</td><td>4.2</td><td>0.500</td><td>0.197</td><td>17.4</td></tr>
+<tr><td>overexposed</td><td>重</td><td>75/75</td><td>95.9</td><td>0.914</td><td>1.8</td><td>0.500</td><td>0.081</td><td>8.5</td></tr>
+<tr><td>stack_heavy_patch</td><td>重</td><td>75/75</td><td>84.1</td><td>0.818</td><td>6.6</td><td>0.500</td><td>0.233</td><td>18.8</td></tr>
+</tbody></table></div>
 <p class='note'>出结论 = 有效帧 ≥ 6 的 clip 数；帧覆盖 = 有特征帧 / 规则抽到的帧；kp conf = 重采样 24 帧全部 17 点平均置信度；缺失 m = 窗口内不可见关节-帧比例（xy 绝对值之和 &lt;1e-6 视为缺失，conf&lt;0.25 会在特征里补零）；偏移 = 与 clean_paired 同一帧同一关节的欧氏距离 / clean 肩宽（自录无关节 GT，是相对 clean YOLO 输出的变化，不是真误差）。</p>
 <h3>2.2 macro-F1（在出结论 clip 上；★ = 选定方案）</h3>
-<table><thead><tr><th>条件</th><th>冻结 RF</th><th>冻结 LSTM</th><th>冻结 ENS</th><th>A2.4 RF</th><th>A2.4 LSTM+mask</th><th>A2.4 固定 .5</th><th>A2.4 自适应 ★</th></tr></thead><tbody>
-<tr><td><b>clean</b></td><td>0.988</td><td>0.977</td><td>0.989</td><td>0.971</td><td>1.000</td><td>1.000</td><td class="good">1.000</td></tr>
-<tr><td>dim_blur</td><td>0.987</td><td>0.974</td><td>0.989</td><td>0.971</td><td>1.000</td><td>1.000</td><td class="good">1.000</td></tr>
-<tr><td>dim_noise</td><td>1.000</td><td>0.977</td><td>0.989</td><td>0.971</td><td>1.000</td><td>1.000</td><td class="good">1.000</td></tr>
-<tr><td>warm_dim</td><td>1.000</td><td>0.977</td><td>0.989</td><td>0.985</td><td>1.000</td><td>1.000</td><td class="good">1.000</td></tr>
-<tr><td>lowres_jpeg</td><td>0.988</td><td>0.965</td><td>0.977</td><td>0.975</td><td>1.000</td><td>1.000</td><td class="good">1.000</td></tr>
-<tr><td>dim_patch_lower</td><td>0.958</td><td>0.961</td><td>0.961</td><td>0.958</td><td>1.000</td><td>1.000</td><td class="good">1.000</td></tr>
-<tr><td>stack_mild</td><td>0.971</td><td>0.961</td><td>0.989</td><td>0.958</td><td>1.000</td><td>1.000</td><td class="good">1.000</td></tr>
-</tbody></table>
-<p class='note'>绿 = A2.4 自适应比同条件冻结 ENS 高 ≥0.005；红 = 低 ≥0.02；其余同档。固定 0.5/0.5 与自适应只在 m 超过 0.30 后才有差别。</p>
-<h3>2.3 无结论 clip 按错处理（保守口径，macro-F1）</h3>
-<table><thead><tr><th>条件</th><th>F1 冻结 ENS</th><th>F1 A2.4 固定</th><th>F1 A2.4 自适应</th><th>acc 冻结 ENS</th><th>acc A2.4 自适应</th></tr></thead><tbody>
-<tr><td>clean</td><td>0.989</td><td>1.000</td><td>1.000</td><td>0.987</td><td>1.000</td></tr>
-<tr><td>dim_blur</td><td>0.989</td><td>1.000</td><td>1.000</td><td>0.987</td><td>1.000</td></tr>
-<tr><td>dim_noise</td><td>0.989</td><td>1.000</td><td>1.000</td><td>0.987</td><td>1.000</td></tr>
-<tr><td>warm_dim</td><td>0.989</td><td>1.000</td><td>1.000</td><td>0.987</td><td>1.000</td></tr>
-<tr><td>lowres_jpeg</td><td>0.977</td><td>1.000</td><td>1.000</td><td>0.973</td><td>1.000</td></tr>
-<tr><td>dim_patch_lower</td><td>0.961</td><td>1.000</td><td>1.000</td><td>0.960</td><td>1.000</td></tr>
-<tr><td>stack_mild</td><td>0.989</td><td>1.000</td><td>1.000</td><td>0.987</td><td>1.000</td></tr>
-</tbody></table>
+<div class='tablewrap'><table><thead><tr><th>条件</th><th>档位</th><th>冻结 RF</th><th>冻结 LSTM</th><th>冻结 ENS</th><th>A2.4 RF</th><th>A2.4 LSTM+mask</th><th>A2.4 固定 .5</th><th>A2.4 自适应 ★</th></tr></thead><tbody>
+<tr><td><b>clean</b></td><td>—</td><td>0.988</td><td>0.977</td><td>0.989</td><td>0.971</td><td>1.000</td><td>1.000</td><td class="good">1.000</td></tr>
+<tr><td>dim_blur</td><td>轻</td><td>0.987</td><td>0.974</td><td>0.989</td><td>0.971</td><td>1.000</td><td>1.000</td><td class="good">1.000</td></tr>
+<tr><td>dim_noise</td><td>轻</td><td>1.000</td><td>0.977</td><td>0.989</td><td>0.971</td><td>1.000</td><td>1.000</td><td class="good">1.000</td></tr>
+<tr><td>warm_dim</td><td>轻</td><td>1.000</td><td>0.977</td><td>0.989</td><td>0.985</td><td>1.000</td><td>1.000</td><td class="good">1.000</td></tr>
+<tr><td>lowres_jpeg</td><td>轻</td><td>0.988</td><td>0.965</td><td>0.977</td><td>0.975</td><td>1.000</td><td>1.000</td><td class="good">1.000</td></tr>
+<tr><td>dim_patch_lower</td><td>轻</td><td>0.958</td><td>0.961</td><td>0.961</td><td>0.958</td><td>1.000</td><td>1.000</td><td class="good">1.000</td></tr>
+<tr><td>stack_mild</td><td>轻</td><td>0.971</td><td>0.961</td><td>0.989</td><td>0.958</td><td>1.000</td><td>1.000</td><td class="good">1.000</td></tr>
+<tr><td>stack_heavy</td><td>重</td><td>0.891</td><td>0.751</td><td>0.771</td><td>0.935</td><td>0.703</td><td>0.739</td><td class="bad">0.739</td></tr>
+<tr><td>dark_blur</td><td>重</td><td>0.262</td><td>0.213</td><td>0.200</td><td>0.344</td><td>0.187</td><td>0.187</td><td class="bad">0.176</td></tr>
+<tr><td>noise_lowres</td><td>重</td><td>0.616</td><td>0.502</td><td>0.527</td><td>0.871</td><td>0.515</td><td>0.515</td><td>0.515</td></tr>
+<tr><td>dim_patch_torso</td><td>重</td><td>0.901</td><td>0.708</td><td>0.734</td><td>0.912</td><td>0.843</td><td>0.866</td><td class="good">0.866</td></tr>
+<tr><td>heavy_patch_lower</td><td>重</td><td>0.916</td><td>0.876</td><td>0.876</td><td>0.949</td><td>0.864</td><td>0.894</td><td class="good">0.894</td></tr>
+<tr><td>overexposed</td><td>重</td><td>0.950</td><td>0.948</td><td>0.960</td><td>0.954</td><td>0.988</td><td>0.988</td><td class="good">0.988</td></tr>
+<tr><td>stack_heavy_patch</td><td>重</td><td>0.869</td><td>0.849</td><td>0.849</td><td>0.891</td><td>0.861</td><td>0.906</td><td class="good">0.906</td></tr>
+</tbody></table></div>
+<p class='note'>绿 = A2.4 自适应比同条件冻结 ENS 高 ≥0.005；红 = 低 ≥0.02；其余同档。固定 0.5/0.5 与自适应只在 m 超过 0.30 后才有差别。有 clip 无结论时，本表只在出结论 clip 上算，会偏乐观——必须和 2.3 一起看。</p>
+<h3>2.3 无结论 clip 按错处理（保守口径，macro-F1 / accuracy）</h3>
+<div class='tablewrap'><table><thead><tr><th>条件</th><th>档位</th><th>F1 冻结 ENS</th><th>F1 A2.4 固定</th><th>F1 A2.4 自适应</th><th>acc 冻结 ENS</th><th>acc A2.4 自适应</th></tr></thead><tbody>
+<tr><td>clean</td><td>—</td><td>0.989</td><td>1.000</td><td>1.000</td><td>0.987</td><td>1.000</td></tr>
+<tr><td>dim_blur</td><td>轻</td><td>0.989</td><td>1.000</td><td>1.000</td><td>0.987</td><td>1.000</td></tr>
+<tr><td>dim_noise</td><td>轻</td><td>0.989</td><td>1.000</td><td>1.000</td><td>0.987</td><td>1.000</td></tr>
+<tr><td>warm_dim</td><td>轻</td><td>0.989</td><td>1.000</td><td>1.000</td><td>0.987</td><td>1.000</td></tr>
+<tr><td>lowres_jpeg</td><td>轻</td><td>0.977</td><td>1.000</td><td>1.000</td><td>0.973</td><td>1.000</td></tr>
+<tr><td>dim_patch_lower</td><td>轻</td><td>0.961</td><td>1.000</td><td>1.000</td><td>0.960</td><td>1.000</td></tr>
+<tr><td>stack_mild</td><td>轻</td><td>0.989</td><td>1.000</td><td>1.000</td><td>0.987</td><td>1.000</td></tr>
+<tr><td>stack_heavy</td><td>重</td><td>0.771</td><td>0.739</td><td>0.739</td><td>0.773</td><td>0.733</td></tr>
+<tr><td>dark_blur</td><td>重</td><td>0.167</td><td>0.157</td><td>0.147</td><td>0.227</td><td>0.200</td></tr>
+<tr><td>noise_lowres</td><td>重</td><td>0.465</td><td>0.462</td><td>0.462</td><td>0.453</td><td>0.440</td></tr>
+<tr><td>dim_patch_torso</td><td>重</td><td>0.729</td><td>0.862</td><td>0.862</td><td>0.733</td><td>0.853</td></tr>
+<tr><td>heavy_patch_lower</td><td>重</td><td>0.876</td><td>0.894</td><td>0.894</td><td>0.893</td><td>0.907</td></tr>
+<tr><td>overexposed</td><td>重</td><td>0.960</td><td>0.988</td><td>0.988</td><td>0.960</td><td>0.987</td></tr>
+<tr><td>stack_heavy_patch</td><td>重</td><td>0.849</td><td>0.906</td><td>0.906</td><td>0.853</td><td>0.907</td></tr>
+</tbody></table></div>
 <p class='note'>无结论 clip 记 pred=−1；没有无结论时与 2.2 的 macro-F1 基本相同（差别只来自 macro 计算里的精密率/召回率分母）。</p>
 <h2>3 · 三联图</h2>
-<p class='note'>(a) macro-F1：冻结 ENS / A2.4 固定平均 / A2.4 缺失自适应；(b) 柱=帧覆盖率，线=平均关键点置信度；(c) 柱=窗口平均缺失比例 m，虚线=w_rf 起升阈值 0.30，线=平均 RF 权重。</p>
+<p class='note'>(a) macro-F1：冻结 ENS / A2.4 固定平均 / A2.4 缺失自适应；(b) 柱=帧覆盖率，线=平均关键点置信度；(c) 柱=窗口平均缺失比例 m，虚线=w_rf 起升阈值 0.30，线=平均 RF 权重。右侧浅红阴影 = 重档 7 条件；出结论不足 75/75 的点在 (a) 顶部标出。</p>
 <p><img src='figures/fig_A2_5_env_degradation.png' alt='A2.5 figure'></p>
 <h2>4 · 逐条发现</h2>
 <ul>
-<li><b>退化确实作用在像素与特征上，但没打破检测器</b>：6 个条件 75/75 全部出结论；帧覆盖 95.7–96.1%（clean 96.1%），平均关键点置信度 0.889–0.924（clean 0.925）。全部 75 条 clip 的特征都与 clean 不同（逐条件平均 |ΔX| 0.043–0.170），偏移中位 0.027–0.058 肩宽。轻量组合的压力主要体现在“坐标偏了”而不是“人看不见了”。</li>
-<li><b>“高置信但偏”在组合退化下继续存在</b>：conf≥0.9 的关节-帧里，偏移 &gt;0.5 肩宽的比例：dim+blur 2.9%、dim+noise 3.9%、warm+dim 1.4%、lowres+jpeg 2.9%、dim+patch+jpeg 5.9%、stack_mild 7.9%（S2 单轴最高是 patch_torso 5.6%）。最高是 stack_mild 7.9%；和 S2 的“置信度不是误差条”结论一致。 最极端单条：lowres_jpeg 的 biceps_curl_047，中位偏移 0.916 肩宽（整条骨架被拉歪）。</li>
-<li><b>冻结基线的掉点来自组合叠加，不是单轴</b>：S2 单轴（冻结 ENS，同一 clean 配对）：bright_0.40 0.989；bright_0.25 0.989；blur_3.0 0.989；blur_5.0 0.974；patch_lower 0.989；patch_torso 0.934；jpeg_15 0.974。 clean ENS 本身 0.989（1 条错）。 本轮 4 个条件与 clean 持平或略高（0.989）， <b>lowres_jpeg 0.977</b>、<b>dim_patch_lower 0.961</b> 低于 clean：dim_patch_lower 出错 clip = biceps_curl_047, squat_021, squat_015；lowres_jpeg 出错 clip = biceps_curl_047, squat_021。其中 dim_patch_lower 把“盖住膝/踝的灰块 + 低光 + JPEG”叠在一起，比 S2 的 patch_lower（ENS 0.989）明显更伤；说明叠加确实带来了单轴看不到的额外压力，只是因为档位轻，绝对值仍在 0.96 以上。</li>
-<li><b>A2.4 的结果与“它到底靠什么”</b>：A2.4 自适应 6 个条件全部 <b>1.000</b>（固定 0.5/0.5 与自适应逐位相同；相对冻结 ENS：dim+blur +0.011,dim+noise +0.011,warm+dim +0.011,lowres+jpeg +0.023,dim+patch+jpeg +0.039,stack_mild +0.011）；逐条件 A2.4 LSTM+mask 成员单独也是 1.000，A2.4 RF 成员在 dim_patch_lower / stack_mild 仍会错 2–3 条（和 clean 上 biceps_curl_047 的边界错误同源）。关键事实：逐 clip 缺失比例 m 最大只有 0.221（权重阈值 0.30），0 条 clip 的 w_rf 离开 0.500——<b>缺失自适应分支这一轮一次都没启动</b>。所以这里的稳健性来自 A2.2/A2.3 的缺失增强重训 + 显式 mask 成员，而非加权规则；加权规则的作用已在 S3（特征空间极端缺失）验证，本轮像素轻组合没有把它测到。</li>
-<li><b>一个值得记住的盲区</b>：missing-aware 权重只看“哪些关节缺了”，看不出“坐标错了但还在”。最典型就是 lowres_jpeg 的 biceps_curl_047：中位偏移 0.916 肩宽，但窗口缺失比例 m 只有 0.0025、w_rf=0.5——若这类样本多起来，自适应权重给不出任何保护，仍然只能靠更强坐标噪声增强或额外的坐标质量特征。这也解释了 A2.3 报告里 Transformer 在 S1b 掉到 0.81 的那条教训。</li>
+<li><b>轻档（6 条件）没打破检测器，只让坐标偏了</b>：全部 75/75 出结论；帧覆盖 95.7–96.1%（clean 96.1%），平均关键点置信度 0.889–0.924（clean 0.925）；offset 偏移中位 0.027–0.058 肩宽。冻结 ENS 在 dim+blur 0.989, dim+noise 0.989, warm+dim 0.989, lowres+jpeg 0.977, dim+patch_low+jpeg 0.961, stack_mild 0.989；A2.4 自适应全部 1.000。轻档缓存原样保留、未重跑（重档只新增 7 个条件缓存）。</li>
+<li><b>重档（7 条件）把压力推到了检测/覆盖层</b>：出结论 58–75/75（无结论：dark+blur 58/75、noise+lowres 59/75、dim+patch_torso+jpeg 74/75）；帧覆盖 48.6–95.9%（轻档 95.7–96.1%），平均关键点置信度 0.758–0.914；缺失 m 均值最高 8.5%（dim+patch_torso+jpeg，clean 1.8%）。重档开始出现“人还在但帧/关节看不到了”：<code>dark_blur</code> / <code>noise_lowres</code> 丢掉 16–17 条 clip（无结论里 biceps_curl 9/7 条、shoulder_press 6/8 条），而 <code>dim_patch_torso</code> / <code>heavy_patch_lower</code> / <code>stack_heavy_patch</code> 75/75 出结论但坐标大幅漂移（偏移中位 0.18–0.23 肩宽，重档最高见下）。两类失效（丢掉 vs 看歪）在重档同时出现。</li>
+<li><b>冻结基线在重档下的掉点</b>：S2 单轴（冻结 ENS，同一 clean 配对）：bright_0.40 0.989；bright_0.25 0.989；blur_3.0 0.989；blur_5.0 0.974；patch_lower 0.989；patch_torso 0.934；jpeg_15 0.974。 clean ENS 0.989；轻档 dim+blur 0.989、dim+noise 0.989、warm+dim 0.989、lowres+jpeg 0.977、dim+patch_low+jpeg 0.961、stack_mild 0.989；重档 stack_heavy 0.771、dark+blur 0.200、noise+lowres 0.527、dim+patch_torso+jpeg 0.734、heavy_patch_lower 0.876、overexposed 0.960、stack_heavy_patch 0.849。最差重档 dark+blur：出结论口径 0.200，无结论计错口径 0.167；出结论口径出错 41 条（完整名单见 <code>env_degradation_clips.csv</code>）。冻结基线掉得最多的条件往往同时是覆盖下降最多的条件，两个口径要一起读。</li>
+<li><b>重档的错误是系统性偏类，不是随机错</b>：dark+blur（出结论 58/75、错 41 条）里 28 条被 ENS 判成 <code>biceps_curl</code>；noise+lowres（出结论 59/75、错 25 条）里 14 条被 ENS 判成 <code>biceps_curl</code>。极端暗/噪声/低清下关键点形变被压成同一种特征模式，少数类被大面积吸走；逐类召回里 <code>jumping_jack</code> 在 stack_heavy / dark_blur / noise_lowres / stack_heavy_patch 分别只有 0.50 / 0 / 0 / 0.50，是重档最脆弱的动作。</li>
+<li><b>A2.4 在重档下的表现：4 个重档高于冻结 ENS，3 个重档被反超</b>：A2.4 自适应全部 13 条件下最低 <b>0.176</b>（dark+blur；重档最低 dark+blur 0.176，无结论计错口径 0.147）。重档相对冻结 ENS（自适应 − ENS）：stack_heavy -0.032、dark+blur -0.025、noise+lowres -0.012、dim+patch_torso+jpeg +0.133、heavy_patch_lower +0.018、overexposed +0.028、stack_heavy_patch +0.057。高于 ENS ≥0.005 的：dim+patch_torso+jpeg、heavy_patch_lower、overexposed、stack_heavy_patch；低于 ENS ≤−0.005 的：stack_heavy、dark+blur、noise+lowres。 <b>自适应权重在像素退化下只触发了一小部分</b>：m 均值最高 8.5%（dim+patch_torso+jpeg），逐 clip 最大 m=0.588（squat_014，dim+patch_torso+jpeg），8 条 clip 的 w_rf 离开 0.500（dim+patch_torso+jpeg 7 条、dark+blur 1 条；最高 1.000）；全 13 条件只改变了 <b>1 条 clip 的预测</b>（dark+blur shoulder_press_side_001：真实 shoulder_press，固定平均判 shoulder_press → 自适应判 squat（m=0.527，w_rf=1.0））。固定 vs 自适应 macro-F1 只在 dark+blur 有差别（0.187→0.176），其余条件完全一致；也就是说 A2.4 在 dim_patch_torso 等条件上的优势来自 A2.2/A2.3 缺失增强重训成员本身，而不是按 m 切权重的规则——规则唯一一次改预测，还把一条原本判对的 clip 改错了（见 §盲区）。</li>
+<li><b>重档下成员明显分化：A2.2 RF 比 A2.3 LSTM+mask 稳得多，0.5/0.5 融合被短板拖累</b>：stack_heavy：RF 0.935 vs LSTM+mask 0.703（ENS 0.771 / A2.4 0.739）；dark+blur：RF 0.344 vs LSTM+mask 0.187（ENS 0.200 / A2.4 0.176）；noise+lowres：RF 0.871 vs LSTM+mask 0.515（ENS 0.527 / A2.4 0.515）；dim+patch_torso+jpeg：RF 0.912 vs LSTM+mask 0.843（ENS 0.734 / A2.4 0.866）；heavy_patch_lower：RF 0.949 vs LSTM+mask 0.864（ENS 0.876 / A2.4 0.894）；overexposed：RF 0.954 vs LSTM+mask 0.988（ENS 0.960 / A2.4 0.988）；stack_heavy_patch：RF 0.891 vs LSTM+mask 0.861（ENS 0.849 / A2.4 0.906）。 A2.4 RF 成员在 6/7 个重档强于 LSTM+mask 成员（stack_heavy、dark+blur、noise+lowres、dim+patch_torso+jpeg、heavy_patch_lower、stack_heavy_patch），1 个相反（overexposed）。在 stack_heavy / dark_blur / noise_lowres 三个最重条件，RF 成员还有 0.935 / 0.344 / 0.871，而 0.5/0.5 融合被 LSTM+mask 拉到 0.739 / 0.187 / 0.515。缺失权重只看关节缺失 m，在噪声/低清/强模糊下 m 几乎不涨（这 3 个条件均值 1.4–4.2%），无法把权重切向更稳的 RF。若下一步继续做环境鲁棒性，值得加一条按图像/特征质量或成员一致性加权的路由（只在训练/验证集上定阈值，不在 test 上调）。</li>
+<li><b>过曝/逆光方向是另一条曲线</b>：S2 与轻档只测了变暗，本轮补了 <code>overexposed</code>（亮度 ×1.9 + 模糊 2.0 + 噪声 8 + JPEG 25）：出结论 75/75，帧覆盖 95.9%，kp conf 0.914，冻结 ENS 0.960，A2.4 自适应 0.988，偏移中位 0.081 肩宽。对比极暗的 <code>dark_blur</code>（亮度 ×0.22）：冻结 ENS 0.200、出结论 58/75——亮度 ×1.9 的过曝比 ×0.22 的欠曝温和得多（两侧强度并不对称，但风险方向明确偏向暗），过曝仍有 3 条错（冻结 ENS）而 A2.4 只错 1 条（squat_028）。</li>
+<li><b>轻档→重档的同族对比（叠加的边际代价）</b>：dim+patch_low+jpeg→heavy_patch_lower：冻结 ENS 0.961→0.876、A2.4 1.000→0.894、帧覆盖 95.7%→92.6%；stack_mild→stack_heavy：冻结 ENS 0.989→0.771、A2.4 1.000→0.739、帧覆盖 96.1%→93.5%；stack_mild→stack_heavy_patch：冻结 ENS 0.989→0.849、A2.4 1.000→0.906、帧覆盖 96.1%→84.1%；lowres+jpeg→noise+lowres：冻结 ENS 0.977→0.527、A2.4 1.000→0.515、帧覆盖 96.0%→51.1%；dim+blur→dark+blur：冻结 ENS 0.989→0.200、A2.4 1.000→0.176、帧覆盖 96.0%→48.6%。档位从轻到重，冻结基线在遮挡 + 暗 + 压缩 + 低清这条线上出现连续掉点/覆盖下降；A2.4 在 dim_patch_torso / heavy_patch_lower / overexposed / stack_heavy_patch 仍高于冻结 ENS，但在 dark_blur / noise_lowres / stack_heavy 同样掉到 0.18–0.74，说明“环境太差时谁都救不了”，不是只有基线会崩。</li>
+<li><b>“可见但错坐标”仍是权重盲区</b>：conf≥0.9 的关节-帧里偏移 &gt;0.5 肩宽的比例最高 dark+blur 32.0%（S2 单轴最高是 patch_torso 5.6%）。最极端单条：dark_blur 的 shoulder_press_side_001，中位偏移 15.024 肩宽，窗口缺失 m=0.527、w_rf=1.0——关节“在”但坐标错了，missing-aware 权重完全看不出；而且这条正是上文自适应把 w_rf 拉到 1.0、交给 RF 后仍判错的那条。重档里 conf≥0.9 却偏移 >0.5 肩宽的比例被推到 15–32%（轻档最高 7.9%），需要坐标质量特征或更强坐标噪声增强（与 A2.3 Transformer 在 S1b 掉到 0.81 的教训同源）。</li>
 </ul>
 <h2>5 · 诚实记录 / 局限</h2>
 <ul>
-<li><b>不是真实环境证明</b>：仍是同一受试者、同一间屋、同一衣服；轻量组合合成退化只是比单轴更接近环境变化，Asad 原文：synthetic robustness is not proof。真实换房间/光线/机位/他人仍需另录数据。</li>
+<li><b>不是真实环境证明</b>：仍是同一受试者、同一间屋、同一衣服；轻/重档都是合成像素退化，Asad 原文：synthetic robustness is not proof。重档（如亮度 ×0.22、噪声 σ=28）是刻意压到失效边界的压力测试，不代表典型真实摄像头；真实换房间/光线/机位/他人仍需另录数据。</li>
+<li><b>重档参数有 4 条 clip 的冒烟接触</b>：设计重档时在首 4 条 test clip 上跑过一遍管线，只为确认 YOLO 仍能出特征、不全灭；参数按“更重一档”先验设定后即冻结，没有根据类别标签或准确率调过。这属于对 test 的轻度接触，如实披露。</li>
 <li><b>clean_paired 缓存复用</b>：与官方 CSV 有 14/75 条 clip 因 tracker 状态略差（S2 README 已记录）；所有条件与 clean 的对比都是与同一次 75 条遍历的 clean_paired，不是与存储 CSV。</li>
 <li><b>无关节真值 GT</b>：偏移是相对 clean YOLO 输出，不是真实误差；高置信偏移反映“置信度不等于误差”。</li>
-<li><b>条件选择</b>：6 组是预先按 S2 单轴档位取的轻/中档组合，未在结果上调参；但只测了 6 组，不是全组合网格（例如 patch_torso+强模糊可能直接把检测器打没，未纳入）。噪声 op 的随机流固定 seed=42、按帧遍历顺序消耗，重跑可复现；改动 clip 顺序或抽样会改变噪声抽样。</li>
-<li><b>边界与主口径</b>：macro-F1 在出结论 clip 上算（主口径）；无结论 clip 的保守口径见 2.3。若某条件出现覆盖大幅下降，主口径会偏乐观，需同时看 2.3 与覆盖表。</li>
+<li><b>样本量</b>：75 条 test，1 条 clip ≈ 0.013 macro-F1；重档有 clip 无结论时，出结论口径 F1 分母更小、方差更大，因此同时给出 2.3 的无结论计错口径。重档只有 7 组预先设计的条件，不是全组合网格（例如更强遮挡/全黑/强运动模糊未纳入）。噪声 op 的随机流固定 seed=42、按帧遍历顺序消耗，重跑可复现；改动 clip 顺序或抽样会改变噪声抽样。</li>
+<li><b>边界与主口径</b>：表 2.2 的 macro-F1 在出结论 clip 上算（与轻档/S2 同口径）；表 2.3 为无结论计错口径。若某条件覆盖大幅下降，表 2.2 会偏乐观，必须同时看 2.1 覆盖与 2.3。</li>
 </ul>
 <h2>6 · 复现与文件</h2>
-<pre>.venv/bin/python activity_demo/eval_env_degradation.py                  # 全量提取+评测（约 15–20 分钟）
+<pre>.venv/bin/python activity_demo/eval_env_degradation.py                  # 增量提取缺缓存条件（重档约 16 分钟）
 .venv/bin/python activity_demo/eval_env_degradation.py --stage analyze  # 复用缓存重算（秒级）
-.venv/bin/python activity_demo/eval_env_degradation.py --only dim_blur --limit 3 --out /tmp/smoke
+.venv/bin/python activity_demo/eval_env_degradation.py --only stack_heavy --limit 3 --out /tmp/smoke
 .venv/bin/python activity_demo/build_A2_5_report.py                     # 重建本页/图/表</pre>
 <table><thead><tr><th>文件</th><th>说明</th></tr></thead><tbody>
-<tr><td>activity_demo/eval_env_degradation.py</td><td>唯一评测脚本（组合退化 + 提取 + 指标 + clip 长表）</td></tr>
-<tr><td>data/cache_<condition>.npz</td><td>6 个组合条件 75 条提取缓存（X/Kr/verdict/stems/y）</td></tr>
-<tr><td>data/env_degradation_eval.json</td><td>全部指标与条件定义、meta、caveats</td></tr>
+<tr><td>activity_demo/eval_env_degradation.py</td><td>唯一评测脚本（轻档 6 + 重档 7 条件 + 提取 + 指标 + clip 长表）</td></tr>
+<tr><td>data/cache_<condition>.npz</td><td>13 个组合条件各 75 条提取缓存（X/Kr/verdict/stems/y）</td></tr>
+<tr><td>data/env_degradation_eval.json</td><td>全部指标与条件定义、meta、caveats（轻档缓存）+重档</td></tr>
 <tr><td>data/env_degradation_clips.csv</td><td>每 (condition, clip) 一行：pred/correct / conf / m / shift</td></tr>
 <tr><td>A2_5_review_zh.html</td><td>本审核页</td></tr>
 <tr><td>A2_5_results_en.md</td><td>英文技术结果</td></tr>
-<tr><td>a2_5_summary.json / a2_5_table.csv</td><td>机器可读汇总 / 平表</td></tr>
-<tr><td>figures/fig_A2_5_env_degradation.{png,pdf}</td><td>三联图</td></tr>
+<tr><td>a2_5_summary.json / a2_5_table.csv</td><td>机器可读汇总 / 平表（含 tier 列）</td></tr>
+<tr><td>figures/fig_A2_5_env_degradation.{png,pdf}</td><td>三联图（轻档 + 重档阴影区）</td></tr>
 <tr><td>README.md</td><td>目录说明与结果摘要</td></tr>
 </tbody></table>
 </div></body></html>

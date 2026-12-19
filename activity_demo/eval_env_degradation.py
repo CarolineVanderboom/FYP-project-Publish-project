@@ -1,13 +1,16 @@
 # -*- coding: utf-8 -*-
 """
-eval_env_degradation.py —— A2.5：轻量组合像素退化（环境鲁棒性）
+eval_env_degradation.py —— A2.5：轻量 + 重档组合像素退化（环境鲁棒性，2026-12-19 扩展重档）
 
 == 这是什么 ==
 A2.1–A2.4 只在「36 维特征空间」里测缺失（S1/S1b/S3 + 合成成像 S2）。
 S2（eval_image_degradation.py）已测了单轴像素退化（亮度 / 模糊 / 遮挡片 / JPEG），
-但真实环境是轻度退化叠在一起（室内偏暗 + 镜头虚 + 传感器噪声 + 码率压缩 + 偏色）。
-本脚本测 **轻量组合退化**：每个条件 2–4 个轻/中档像素操作叠加，都在 YOLO 之前
-改帧，所以检测器漏检 / 置信度下降 / 关键点漂移会真实发生。
+但真实环境是退化叠在一起（室内偏暗 + 镜头虚 + 传感器噪声 + 码率压缩 + 偏色）。
+本脚本分两档测组合退化，每个条件都在 YOLO 之前改帧，所以检测器漏检 /
+置信度下降 / 关键点漂移会真实发生：
+- 轻量档（6 条件，2026-12-18 首批）：2–4 个轻/中档操作叠加，模拟"廉价摄像头"。
+- 重档（7 条件，2026-12-19 扩展）：极端暗/模糊/噪声/低清/遮挡/过曝与五重叠加，
+  目标是找失效边界（出结论率、覆盖、m 是否越过自适应阈值 0.30）。
 
 固定变量（与 S2 完全一致，均复用）：
 - 数据：activity_data.npz 300 条自录的 test 折 75 条（seed=42 分层随机，225/75）
@@ -26,7 +29,8 @@ S2（eval_image_degradation.py）已测了单轴像素退化（亮度 / 模糊 /
   像素退化会让部分关节低置信（compute_features 里 conf<0.25 补零）或丢帧，
   因此会自然触发 A2.4 的缺失权重，这是本轮同时评测 A2.4 的原因。
 
-== 6 个组合条件（确定性，spec 按顺序依次施加）==
+== 13 个组合条件（确定性，spec 按顺序依次施加）==
+轻量档（light，6 个，2026-12-18 首批，缓存保留不动）：
 dim_blur        bright 0.50 → blur σ=2.0          （室内偏暗 + 镜头虚焦/脏镜头）
 dim_noise       bright 0.45 → gaussian noise σ=10（暗光 + 摄像头传感器噪声，0–255）
 warm_dim        tint B×0.75,G×0.90,R×1.12 → bright 0.85
@@ -36,18 +40,35 @@ dim_patch_lower bright 0.55 → patch_lower（灰块盖膝/踝，同 S2 位置�
                                                  （低光 + 下半身遮挡 + 压缩 → 触发关节缺失）
 stack_mild      bright 0.60 → blur σ=1.5 → noise σ=8 → jpeg 30
                                                  （四个轻档叠加的“最像廉价摄像头”组合）
+重档（heavy，7 个，2026-12-19 扩展；找检测/融合失效边界）：
+stack_heavy     bright 0.35 → blur σ=3.0 → noise σ=18 → jpeg 15 → lowres 0.5×
+                                                 （廉价/老旧摄像头五重叠加）
+dark_blur       bright 0.22 → blur σ=4.5 → jpeg 15
+                                                 （极暗 + 强虚焦/失焦 + 重压缩）
+noise_lowres    bright 0.30 → noise σ=28 → lowres 0.35× → jpeg 10
+                                                 （极暗 + 强传感器噪声 + 低清低码率）
+dim_patch_torso bright 0.40 → patch_torso（灰块盖躯干，同 S2 位置）→ blur σ=2.0 → jpeg 15
+                                                 （低光 + 躯干遮挡 + 模糊 + 压缩）
+heavy_patch_lower bright 0.35 → patch_lower → blur σ=2.0 → noise σ=12 → jpeg 15
+                                                 （下半身遮挡叠加暗/模糊/噪声，冲 m>0.30）
+overexposed     bright 1.9 → blur σ=2.0 → noise σ=8 → jpeg 25
+                                                 （过曝/逆光/高光溢出方向；S2 只测了暗，补另一侧）
+stack_heavy_patch bright 0.35 → blur σ=2.5 → lowres 0.5× → patch_lower → jpeg 15
+                                                 （遮挡 + 低清 + 压缩 + 暗 + 模糊的最重档）
 噪声：每个条件 np.random.default_rng(42)，按处理帧顺序依次取噪声；同一遍历可复现。
+重档参数先对首 4 条 test clip 做过冒烟（确认 YOLO 管线仍能出特征、不会全灭）后冻结，
+未按类别标签/准确率调参；test 统计口径与轻档完全一致。
 
 == 输出（默认 results/fyp_A2_20261217/a2_5/）==
 data/cache_<cond>.npz   每条件 75 条提取缓存（X/Kr/verdict/n_feat/n_proc/stems/y）
-data/env_degradation_eval.json   全部指标（7 个模型 × 7 条件含 clean）
+data/env_degradation_eval.json   全部指标（7 个模型 × 14 条件含 clean）
 data/env_degradation_clips.csv   每 (condition, clip) 一行
 README 由 build_A2_5_report.py 一并写
 
 == 运行 ==
-.venv/bin/python activity_demo/eval_env_degradation.py                 # 全量（约 15 分钟）
+.venv/bin/python activity_demo/eval_env_degradation.py                 # 增量：只跑缺缓存的条件（重档约 16 分钟）
 .venv/bin/python activity_demo/eval_env_degradation.py --stage analyze # 复用缓存重算
-.venv/bin/python activity_demo/eval_env_degradation.py --only dim_blur --limit 3 --out /tmp/smoke
+.venv/bin/python activity_demo/eval_env_degradation.py --only stack_heavy --limit 3 --out /tmp/smoke
 """
 import argparse
 import csv
@@ -73,8 +94,7 @@ N_JOINTS = 17
 SEED = 42
 
 # name -> list of (op, param)；None 表示不退化
-CONDITIONS = [
-    ("clean", None),  # 仅用于 analyze 时把旧 clean 缓存也放进结果表（不重提取）
+LIGHT_CONDITIONS = [
     ("dim_blur", [("bright", 0.50), ("blur", 2.0)]),
     ("dim_noise", [("bright", 0.45), ("noise", 10.0)]),
     ("warm_dim", [("tint", (0.75, 0.90, 1.12)), ("bright", 0.85)]),
@@ -82,8 +102,27 @@ CONDITIONS = [
     ("dim_patch_lower", [("bright", 0.55), ("patch", "lower"), ("jpeg", 25)]),
     ("stack_mild", [("bright", 0.60), ("blur", 1.5), ("noise", 8.0), ("jpeg", 30)]),
 ]
-COMBO_NAMES = [c for c, s in CONDITIONS if s is not None]
+HEAVY_CONDITIONS = [
+    ("stack_heavy", [("bright", 0.35), ("blur", 3.0), ("noise", 18.0),
+                     ("jpeg", 15), ("lowres", 0.5)]),
+    ("dark_blur", [("bright", 0.22), ("blur", 4.5), ("jpeg", 15)]),
+    ("noise_lowres", [("bright", 0.30), ("noise", 28.0), ("lowres", 0.35),
+                      ("jpeg", 10)]),
+    ("dim_patch_torso", [("bright", 0.40), ("patch", "torso"), ("blur", 2.0),
+                         ("jpeg", 15)]),
+    ("heavy_patch_lower", [("bright", 0.35), ("patch", "lower"), ("blur", 2.0),
+                           ("noise", 12.0), ("jpeg", 15)]),
+    ("overexposed", [("bright", 1.9), ("blur", 2.0), ("noise", 8.0),
+                     ("jpeg", 25)]),
+    ("stack_heavy_patch", [("bright", 0.35), ("blur", 2.5), ("lowres", 0.5),
+                           ("patch", "lower"), ("jpeg", 15)]),
+]
+CONDITIONS = ([("clean", None)] + LIGHT_CONDITIONS + HEAVY_CONDITIONS)
+LIGHT_NAMES = [c for c, _ in LIGHT_CONDITIONS]
+HEAVY_NAMES = [c for c, _ in HEAVY_CONDITIONS]
+COMBO_NAMES = LIGHT_NAMES + HEAVY_NAMES
 COND_SPEC = dict(CONDITIONS)
+TIER_OF = {**{c: "light" for c in LIGHT_NAMES}, **{c: "heavy" for c in HEAVY_NAMES}}
 
 MODEL_NAMES = ["RF", "LSTM", "ENS", "A24_RF", "A24_LSTM_mask", "A24_fixed", "A24_adaptive"]
 MODEL_LABELS = {
@@ -454,7 +493,10 @@ def main():
         res = {
             "meta": {
                 "script": "activity_demo/eval_env_degradation.py",
-                "track": "FYP A2.5 environment robustness (lightweight combined pixel degradations)",
+                "track": "FYP A2.5 environment robustness (light + heavy combined pixel degradations)",
+                "date": "2026-12-18 light tier; 2026-12-19 heavy tier added",
+                "tiers": {"light": LIGHT_NAMES, "heavy": HEAVY_NAMES},
+                "tier_of": TIER_OF,
                 "data": "activity_demo/data/sequences/activity_data.npz (300 self-recorded clips)",
                 "n_clips": int(len(y)), "n_test": int(len(te)),
                 "split": "stratified random, seed=42, test_size=0.25 (same as train/train_lstm/A2.*)",
@@ -469,19 +511,28 @@ def main():
                     **{c: [list(op) for op in COND_SPEC[c]] for c in COMBO_NAMES},
                 },
                 "condition_notes": {
-                    "dim_blur": "indoor dim + defocus/dirty lens",
-                    "dim_noise": "low light + webcam sensor noise, additive Gaussian sigma=10 (0-255)",
-                    "warm_dim": "warm indoor lamp color cast (BGR gains 0.75/0.90/1.12) + 0.85 brightness",
-                    "lowres_jpeg": "0.5x area downscale then bilinear upscale + JPEG q=30",
-                    "dim_patch_lower": "brightness 0.55 + gray patch over knees/ankles (same geometry as S2 patch_lower) + JPEG q=25",
-                    "stack_mild": "four mild ops stacked: brightness 0.60 + blur sigma=1.5 + noise sigma=8 + JPEG q=30",
+                    "dim_blur": "light: indoor dim + defocus/dirty lens",
+                    "dim_noise": "light: low light + webcam sensor noise, additive Gaussian sigma=10 (0-255)",
+                    "warm_dim": "light: warm indoor lamp color cast (BGR gains 0.75/0.90/1.12) + 0.85 brightness",
+                    "lowres_jpeg": "light: 0.5x area downscale then bilinear upscale + JPEG q=30",
+                    "dim_patch_lower": "light: brightness 0.55 + gray patch over knees/ankles (same geometry as S2 patch_lower) + JPEG q=25",
+                    "stack_mild": "light: four mild ops stacked: brightness 0.60 + blur sigma=1.5 + noise sigma=8 + JPEG q=30",
+                    "stack_heavy": "heavy: bright 0.35 + blur 3.0 + noise 18 + JPEG q15 + lowres 0.5x (five-op cheap legacy camera)",
+                    "dark_blur": "heavy: bright 0.22 + blur 4.5 + JPEG q15 (very dark + strong defocus + heavy compression)",
+                    "noise_lowres": "heavy: bright 0.30 + noise 28 + lowres 0.35x + JPEG q10",
+                    "dim_patch_torso": "heavy: bright 0.40 + gray patch over torso (S2 patch_torso geometry) + blur 2.0 + JPEG q15",
+                    "heavy_patch_lower": "heavy: bright 0.35 + patch_lower + blur 2.0 + noise 12 + JPEG q15",
+                    "overexposed": "heavy: bright 1.9 + blur 2.0 + noise 8 + JPEG q25 (overexposure / glare direction; S2 only tested dimming)",
+                    "stack_heavy_patch": "heavy: bright 0.35 + blur 2.5 + lowres 0.5x + patch_lower + JPEG q15 (heaviest combo)",
                 },
                 "determinism": "all ops deterministic except Gaussian noise; noise rng = np.random.default_rng(42) per condition, stepped once per processed frame in traversal order",
                 "caveats": [
                     "same subject, same room, same clothing: synthetic combined degradations are closer to environment shift but NOT real environment proof",
                     "no ground-truth joint coordinates: shift is vs clean_paired YOLO output on the same frame, not true error",
                     "clean_paired differs from original stored pose_keypoints.csv on 14/75 clips (tracker state across 75-clip traversal); all degraded conditions are paired to clean_paired, not to the stored CSV",
-                    "A2.4 weights were calibrated on feature-space missing ratio; image degradation induces partial missing via conf<0.25 zeroing, so m values here are moderate",
+                    "A2.4 weights were calibrated on feature-space missing ratio; heavy image degradation may push m above 0.30 via low-confidence joints, which is exactly the adaptive branch's intended regime",
+                    "heavy-tier specs were smoke-checked on the first 4 test clips (only to confirm the YOLO/feature pipeline still produces features and not to tune by label/accuracy) and then frozen; they are synthetic extremes, not calibrated to any real camera",
+                    "when heavy conditions drop coverage / answered clips, answered-clip macro-F1 is optimistic; the conservative unanswered-as-error columns must be read together",
                 ],
             },
             "conditions": results,
