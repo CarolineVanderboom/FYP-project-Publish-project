@@ -1,0 +1,206 @@
+== 1941 ==
+{
+ "video": "录屏2026-12-10 19.41.00.mov",
+ "duration_s": 146.4,
+ "n_segments": 54,
+ "n_uniq_both": 54,
+ "n_uniq_missing": 54,
+ "n_dups_both": 0,
+ "n_dups_missing": 0,
+ "verdict_diffs": 3,
+ "guard_diffs": 7,
+ "conf_low_missing": 20,
+ "gate": {
+  "enabled": true,
+  "note": "q_prob threshold=0.197",
+  "low_frames": 0,
+  "max_q_prob": 0.13185
+ },
+ "kp_repaired_frames": 160,
+ "carry_pid_frames": 79,
+ "held_frames": 160,
+ "episodes": {
+  "1": {
+   "n_episodes": 7,
+   "frames": 814,
+   "longest": {
+    "t0": 67.0,
+    "t1": 99.5,
+    "frames": 402,
+    "low_names": [
+     "left_ankle",
+     "left_ear",
+     "left_knee",
+     "right_ankle",
+     "right_knee"
+    ]
+   }
+  },
+  "2": {
+   "n_episodes": 3,
+   "frames": 762,
+   "longest": {
+    "t0": 100.0,
+    "t1": 132.6,
+    "frames": 380,
+    "low_names": [
+     "left_ankle",
+     "left_ear",
+     "left_elbow",
+     "left_eye",
+     "left_hip",
+     "left_knee",
+     "left_shoulder",
+     "left_wrist",
+     "nose",
+     "right_ankle",
+     "right_ear",
+     "right_elbow",
+     "right_eye",
+     "right_knee",
+     "right_shoulder",
+     "right_wrist"
+    ]
+   }
+  }
+ },
+ "strata": {
+  "m=0": {
+   "n": 23,
+   "verdict_diff": 1,
+   "conf_low_missing": 3,
+   "both_uncertain": 0
+  },
+  "0<m<0.30": {
+   "n": 21,
+   "verdict_diff": 0,
+   "conf_low_missing": 11,
+   "both_uncertain": 1
+  },
+  "m>=0.30": {
+   "n": 10,
+   "verdict_diff": 2,
+   "conf_low_missing": 6,
+   "both_uncertain": 2
+  }
+ },
+ "outcomes": {
+  "rescued": 1,
+  "degraded": 2
+ }
+}
+#2 P2 @6.15s len=25 m=0.3647 | B:uncertain 0.494 raw=biceps_curl g=None | M:standing 0.5551 raw=squat g=routed-upper-head | GT=standing outcome=rescued (abstain→correct) | P2 4.1-6.1s 双臂下垂站立（cy Δ0.028；头/踝出画）
+#25 P1 @68.26s len=27 m=0.0 | B:standing 0.5787 raw=standing g=None | M:uncertain 0.5762 raw=biceps_curl g=arms-still | GT=standing outcome=degraded (correct→abstain) | P1 66.1-68.3s 静止站立（双臂垂放）
+#28 P1 @73.35s len=90 m=0.0752 | B:biceps_curl 0.7906 raw=biceps_curl g=None | M:biceps_curl 0.6712 raw=biceps_curl g=routed-upper-head | GT=None outcome=None (None) | None
+#30 P1 @75.7s len=119 m=0.0875 | B:biceps_curl 0.7906 raw=biceps_curl g=None | M:biceps_curl 0.6712 raw=biceps_curl g=routed-upper-head | GT=None outcome=None (None) | None
+#38 P1 @92.04s len=50 m=0.1188 | B:biceps_curl 0.7351 raw=biceps_curl g=None | M:biceps_curl 0.6275 raw=biceps_curl g=routed-upper-head | GT=None outcome=None (None) | None
+#42 P2 @103.52s len=51 m=0.2514 | B:uncertain 0.4593 raw=biceps_curl g=None | M:uncertain 0.6246 raw=biceps_curl g=arms-still | GT=None outcome=None (None) | None
+#53 P2 @129.56s len=29 m=0.4118 | B:biceps_curl 0.5694 raw=shoulder_press g=press-no-overhead | M:uncertain 0.3737 raw=shoulder_press g=None | GT=biceps_curl outcome=degraded (correct→abstain) | P2 127.1-127.7s 屈肘抬手至肩侧（同 audit_1941_v8.11 §二.2 129.6s 弯举）
+== 1932 ==
+{
+ "video": "录屏2026-12-10 19.32.12.mov",
+ "duration_s": 163.8,
+ "n_segments": 73,
+ "n_uniq_both": 69,
+ "n_uniq_missing": 68,
+ "n_dups_both": 4,
+ "n_dups_missing": 5,
+ "verdict_diffs": 6,
+ "guard_diffs": 7,
+ "conf_low_missing": 41,
+ "gate": {
+  "enabled": true,
+  "note": "q_prob threshold=0.197",
+  "low_frames": 0,
+  "max_q_prob": 0.09389
+ },
+ "kp_repaired_frames": 199,
+ "carry_pid_frames": 57,
+ "held_frames": 199,
+ "episodes": {
+  "1": {
+   "n_episodes": 9,
+   "frames": 1260,
+   "longest": {
+    "t0": 0.1,
+    "t1": 50.0,
+    "frames": 630,
+    "low_names": [
+     "left_ankle",
+     "left_ear",
+     "left_eye",
+     "left_knee",
+     "nose",
+     "right_ankle",
+     "right_ear",
+     "right_eye",
+     "right_hip",
+     "right_knee"
+    ]
+   }
+  },
+  "2": {
+   "n_episodes": 5,
+   "frames": 1022,
+   "longest": {
+    "t0": 0.6,
+    "t1": 50.8,
+    "frames": 626,
+    "low_names": [
+     "left_ankle",
+     "left_ear",
+     "left_elbow",
+     "left_eye",
+     "left_knee",
+     "left_shoulder",
+     "left_wrist",
+     "nose",
+     "right_ankle",
+     "right_ear",
+     "right_eye",
+     "right_knee",
+     "right_shoulder"
+    ]
+   }
+  }
+ },
+ "strata": {
+  "m=0": {
+   "n": 19,
+   "verdict_diff": 3,
+   "conf_low_missing": 9,
+   "both_uncertain": 1
+  },
+  "0<m<0.30": {
+   "n": 35,
+   "verdict_diff": 3,
+   "conf_low_missing": 19,
+   "both_uncertain": 1
+  },
+  "m>=0.30": {
+   "n": 15,
+   "verdict_diff": 0,
+   "conf_low_missing": 13,
+   "both_uncertain": 3
+  }
+ },
+ "outcomes": {
+  "degraded": 3,
+  "both_wrong": 1,
+  "ambiguous": 1,
+  "rescued": 1
+ }
+}
+#26 P2 @51.97s len=34 m=0.0796 | B:uncertain 0.5263 raw=squat g=None | M:squat 0.765 raw=squat g=None | GT=standing outcome=degraded (abstain→wrong) | P2 49.2-52.0s 站立不动（cy Δ0.049，双腿站直）
+#31 P2 @61.01s len=29 m=0.0 | B:uncertain 0.3618 raw=shoulder_press g=None | M:biceps_curl 0.5927 raw=biceps_curl g=None | GT=standing outcome=degraded (abstain→wrong) | P2 58.7-60.9s 站立不动（双臂垂放）
+#37 P2 @78.94s len=79 m=0.0 | B:shoulder_press 0.4875 raw=shoulder_press g=None | M:jumping_jack 0.5332 raw=jumping_jack g=None | GT=arms_raised outcome=both_wrong (wrong→wrong) | P2 72.4-75.6s 双臂直举过头→放下，腿并拢无跳（踝 y 恒 0.95、膝距 0.06）
+#40 P1 @87.03s len=142 m=0.0824 | B:squat 0.6233 raw=squat g=None | M:uncertain 0.5294 raw=jumping_jack g=None | GT=mixed outcome=ambiguous (single-label vs abstain) | P1 75.5-87.0s 长段含站立+深蹲(79.6-80.4s)+开合跳(83.6-84.4s)，无单一真值
+#42 P1 @89.73s len=26 m=0.1765 | B:biceps_curl 0.4897 raw=shoulder_press g=routed-upper-head | M:biceps_curl 0.8503 raw=biceps_curl g=None | GT=None outcome=None (None) | None
+#45 P2 @93.7s len=76 m=0.0286 | B:biceps_curl 0.6299 raw=squat g=routed-upper-head | M:biceps_curl 0.5609 raw=biceps_curl g=None | GT=None outcome=None (None) | None
+#47 P2 @98.46s len=136 m=0.016 | B:biceps_curl 0.6299 raw=squat g=routed-upper-head | M:biceps_curl 0.5196 raw=biceps_curl g=None | GT=None outcome=None (None) | None
+#51 P1 @104.88s len=33 m=0.1604 | B:biceps_curl 0.5626 raw=squat g=routed-upper-head | M:biceps_curl 0.7947 raw=biceps_curl g=None | GT=None outcome=None (None) | None
+#52 P1 @107.42s len=65 m=0.152 | B:biceps_curl 0.6323 raw=squat g=routed-upper-head | M:biceps_curl 0.7947 raw=biceps_curl g=None | GT=None outcome=None (None) | None
+#54 P1 @110.04s len=98 m=0.1837 | B:arms_raised 0.5638 raw=squat g=routed-upper-head | M:biceps_curl 0.7947 raw=biceps_curl g=None | GT=arms_raised outcome=degraded (correct→wrong) | P1 104.7-106.5s 双臂直举过头（侧平举/上举），无屈肘弯举
+#55 P2 @114.01s len=29 m=0.0 | B:uncertain 0.4194 raw=squat g=None | M:uncertain 0.6059 raw=biceps_curl g=arms-still | GT=None outcome=None (None) | None
+#56 P1 @114.17s len=150 m=0.1624 | B:biceps_curl 0.834 raw=biceps_curl g=None | M:biceps_curl 0.8144 raw=biceps_curl g=None | GT=None outcome=None (None) | None
+#57 P1 @115.44s len=16 m=0.0 | B:uncertain 0.4276 raw=standing g=None | M:biceps_curl 0.6277 raw=biceps_curl g=None | GT=biceps_curl outcome=rescued (abstain→correct) | P1 113.7-115.3s 双臂屈肘抬至肩高再放下（弯举一次）

@@ -1,0 +1,1110 @@
+{
+ "1941": {
+  "video": "录屏2026-12-10 19.41.00.mov",
+  "duration_s": 146.4,
+  "n_segments": 54,
+  "n_uniq_both": 54,
+  "n_uniq_missing": 54,
+  "n_dups_both": 0,
+  "n_dups_missing": 0,
+  "verdict_diffs": 3,
+  "guard_diffs": 7,
+  "conf_low_missing": 20,
+  "gate": {
+   "enabled": true,
+   "note": "q_prob threshold=0.197",
+   "low_frames": 0,
+   "max_q_prob": 0.13185
+  },
+  "kp_repaired_frames": 160,
+  "carry_pid_frames": 79,
+  "held_frames": 160,
+  "episodes": {
+   "1": {
+    "n_episodes": 7,
+    "frames": 814,
+    "longest": {
+     "t0": 67.0,
+     "t1": 99.5,
+     "frames": 402,
+     "low_names": [
+      "left_ankle",
+      "left_ear",
+      "left_knee",
+      "right_ankle",
+      "right_knee"
+     ]
+    }
+   },
+   "2": {
+    "n_episodes": 3,
+    "frames": 762,
+    "longest": {
+     "t0": 100.0,
+     "t1": 132.6,
+     "frames": 380,
+     "low_names": [
+      "left_ankle",
+      "left_ear",
+      "left_elbow",
+      "left_eye",
+      "left_hip",
+      "left_knee",
+      "left_shoulder",
+      "left_wrist",
+      "nose",
+      "right_ankle",
+      "right_ear",
+      "right_elbow",
+      "right_eye",
+      "right_knee",
+      "right_shoulder",
+      "right_wrist"
+     ]
+    }
+   }
+  },
+  "strata": {
+   "m=0": {
+    "n": 23,
+    "verdict_diff": 1,
+    "conf_low_missing": 3,
+    "both_uncertain": 0
+   },
+   "0<m<0.30": {
+    "n": 21,
+    "verdict_diff": 0,
+    "conf_low_missing": 11,
+    "both_uncertain": 1
+   },
+   "m>=0.30": {
+    "n": 10,
+    "verdict_diff": 2,
+    "conf_low_missing": 6,
+    "both_uncertain": 2
+   }
+  },
+  "outcomes": {
+   "rescued": 1,
+   "degraded": 2
+  },
+  "diffs": [
+   {
+    "idx": 2,
+    "pid": 2,
+    "t_end": 6.15,
+    "len": 25,
+    "m_full": 0.3647,
+    "vis_anchor": 1.0,
+    "vis_lower": 0.667,
+    "vis_head": 0.16,
+    "vis_wrist": 1.0,
+    "dup": [
+     false,
+     false
+    ],
+    "base": {
+     "verdict": "uncertain",
+     "prob": 0.494,
+     "raw": "biceps_curl",
+     "guard": null,
+     "reason": "calm"
+    },
+    "miss": {
+     "verdict": "standing",
+     "prob": 0.5551,
+     "raw": "squat",
+     "guard": "routed-upper-head",
+     "reason": "calm",
+     "diag": {
+      "pred": "squat",
+      "top": 0.5551,
+      "margin": 0.3504,
+      "conf_low": true,
+      "agree": true,
+      "pred_rf": "squat",
+      "pred_lm": "squat",
+      "w_route": 0.6385,
+      "m": 0.3554,
+      "q_prob": 0.0,
+      "gate_low": false
+     }
+    },
+    "gt": "standing",
+    "evidence": "P2 4.1-6.1s 双臂下垂站立（cy Δ0.028；头/踝出画）",
+    "outcome": "rescued",
+    "change": "abstain→correct"
+   },
+   {
+    "idx": 25,
+    "pid": 1,
+    "t_end": 68.26,
+    "len": 27,
+    "m_full": 0.0,
+    "vis_anchor": 1.0,
+    "vis_lower": 1.0,
+    "vis_head": 1.0,
+    "vis_wrist": 1.0,
+    "dup": [
+     false,
+     false
+    ],
+    "base": {
+     "verdict": "standing",
+     "prob": 0.5787,
+     "raw": "standing",
+     "guard": null,
+     "reason": "calm"
+    },
+    "miss": {
+     "verdict": "uncertain",
+     "prob": 0.5762,
+     "raw": "biceps_curl",
+     "guard": "arms-still",
+     "reason": "calm",
+     "diag": {
+      "pred": "biceps_curl",
+      "top": 0.5762,
+      "margin": 0.3304,
+      "conf_low": true,
+      "agree": false,
+      "pred_rf": "squat",
+      "pred_lm": "biceps_curl",
+      "w_route": 0.5,
+      "m": 0.0,
+      "q_prob": 0.0,
+      "gate_low": false
+     }
+    },
+    "gt": "standing",
+    "evidence": "P1 66.1-68.3s 静止站立（双臂垂放）",
+    "outcome": "degraded",
+    "change": "correct→abstain"
+   },
+   {
+    "idx": 28,
+    "pid": 1,
+    "t_end": 73.35,
+    "len": 90,
+    "m_full": 0.0752,
+    "vis_anchor": 1.0,
+    "vis_lower": 0.789,
+    "vis_head": 0.998,
+    "vis_wrist": 1.0,
+    "dup": [
+     false,
+     false
+    ],
+    "base": {
+     "verdict": "biceps_curl",
+     "prob": 0.7906,
+     "raw": "biceps_curl",
+     "guard": null,
+     "reason": "calm"
+    },
+    "miss": {
+     "verdict": "biceps_curl",
+     "prob": 0.6712,
+     "raw": "biceps_curl",
+     "guard": "routed-upper-head",
+     "reason": "calm",
+     "diag": {
+      "pred": "biceps_curl",
+      "top": 0.6712,
+      "margin": 0.4611,
+      "conf_low": true,
+      "agree": false,
+      "pred_rf": "squat",
+      "pred_lm": "biceps_curl",
+      "w_route": 0.5,
+      "m": 0.1176,
+      "q_prob": 0.0,
+      "gate_low": false
+     }
+    },
+    "gt": null,
+    "evidence": null,
+    "outcome": null,
+    "change": null
+   },
+   {
+    "idx": 30,
+    "pid": 1,
+    "t_end": 75.7,
+    "len": 119,
+    "m_full": 0.0875,
+    "vis_anchor": 1.0,
+    "vis_lower": 0.754,
+    "vis_head": 0.998,
+    "vis_wrist": 1.0,
+    "dup": [
+     false,
+     false
+    ],
+    "base": {
+     "verdict": "biceps_curl",
+     "prob": 0.7906,
+     "raw": "biceps_curl",
+     "guard": null,
+     "reason": "calm"
+    },
+    "miss": {
+     "verdict": "biceps_curl",
+     "prob": 0.6712,
+     "raw": "biceps_curl",
+     "guard": "routed-upper-head",
+     "reason": "calm",
+     "diag": {
+      "pred": "biceps_curl",
+      "top": 0.6712,
+      "margin": 0.4611,
+      "conf_low": true,
+      "agree": false,
+      "pred_rf": "squat",
+      "pred_lm": "biceps_curl",
+      "w_route": 0.5,
+      "m": 0.1176,
+      "q_prob": 0.0,
+      "gate_low": false
+     }
+    },
+    "gt": null,
+    "evidence": null,
+    "outcome": null,
+    "change": null
+   },
+   {
+    "idx": 38,
+    "pid": 1,
+    "t_end": 92.04,
+    "len": 50,
+    "m_full": 0.1188,
+    "vis_anchor": 1.0,
+    "vis_lower": 0.667,
+    "vis_head": 0.996,
+    "vis_wrist": 1.0,
+    "dup": [
+     false,
+     false
+    ],
+    "base": {
+     "verdict": "biceps_curl",
+     "prob": 0.7351,
+     "raw": "biceps_curl",
+     "guard": null,
+     "reason": "calm"
+    },
+    "miss": {
+     "verdict": "biceps_curl",
+     "prob": 0.6275,
+     "raw": "biceps_curl",
+     "guard": "routed-upper-head",
+     "reason": "calm",
+     "diag": {
+      "pred": "biceps_curl",
+      "top": 0.6275,
+      "margin": 0.3637,
+      "conf_low": true,
+      "agree": false,
+      "pred_rf": "squat",
+      "pred_lm": "biceps_curl",
+      "w_route": 0.5,
+      "m": 0.1176,
+      "q_prob": 0.0,
+      "gate_low": false
+     }
+    },
+    "gt": null,
+    "evidence": null,
+    "outcome": null,
+    "change": null
+   },
+   {
+    "idx": 42,
+    "pid": 2,
+    "t_end": 103.52,
+    "len": 51,
+    "m_full": 0.2514,
+    "vis_anchor": 1.0,
+    "vis_lower": 0.869,
+    "vis_head": 0.302,
+    "vis_wrist": 1.0,
+    "dup": [
+     false,
+     false
+    ],
+    "base": {
+     "verdict": "uncertain",
+     "prob": 0.4593,
+     "raw": "biceps_curl",
+     "guard": null,
+     "reason": "calm"
+    },
+    "miss": {
+     "verdict": "uncertain",
+     "prob": 0.6246,
+     "raw": "biceps_curl",
+     "guard": "arms-still",
+     "reason": "calm",
+     "diag": {
+      "pred": "biceps_curl",
+      "top": 0.6246,
+      "margin": 0.4567,
+      "conf_low": true,
+      "agree": false,
+      "pred_rf": "squat",
+      "pred_lm": "biceps_curl",
+      "w_route": 0.5,
+      "m": 0.1691,
+      "q_prob": 0.0,
+      "gate_low": false
+     }
+    },
+    "gt": null,
+    "evidence": null,
+    "outcome": null,
+    "change": null
+   },
+   {
+    "idx": 53,
+    "pid": 2,
+    "t_end": 129.56,
+    "len": 29,
+    "m_full": 0.4118,
+    "vis_anchor": 1.0,
+    "vis_lower": 0.667,
+    "vis_head": 0.0,
+    "vis_wrist": 1.0,
+    "dup": [
+     false,
+     false
+    ],
+    "base": {
+     "verdict": "biceps_curl",
+     "prob": 0.5694,
+     "raw": "shoulder_press",
+     "guard": "press-no-overhead",
+     "reason": "calm"
+    },
+    "miss": {
+     "verdict": "uncertain",
+     "prob": 0.3737,
+     "raw": "shoulder_press",
+     "guard": null,
+     "reason": "calm",
+     "diag": {
+      "pred": "shoulder_press",
+      "top": 0.3737,
+      "margin": 0.0698,
+      "conf_low": true,
+      "agree": false,
+      "pred_rf": "squat",
+      "pred_lm": "shoulder_press",
+      "w_route": 0.7794,
+      "m": 0.4118,
+      "q_prob": 0.0,
+      "gate_low": false
+     }
+    },
+    "gt": "biceps_curl",
+    "evidence": "P2 127.1-127.7s 屈肘抬手至肩侧（同 audit_1941_v8.11 §二.2 129.6s 弯举）",
+    "outcome": "degraded",
+    "change": "correct→abstain"
+   }
+  ]
+ },
+ "1932": {
+  "video": "录屏2026-12-10 19.32.12.mov",
+  "duration_s": 163.8,
+  "n_segments": 73,
+  "n_uniq_both": 69,
+  "n_uniq_missing": 68,
+  "n_dups_both": 4,
+  "n_dups_missing": 5,
+  "verdict_diffs": 6,
+  "guard_diffs": 7,
+  "conf_low_missing": 41,
+  "gate": {
+   "enabled": true,
+   "note": "q_prob threshold=0.197",
+   "low_frames": 0,
+   "max_q_prob": 0.09389
+  },
+  "kp_repaired_frames": 199,
+  "carry_pid_frames": 57,
+  "held_frames": 199,
+  "episodes": {
+   "1": {
+    "n_episodes": 9,
+    "frames": 1260,
+    "longest": {
+     "t0": 0.1,
+     "t1": 50.0,
+     "frames": 630,
+     "low_names": [
+      "left_ankle",
+      "left_ear",
+      "left_eye",
+      "left_knee",
+      "nose",
+      "right_ankle",
+      "right_ear",
+      "right_eye",
+      "right_hip",
+      "right_knee"
+     ]
+    }
+   },
+   "2": {
+    "n_episodes": 5,
+    "frames": 1022,
+    "longest": {
+     "t0": 0.6,
+     "t1": 50.8,
+     "frames": 626,
+     "low_names": [
+      "left_ankle",
+      "left_ear",
+      "left_elbow",
+      "left_eye",
+      "left_knee",
+      "left_shoulder",
+      "left_wrist",
+      "nose",
+      "right_ankle",
+      "right_ear",
+      "right_eye",
+      "right_knee",
+      "right_shoulder"
+     ]
+    }
+   }
+  },
+  "strata": {
+   "m=0": {
+    "n": 19,
+    "verdict_diff": 3,
+    "conf_low_missing": 9,
+    "both_uncertain": 1
+   },
+   "0<m<0.30": {
+    "n": 35,
+    "verdict_diff": 3,
+    "conf_low_missing": 19,
+    "both_uncertain": 1
+   },
+   "m>=0.30": {
+    "n": 15,
+    "verdict_diff": 0,
+    "conf_low_missing": 13,
+    "both_uncertain": 3
+   }
+  },
+  "outcomes": {
+   "degraded": 3,
+   "both_wrong": 1,
+   "ambiguous": 1,
+   "rescued": 1
+  },
+  "diffs": [
+   {
+    "idx": 26,
+    "pid": 2,
+    "t_end": 51.97,
+    "len": 34,
+    "m_full": 0.0796,
+    "vis_anchor": 1.0,
+    "vis_lower": 0.799,
+    "vis_head": 0.971,
+    "vis_wrist": 1.0,
+    "dup": [
+     false,
+     false
+    ],
+    "base": {
+     "verdict": "uncertain",
+     "prob": 0.5263,
+     "raw": "squat",
+     "guard": null,
+     "reason": "calm"
+    },
+    "miss": {
+     "verdict": "squat",
+     "prob": 0.765,
+     "raw": "squat",
+     "guard": null,
+     "reason": "calm",
+     "diag": {
+      "pred": "squat",
+      "top": 0.765,
+      "margin": 0.6363,
+      "conf_low": false,
+      "agree": true,
+      "pred_rf": "squat",
+      "pred_lm": "squat",
+      "w_route": 0.5,
+      "m": 0.0833,
+      "q_prob": 0.0,
+      "gate_low": false
+     }
+    },
+    "gt": "standing",
+    "evidence": "P2 49.2-52.0s 站立不动（cy Δ0.049，双腿站直）",
+    "outcome": "degraded",
+    "change": "abstain→wrong"
+   },
+   {
+    "idx": 31,
+    "pid": 2,
+    "t_end": 61.01,
+    "len": 29,
+    "m_full": 0.0,
+    "vis_anchor": 1.0,
+    "vis_lower": 1.0,
+    "vis_head": 1.0,
+    "vis_wrist": 1.0,
+    "dup": [
+     false,
+     false
+    ],
+    "base": {
+     "verdict": "uncertain",
+     "prob": 0.3618,
+     "raw": "shoulder_press",
+     "guard": null,
+     "reason": "calm"
+    },
+    "miss": {
+     "verdict": "biceps_curl",
+     "prob": 0.5927,
+     "raw": "biceps_curl",
+     "guard": null,
+     "reason": "calm",
+     "diag": {
+      "pred": "biceps_curl",
+      "top": 0.5927,
+      "margin": 0.3356,
+      "conf_low": true,
+      "agree": false,
+      "pred_rf": "squat",
+      "pred_lm": "biceps_curl",
+      "w_route": 0.5,
+      "m": 0.0,
+      "q_prob": 0.0,
+      "gate_low": false
+     }
+    },
+    "gt": "standing",
+    "evidence": "P2 58.7-60.9s 站立不动（双臂垂放）",
+    "outcome": "degraded",
+    "change": "abstain→wrong"
+   },
+   {
+    "idx": 37,
+    "pid": 2,
+    "t_end": 78.94,
+    "len": 79,
+    "m_full": 0.0,
+    "vis_anchor": 1.0,
+    "vis_lower": 1.0,
+    "vis_head": 1.0,
+    "vis_wrist": 1.0,
+    "dup": [
+     false,
+     false
+    ],
+    "base": {
+     "verdict": "shoulder_press",
+     "prob": 0.4875,
+     "raw": "shoulder_press",
+     "guard": null,
+     "reason": "calm"
+    },
+    "miss": {
+     "verdict": "jumping_jack",
+     "prob": 0.5332,
+     "raw": "jumping_jack",
+     "guard": null,
+     "reason": "calm",
+     "diag": {
+      "pred": "jumping_jack",
+      "top": 0.5332,
+      "margin": 0.3209,
+      "conf_low": true,
+      "agree": true,
+      "pred_rf": "jumping_jack",
+      "pred_lm": "jumping_jack",
+      "w_route": 0.5,
+      "m": 0.0,
+      "q_prob": 0.0,
+      "gate_low": false
+     }
+    },
+    "gt": "arms_raised",
+    "evidence": "P2 72.4-75.6s 双臂直举过头→放下，腿并拢无跳（踝 y 恒 0.95、膝距 0.06）",
+    "outcome": "both_wrong",
+    "change": "wrong→wrong"
+   },
+   {
+    "idx": 40,
+    "pid": 1,
+    "t_end": 87.03,
+    "len": 142,
+    "m_full": 0.0824,
+    "vis_anchor": 1.0,
+    "vis_lower": 0.769,
+    "vis_head": 0.997,
+    "vis_wrist": 1.0,
+    "dup": [
+     false,
+     false
+    ],
+    "base": {
+     "verdict": "squat",
+     "prob": 0.6233,
+     "raw": "squat",
+     "guard": null,
+     "reason": "calm"
+    },
+    "miss": {
+     "verdict": "uncertain",
+     "prob": 0.5294,
+     "raw": "jumping_jack",
+     "guard": null,
+     "reason": "calm",
+     "diag": {
+      "pred": "jumping_jack",
+      "top": 0.5294,
+      "margin": 0.3397,
+      "conf_low": true,
+      "agree": false,
+      "pred_rf": "shoulder_press",
+      "pred_lm": "jumping_jack",
+      "w_route": 0.5,
+      "m": 0.0,
+      "q_prob": 0.0,
+      "gate_low": false
+     }
+    },
+    "gt": "mixed",
+    "evidence": "P1 75.5-87.0s 长段含站立+深蹲(79.6-80.4s)+开合跳(83.6-84.4s)，无单一真值",
+    "outcome": "ambiguous",
+    "change": "single-label vs abstain"
+   },
+   {
+    "idx": 42,
+    "pid": 1,
+    "t_end": 89.73,
+    "len": 26,
+    "m_full": 0.1765,
+    "vis_anchor": 1.0,
+    "vis_lower": 0.5,
+    "vis_head": 1.0,
+    "vis_wrist": 1.0,
+    "dup": [
+     false,
+     false
+    ],
+    "base": {
+     "verdict": "biceps_curl",
+     "prob": 0.4897,
+     "raw": "shoulder_press",
+     "guard": "routed-upper-head",
+     "reason": "calm"
+    },
+    "miss": {
+     "verdict": "biceps_curl",
+     "prob": 0.8503,
+     "raw": "biceps_curl",
+     "guard": null,
+     "reason": "calm",
+     "diag": {
+      "pred": "biceps_curl",
+      "top": 0.8503,
+      "margin": 0.7602,
+      "conf_low": false,
+      "agree": true,
+      "pred_rf": "biceps_curl",
+      "pred_lm": "biceps_curl",
+      "w_route": 0.5,
+      "m": 0.1765,
+      "q_prob": 0.0,
+      "gate_low": false
+     }
+    },
+    "gt": null,
+    "evidence": null,
+    "outcome": null,
+    "change": null
+   },
+   {
+    "idx": 45,
+    "pid": 2,
+    "t_end": 93.7,
+    "len": 76,
+    "m_full": 0.0286,
+    "vis_anchor": 1.0,
+    "vis_lower": 1.0,
+    "vis_head": 0.903,
+    "vis_wrist": 1.0,
+    "dup": [
+     false,
+     false
+    ],
+    "base": {
+     "verdict": "biceps_curl",
+     "prob": 0.6299,
+     "raw": "squat",
+     "guard": "routed-upper-head",
+     "reason": "calm"
+    },
+    "miss": {
+     "verdict": "biceps_curl",
+     "prob": 0.5609,
+     "raw": "biceps_curl",
+     "guard": null,
+     "reason": "calm",
+     "diag": {
+      "pred": "biceps_curl",
+      "top": 0.5196,
+      "margin": 0.2293,
+      "conf_low": true,
+      "agree": false,
+      "pred_rf": "arms_raised",
+      "pred_lm": "biceps_curl",
+      "w_route": 0.5,
+      "m": 0.0564,
+      "q_prob": 0.0,
+      "gate_low": false
+     }
+    },
+    "gt": null,
+    "evidence": null,
+    "outcome": null,
+    "change": null
+   },
+   {
+    "idx": 47,
+    "pid": 2,
+    "t_end": 98.46,
+    "len": 136,
+    "m_full": 0.016,
+    "vis_anchor": 1.0,
+    "vis_lower": 1.0,
+    "vis_head": 0.946,
+    "vis_wrist": 1.0,
+    "dup": [
+     false,
+     false
+    ],
+    "base": {
+     "verdict": "biceps_curl",
+     "prob": 0.6299,
+     "raw": "squat",
+     "guard": "routed-upper-head",
+     "reason": "calm"
+    },
+    "miss": {
+     "verdict": "biceps_curl",
+     "prob": 0.5196,
+     "raw": "biceps_curl",
+     "guard": null,
+     "reason": "calm",
+     "diag": {
+      "pred": "biceps_curl",
+      "top": 0.5196,
+      "margin": 0.2293,
+      "conf_low": true,
+      "agree": false,
+      "pred_rf": "arms_raised",
+      "pred_lm": "biceps_curl",
+      "w_route": 0.5,
+      "m": 0.0564,
+      "q_prob": 0.0,
+      "gate_low": false
+     }
+    },
+    "gt": null,
+    "evidence": null,
+    "outcome": null,
+    "change": null
+   },
+   {
+    "idx": 51,
+    "pid": 1,
+    "t_end": 104.88,
+    "len": 33,
+    "m_full": 0.1604,
+    "vis_anchor": 1.0,
+    "vis_lower": 0.545,
+    "vis_head": 1.0,
+    "vis_wrist": 1.0,
+    "dup": [
+     false,
+     false
+    ],
+    "base": {
+     "verdict": "biceps_curl",
+     "prob": 0.5626,
+     "raw": "squat",
+     "guard": "routed-upper-head",
+     "reason": "calm"
+    },
+    "miss": {
+     "verdict": "biceps_curl",
+     "prob": 0.7947,
+     "raw": "biceps_curl",
+     "guard": null,
+     "reason": "calm",
+     "diag": {
+      "pred": "biceps_curl",
+      "top": 0.7947,
+      "margin": 0.6764,
+      "conf_low": false,
+      "agree": true,
+      "pred_rf": "biceps_curl",
+      "pred_lm": "biceps_curl",
+      "w_route": 0.5,
+      "m": 0.1593,
+      "q_prob": 0.0,
+      "gate_low": false
+     }
+    },
+    "gt": null,
+    "evidence": null,
+    "outcome": null,
+    "change": null
+   },
+   {
+    "idx": 52,
+    "pid": 1,
+    "t_end": 107.42,
+    "len": 65,
+    "m_full": 0.152,
+    "vis_anchor": 1.0,
+    "vis_lower": 0.569,
+    "vis_head": 1.0,
+    "vis_wrist": 1.0,
+    "dup": [
+     false,
+     false
+    ],
+    "base": {
+     "verdict": "biceps_curl",
+     "prob": 0.6323,
+     "raw": "squat",
+     "guard": "routed-upper-head",
+     "reason": "calm"
+    },
+    "miss": {
+     "verdict": "biceps_curl",
+     "prob": 0.7947,
+     "raw": "biceps_curl",
+     "guard": null,
+     "reason": "calm",
+     "diag": {
+      "pred": "biceps_curl",
+      "top": 0.7947,
+      "margin": 0.6764,
+      "conf_low": false,
+      "agree": true,
+      "pred_rf": "biceps_curl",
+      "pred_lm": "biceps_curl",
+      "w_route": 0.5,
+      "m": 0.1593,
+      "q_prob": 0.0,
+      "gate_low": false
+     }
+    },
+    "gt": null,
+    "evidence": null,
+    "outcome": null,
+    "change": null
+   },
+   {
+    "idx": 54,
+    "pid": 1,
+    "t_end": 110.04,
+    "len": 98,
+    "m_full": 0.1837,
+    "vis_anchor": 1.0,
+    "vis_lower": 0.602,
+    "vis_head": 0.853,
+    "vis_wrist": 1.0,
+    "dup": [
+     false,
+     false
+    ],
+    "base": {
+     "verdict": "arms_raised",
+     "prob": 0.5638,
+     "raw": "squat",
+     "guard": "routed-upper-head",
+     "reason": "calm"
+    },
+    "miss": {
+     "verdict": "biceps_curl",
+     "prob": 0.7947,
+     "raw": "biceps_curl",
+     "guard": null,
+     "reason": "calm",
+     "diag": {
+      "pred": "biceps_curl",
+      "top": 0.7947,
+      "margin": 0.6764,
+      "conf_low": false,
+      "agree": true,
+      "pred_rf": "biceps_curl",
+      "pred_lm": "biceps_curl",
+      "w_route": 0.5,
+      "m": 0.1593,
+      "q_prob": 0.0,
+      "gate_low": false
+     }
+    },
+    "gt": "arms_raised",
+    "evidence": "P1 104.7-106.5s 双臂直举过头（侧平举/上举），无屈肘弯举",
+    "outcome": "degraded",
+    "change": "correct→wrong"
+   },
+   {
+    "idx": 55,
+    "pid": 2,
+    "t_end": 114.01,
+    "len": 29,
+    "m_full": 0.0,
+    "vis_anchor": 1.0,
+    "vis_lower": 1.0,
+    "vis_head": 1.0,
+    "vis_wrist": 1.0,
+    "dup": [
+     false,
+     false
+    ],
+    "base": {
+     "verdict": "uncertain",
+     "prob": 0.4194,
+     "raw": "squat",
+     "guard": null,
+     "reason": "calm"
+    },
+    "miss": {
+     "verdict": "uncertain",
+     "prob": 0.6059,
+     "raw": "biceps_curl",
+     "guard": "arms-still",
+     "reason": "calm",
+     "diag": {
+      "pred": "biceps_curl",
+      "top": 0.6059,
+      "margin": 0.401,
+      "conf_low": true,
+      "agree": false,
+      "pred_rf": "squat",
+      "pred_lm": "biceps_curl",
+      "w_route": 0.5,
+      "m": 0.0,
+      "q_prob": 0.0,
+      "gate_low": false
+     }
+    },
+    "gt": null,
+    "evidence": null,
+    "outcome": null,
+    "change": null
+   },
+   {
+    "idx": 56,
+    "pid": 1,
+    "t_end": 114.17,
+    "len": 150,
+    "m_full": 0.1624,
+    "vis_anchor": 1.0,
+    "vis_lower": 0.672,
+    "vis_head": 0.841,
+    "vis_wrist": 1.0,
+    "dup": [
+     false,
+     true
+    ],
+    "base": {
+     "verdict": "biceps_curl",
+     "prob": 0.834,
+     "raw": "biceps_curl",
+     "guard": null,
+     "reason": "maxseg"
+    },
+    "miss": {
+     "verdict": "biceps_curl",
+     "prob": 0.8144,
+     "raw": "biceps_curl",
+     "guard": null,
+     "reason": "maxseg",
+     "diag": {
+      "pred": "biceps_curl",
+      "top": 0.8144,
+      "margin": 0.711,
+      "conf_low": false,
+      "agree": true,
+      "pred_rf": "biceps_curl",
+      "pred_lm": "biceps_curl",
+      "w_route": 0.5,
+      "m": 0.1446,
+      "q_prob": 0.0,
+      "gate_low": false
+     }
+    },
+    "gt": null,
+    "evidence": null,
+    "outcome": null,
+    "change": null
+   },
+   {
+    "idx": 57,
+    "pid": 1,
+    "t_end": 115.44,
+    "len": 16,
+    "m_full": 0.0,
+    "vis_anchor": 1.0,
+    "vis_lower": 1.0,
+    "vis_head": 1.0,
+    "vis_wrist": 1.0,
+    "dup": [
+     false,
+     false
+    ],
+    "base": {
+     "verdict": "uncertain",
+     "prob": 0.4276,
+     "raw": "standing",
+     "guard": null,
+     "reason": "calm"
+    },
+    "miss": {
+     "verdict": "biceps_curl",
+     "prob": 0.6277,
+     "raw": "biceps_curl",
+     "guard": null,
+     "reason": "calm",
+     "diag": {
+      "pred": "biceps_curl",
+      "top": 0.6277,
+      "margin": 0.3384,
+      "conf_low": true,
+      "agree": false,
+      "pred_rf": "standing",
+      "pred_lm": "biceps_curl",
+      "w_route": 0.5,
+      "m": 0.0,
+      "q_prob": 0.0,
+      "gate_low": false
+     }
+    },
+    "gt": "biceps_curl",
+    "evidence": "P1 113.7-115.3s 双臂屈肘抬至肩高再放下（弯举一次）",
+    "outcome": "rescued",
+    "change": "abstain→correct"
+   }
+  ]
+ }
+}
